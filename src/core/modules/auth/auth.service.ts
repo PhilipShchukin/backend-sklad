@@ -47,6 +47,8 @@ export class AuthService {
 
   // Добавьте проверку валидности токена
   async getValidToken(): Promise<string> {
+    console.log('222');
+
     // Если токена нет или истек - логинимся заново
     if (!this.token || Date.now() >= this.tokenExpires) {
       this.logger.log('Token expired or missing, re-authenticating...');
