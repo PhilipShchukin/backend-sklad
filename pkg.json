@@ -1,0 +1,10 @@
+{
+    "scripts": "./dist/main.js",
+    "assets": [
+        "./node_modules/serialport/**/*",
+        "./node_modules/@serialport/**/*"
+    ],
+    "targets": [
+        "node18-win-x64"
+    ]
+}

@@ -1,4 +1,4 @@
-import { Controller, Post } from '@nestjs/common';
+import { Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { DataService } from './data.service';
 
 @Controller('data')
@@ -8,5 +8,21 @@ export class DataController {
   @Post('agents')
   async getAgents() {
     return this.dataService.getAgentsList();
+  }
+
+  @Get('report-nest-all')
+  getAll() {
+    console.log('report-nest-all');
+    return this.dataService.getAllReports();
+  }
+
+  @Get('report-nest-one/:filename')
+  getOne(@Param('filename') filename: string) {
+    return this.dataService.getReportByFilename(filename);
+  }
+
+  @Delete('report-nest-delete/:filename')
+  delete(@Param('filename') filename: string) {
+    return this.dataService.deleteReport(filename);
   }
 }

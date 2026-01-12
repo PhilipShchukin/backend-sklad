@@ -122,14 +122,32 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 
 exports.Prisma.ReportsScalarFieldEnum = {
   id: 'id',
-  startDate: 'startDate',
-  endDate: 'endDate',
-  gtin: 'gtin',
-  manufactureDate: 'manufactureDate',
-  bbd: 'bbd',
+  agent: 'agent',
   batch: 'batch',
   name: 'name',
   description: 'description',
+  fullName: 'fullName',
+  productBarcode: 'productBarcode',
+  volume: 'volume',
+  contractorEgaisId: 'contractorEgaisId',
+  expirationDate: 'expirationDate',
+  alcoholPercent: 'alcoholPercent',
+  labelBox: 'labelBox',
+  labelPallet: 'labelPallet',
+  dateManufacture: 'dateManufacture',
+  productionPlan: 'productionPlan',
+  orderNumber: 'orderNumber',
+  qualityCertificate: 'qualityCertificate',
+  piecesPerPackage: 'piecesPerPackage',
+  packagingPerPallet: 'packagingPerPallet',
+  labelsPerBox: 'labelsPerBox',
+  labelsPerPallet: 'labelsPerPallet',
+  nl: 'nl',
+  adInfo1: 'adInfo1',
+  adInfo2: 'adInfo2',
+  operatingHours: 'operatingHours',
+  db: 'db',
+  docId: 'docId',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -138,50 +156,75 @@ exports.Prisma.ReportsScalarFieldEnum = {
 exports.Prisma.CodesScalarFieldEnum = {
   id: 'id',
   code: 'code',
-  gtin: 'gtin',
+  akciz: 'akciz',
   boxNumber: 'boxNumber',
   boxLabel: 'boxLabel',
   palletNumber: 'palletNumber',
   palletLabel: 'palletLabel',
   status: 'status',
-  reportId: 'reportId'
+  reportId: 'reportId',
+  boxId: 'boxId'
 };
 
-exports.Prisma.ShipmentTaskScalarFieldEnum = {
+exports.Prisma.PalletScalarFieldEnum = {
   id: 'id',
-  group: 'group',
-  shippingDoc: 'shippingDoc',
-  nomerTn: 'nomerTn',
-  country: 'country',
-  agent: 'agent',
-  contract: 'contract',
-  count: 'count',
-  operationDate: 'operationDate',
+  palletNumber: 'palletNumber',
+  palletLabel: 'palletLabel',
+  status: 'status',
+  reportId: 'reportId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.ShipmentProductScalarFieldEnum = {
+exports.Prisma.BoxScalarFieldEnum = {
   id: 'id',
-  gtin: 'gtin',
-  cost: 'cost',
-  tax: 'tax',
-  currency: 'currency',
-  shipmentId: 'shipmentId'
+  boxNumber: 'boxNumber',
+  boxLabel: 'boxLabel',
+  status: 'status',
+  reportId: 'reportId',
+  palletId: 'palletId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
-exports.Prisma.CertificateScalarFieldEnum = {
-  id: 'id',
-  type: 'type',
-  number: 'number',
-  certificateDate: 'certificateDate',
-  productId: 'productId'
-};
-
-exports.Prisma.ShipmentLabelScalarFieldEnum = {
+exports.Prisma.ContractorScalarFieldEnum = {
   id: 'id',
   code: 'code',
-  shipmentId: 'shipmentId'
+  name: 'name',
+  exportFormat: 'exportFormat',
+  barcodeType: 'barcodeType',
+  fileNameFormat: 'fileNameFormat',
+  lineNumber: 'lineNumber',
+  contractorEgaisId: 'contractorEgaisId',
+  shipperEgaisId: 'shipperEgaisId',
+  shipperName: 'shipperName',
+  recipientEgaisId: 'recipientEgaisId',
+  recipientName: 'recipientName',
+  ssccExtension: 'ssccExtension',
+  gs1Code: 'gs1Code',
+  additionalInfo: 'additionalInfo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.NomenclatureScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  displayName: 'displayName',
+  productBarcode: 'productBarcode',
+  volume: 'volume',
+  egaisCode: 'egaisCode',
+  expirationDate: 'expirationDate',
+  alcoholPercent: 'alcoholPercent',
+  contractorId: 'contractorId',
+  labelBox: 'labelBox',
+  labelPallet: 'labelPallet',
+  externalCode: 'externalCode',
+  adInfo1: 'adInfo1',
+  adInfo2: 'adInfo2',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -211,13 +254,27 @@ exports.CodeStatus = exports.$Enums.CodeStatus = {
   SHIPPED: 'SHIPPED'
 };
 
+exports.PalletStatus = exports.$Enums.PalletStatus = {
+  ACTIVE: 'ACTIVE',
+  SHIPPED: 'SHIPPED',
+  EMPTY: 'EMPTY',
+  ARCHIVED: 'ARCHIVED'
+};
+
+exports.BoxStatus = exports.$Enums.BoxStatus = {
+  ACTIVE: 'ACTIVE',
+  SHIPPED: 'SHIPPED',
+  EMPTY: 'EMPTY',
+  ARCHIVED: 'ARCHIVED'
+};
+
 exports.Prisma.ModelName = {
   Reports: 'Reports',
   Codes: 'Codes',
-  ShipmentTask: 'ShipmentTask',
-  ShipmentProduct: 'ShipmentProduct',
-  Certificate: 'Certificate',
-  ShipmentLabel: 'ShipmentLabel'
+  Pallet: 'Pallet',
+  Box: 'Box',
+  Contractor: 'Contractor',
+  Nomenclature: 'Nomenclature'
 };
 
 /**

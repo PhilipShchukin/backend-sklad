@@ -24,25 +24,25 @@ export type Reports = $Result.DefaultSelection<Prisma.$ReportsPayload>
  */
 export type Codes = $Result.DefaultSelection<Prisma.$CodesPayload>
 /**
- * Model ShipmentTask
+ * Model Pallet
  * 
  */
-export type ShipmentTask = $Result.DefaultSelection<Prisma.$ShipmentTaskPayload>
+export type Pallet = $Result.DefaultSelection<Prisma.$PalletPayload>
 /**
- * Model ShipmentProduct
+ * Model Box
  * 
  */
-export type ShipmentProduct = $Result.DefaultSelection<Prisma.$ShipmentProductPayload>
+export type Box = $Result.DefaultSelection<Prisma.$BoxPayload>
 /**
- * Model Certificate
+ * Model Contractor
  * 
  */
-export type Certificate = $Result.DefaultSelection<Prisma.$CertificatePayload>
+export type Contractor = $Result.DefaultSelection<Prisma.$ContractorPayload>
 /**
- * Model ShipmentLabel
+ * Model Nomenclature
  * 
  */
-export type ShipmentLabel = $Result.DefaultSelection<Prisma.$ShipmentLabelPayload>
+export type Nomenclature = $Result.DefaultSelection<Prisma.$NomenclaturePayload>
 
 /**
  * Enums
@@ -66,6 +66,26 @@ export const ReportStatus: {
 
 export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
 
+
+export const PalletStatus: {
+  ACTIVE: 'ACTIVE',
+  SHIPPED: 'SHIPPED',
+  EMPTY: 'EMPTY',
+  ARCHIVED: 'ARCHIVED'
+};
+
+export type PalletStatus = (typeof PalletStatus)[keyof typeof PalletStatus]
+
+
+export const BoxStatus: {
+  ACTIVE: 'ACTIVE',
+  SHIPPED: 'SHIPPED',
+  EMPTY: 'EMPTY',
+  ARCHIVED: 'ARCHIVED'
+};
+
+export type BoxStatus = (typeof BoxStatus)[keyof typeof BoxStatus]
+
 }
 
 export type CodeStatus = $Enums.CodeStatus
@@ -75,6 +95,14 @@ export const CodeStatus: typeof $Enums.CodeStatus
 export type ReportStatus = $Enums.ReportStatus
 
 export const ReportStatus: typeof $Enums.ReportStatus
+
+export type PalletStatus = $Enums.PalletStatus
+
+export const PalletStatus: typeof $Enums.PalletStatus
+
+export type BoxStatus = $Enums.BoxStatus
+
+export const BoxStatus: typeof $Enums.BoxStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -215,44 +243,44 @@ export class PrismaClient<
   get codes(): Prisma.CodesDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.shipmentTask`: Exposes CRUD operations for the **ShipmentTask** model.
+   * `prisma.pallet`: Exposes CRUD operations for the **Pallet** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more ShipmentTasks
-    * const shipmentTasks = await prisma.shipmentTask.findMany()
+    * // Fetch zero or more Pallets
+    * const pallets = await prisma.pallet.findMany()
     * ```
     */
-  get shipmentTask(): Prisma.ShipmentTaskDelegate<ExtArgs, ClientOptions>;
+  get pallet(): Prisma.PalletDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.shipmentProduct`: Exposes CRUD operations for the **ShipmentProduct** model.
+   * `prisma.box`: Exposes CRUD operations for the **Box** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more ShipmentProducts
-    * const shipmentProducts = await prisma.shipmentProduct.findMany()
+    * // Fetch zero or more Boxes
+    * const boxes = await prisma.box.findMany()
     * ```
     */
-  get shipmentProduct(): Prisma.ShipmentProductDelegate<ExtArgs, ClientOptions>;
+  get box(): Prisma.BoxDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.certificate`: Exposes CRUD operations for the **Certificate** model.
+   * `prisma.contractor`: Exposes CRUD operations for the **Contractor** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Certificates
-    * const certificates = await prisma.certificate.findMany()
+    * // Fetch zero or more Contractors
+    * const contractors = await prisma.contractor.findMany()
     * ```
     */
-  get certificate(): Prisma.CertificateDelegate<ExtArgs, ClientOptions>;
+  get contractor(): Prisma.ContractorDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.shipmentLabel`: Exposes CRUD operations for the **ShipmentLabel** model.
+   * `prisma.nomenclature`: Exposes CRUD operations for the **Nomenclature** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more ShipmentLabels
-    * const shipmentLabels = await prisma.shipmentLabel.findMany()
+    * // Fetch zero or more Nomenclatures
+    * const nomenclatures = await prisma.nomenclature.findMany()
     * ```
     */
-  get shipmentLabel(): Prisma.ShipmentLabelDelegate<ExtArgs, ClientOptions>;
+  get nomenclature(): Prisma.NomenclatureDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -695,10 +723,10 @@ export namespace Prisma {
   export const ModelName: {
     Reports: 'Reports',
     Codes: 'Codes',
-    ShipmentTask: 'ShipmentTask',
-    ShipmentProduct: 'ShipmentProduct',
-    Certificate: 'Certificate',
-    ShipmentLabel: 'ShipmentLabel'
+    Pallet: 'Pallet',
+    Box: 'Box',
+    Contractor: 'Contractor',
+    Nomenclature: 'Nomenclature'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -717,7 +745,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "reports" | "codes" | "shipmentTask" | "shipmentProduct" | "certificate" | "shipmentLabel"
+      modelProps: "reports" | "codes" | "pallet" | "box" | "contractor" | "nomenclature"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -869,299 +897,299 @@ export namespace Prisma {
           }
         }
       }
-      ShipmentTask: {
-        payload: Prisma.$ShipmentTaskPayload<ExtArgs>
-        fields: Prisma.ShipmentTaskFieldRefs
+      Pallet: {
+        payload: Prisma.$PalletPayload<ExtArgs>
+        fields: Prisma.PalletFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.ShipmentTaskFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload> | null
+            args: Prisma.PalletFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.ShipmentTaskFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>
+            args: Prisma.PalletFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>
           }
           findFirst: {
-            args: Prisma.ShipmentTaskFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload> | null
+            args: Prisma.PalletFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.ShipmentTaskFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>
+            args: Prisma.PalletFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>
           }
           findMany: {
-            args: Prisma.ShipmentTaskFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>[]
+            args: Prisma.PalletFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>[]
           }
           create: {
-            args: Prisma.ShipmentTaskCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>
+            args: Prisma.PalletCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>
           }
           createMany: {
-            args: Prisma.ShipmentTaskCreateManyArgs<ExtArgs>
+            args: Prisma.PalletCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.ShipmentTaskCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>[]
+            args: Prisma.PalletCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>[]
           }
           delete: {
-            args: Prisma.ShipmentTaskDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>
+            args: Prisma.PalletDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>
           }
           update: {
-            args: Prisma.ShipmentTaskUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>
+            args: Prisma.PalletUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>
           }
           deleteMany: {
-            args: Prisma.ShipmentTaskDeleteManyArgs<ExtArgs>
+            args: Prisma.PalletDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.ShipmentTaskUpdateManyArgs<ExtArgs>
+            args: Prisma.PalletUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.ShipmentTaskUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>[]
+            args: Prisma.PalletUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>[]
           }
           upsert: {
-            args: Prisma.ShipmentTaskUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentTaskPayload>
+            args: Prisma.PalletUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PalletPayload>
           }
           aggregate: {
-            args: Prisma.ShipmentTaskAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateShipmentTask>
+            args: Prisma.PalletAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePallet>
           }
           groupBy: {
-            args: Prisma.ShipmentTaskGroupByArgs<ExtArgs>
-            result: $Utils.Optional<ShipmentTaskGroupByOutputType>[]
+            args: Prisma.PalletGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PalletGroupByOutputType>[]
           }
           count: {
-            args: Prisma.ShipmentTaskCountArgs<ExtArgs>
-            result: $Utils.Optional<ShipmentTaskCountAggregateOutputType> | number
+            args: Prisma.PalletCountArgs<ExtArgs>
+            result: $Utils.Optional<PalletCountAggregateOutputType> | number
           }
         }
       }
-      ShipmentProduct: {
-        payload: Prisma.$ShipmentProductPayload<ExtArgs>
-        fields: Prisma.ShipmentProductFieldRefs
+      Box: {
+        payload: Prisma.$BoxPayload<ExtArgs>
+        fields: Prisma.BoxFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.ShipmentProductFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload> | null
+            args: Prisma.BoxFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.ShipmentProductFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>
+            args: Prisma.BoxFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>
           }
           findFirst: {
-            args: Prisma.ShipmentProductFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload> | null
+            args: Prisma.BoxFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.ShipmentProductFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>
+            args: Prisma.BoxFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>
           }
           findMany: {
-            args: Prisma.ShipmentProductFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>[]
+            args: Prisma.BoxFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>[]
           }
           create: {
-            args: Prisma.ShipmentProductCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>
+            args: Prisma.BoxCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>
           }
           createMany: {
-            args: Prisma.ShipmentProductCreateManyArgs<ExtArgs>
+            args: Prisma.BoxCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.ShipmentProductCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>[]
+            args: Prisma.BoxCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>[]
           }
           delete: {
-            args: Prisma.ShipmentProductDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>
+            args: Prisma.BoxDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>
           }
           update: {
-            args: Prisma.ShipmentProductUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>
+            args: Prisma.BoxUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>
           }
           deleteMany: {
-            args: Prisma.ShipmentProductDeleteManyArgs<ExtArgs>
+            args: Prisma.BoxDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.ShipmentProductUpdateManyArgs<ExtArgs>
+            args: Prisma.BoxUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.ShipmentProductUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>[]
+            args: Prisma.BoxUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>[]
           }
           upsert: {
-            args: Prisma.ShipmentProductUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentProductPayload>
+            args: Prisma.BoxUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BoxPayload>
           }
           aggregate: {
-            args: Prisma.ShipmentProductAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateShipmentProduct>
+            args: Prisma.BoxAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBox>
           }
           groupBy: {
-            args: Prisma.ShipmentProductGroupByArgs<ExtArgs>
-            result: $Utils.Optional<ShipmentProductGroupByOutputType>[]
+            args: Prisma.BoxGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BoxGroupByOutputType>[]
           }
           count: {
-            args: Prisma.ShipmentProductCountArgs<ExtArgs>
-            result: $Utils.Optional<ShipmentProductCountAggregateOutputType> | number
+            args: Prisma.BoxCountArgs<ExtArgs>
+            result: $Utils.Optional<BoxCountAggregateOutputType> | number
           }
         }
       }
-      Certificate: {
-        payload: Prisma.$CertificatePayload<ExtArgs>
-        fields: Prisma.CertificateFieldRefs
+      Contractor: {
+        payload: Prisma.$ContractorPayload<ExtArgs>
+        fields: Prisma.ContractorFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.CertificateFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload> | null
+            args: Prisma.ContractorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.CertificateFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>
+            args: Prisma.ContractorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>
           }
           findFirst: {
-            args: Prisma.CertificateFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload> | null
+            args: Prisma.ContractorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.CertificateFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>
+            args: Prisma.ContractorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>
           }
           findMany: {
-            args: Prisma.CertificateFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>[]
+            args: Prisma.ContractorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>[]
           }
           create: {
-            args: Prisma.CertificateCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>
+            args: Prisma.ContractorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>
           }
           createMany: {
-            args: Prisma.CertificateCreateManyArgs<ExtArgs>
+            args: Prisma.ContractorCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.CertificateCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>[]
+            args: Prisma.ContractorCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>[]
           }
           delete: {
-            args: Prisma.CertificateDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>
+            args: Prisma.ContractorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>
           }
           update: {
-            args: Prisma.CertificateUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>
+            args: Prisma.ContractorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>
           }
           deleteMany: {
-            args: Prisma.CertificateDeleteManyArgs<ExtArgs>
+            args: Prisma.ContractorDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.CertificateUpdateManyArgs<ExtArgs>
+            args: Prisma.ContractorUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.CertificateUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>[]
+            args: Prisma.ContractorUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>[]
           }
           upsert: {
-            args: Prisma.CertificateUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CertificatePayload>
+            args: Prisma.ContractorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContractorPayload>
           }
           aggregate: {
-            args: Prisma.CertificateAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateCertificate>
+            args: Prisma.ContractorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateContractor>
           }
           groupBy: {
-            args: Prisma.CertificateGroupByArgs<ExtArgs>
-            result: $Utils.Optional<CertificateGroupByOutputType>[]
+            args: Prisma.ContractorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ContractorGroupByOutputType>[]
           }
           count: {
-            args: Prisma.CertificateCountArgs<ExtArgs>
-            result: $Utils.Optional<CertificateCountAggregateOutputType> | number
+            args: Prisma.ContractorCountArgs<ExtArgs>
+            result: $Utils.Optional<ContractorCountAggregateOutputType> | number
           }
         }
       }
-      ShipmentLabel: {
-        payload: Prisma.$ShipmentLabelPayload<ExtArgs>
-        fields: Prisma.ShipmentLabelFieldRefs
+      Nomenclature: {
+        payload: Prisma.$NomenclaturePayload<ExtArgs>
+        fields: Prisma.NomenclatureFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.ShipmentLabelFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload> | null
+            args: Prisma.NomenclatureFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.ShipmentLabelFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>
+            args: Prisma.NomenclatureFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>
           }
           findFirst: {
-            args: Prisma.ShipmentLabelFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload> | null
+            args: Prisma.NomenclatureFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.ShipmentLabelFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>
+            args: Prisma.NomenclatureFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>
           }
           findMany: {
-            args: Prisma.ShipmentLabelFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>[]
+            args: Prisma.NomenclatureFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>[]
           }
           create: {
-            args: Prisma.ShipmentLabelCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>
+            args: Prisma.NomenclatureCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>
           }
           createMany: {
-            args: Prisma.ShipmentLabelCreateManyArgs<ExtArgs>
+            args: Prisma.NomenclatureCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.ShipmentLabelCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>[]
+            args: Prisma.NomenclatureCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>[]
           }
           delete: {
-            args: Prisma.ShipmentLabelDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>
+            args: Prisma.NomenclatureDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>
           }
           update: {
-            args: Prisma.ShipmentLabelUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>
+            args: Prisma.NomenclatureUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>
           }
           deleteMany: {
-            args: Prisma.ShipmentLabelDeleteManyArgs<ExtArgs>
+            args: Prisma.NomenclatureDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.ShipmentLabelUpdateManyArgs<ExtArgs>
+            args: Prisma.NomenclatureUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.ShipmentLabelUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>[]
+            args: Prisma.NomenclatureUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>[]
           }
           upsert: {
-            args: Prisma.ShipmentLabelUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ShipmentLabelPayload>
+            args: Prisma.NomenclatureUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NomenclaturePayload>
           }
           aggregate: {
-            args: Prisma.ShipmentLabelAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateShipmentLabel>
+            args: Prisma.NomenclatureAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNomenclature>
           }
           groupBy: {
-            args: Prisma.ShipmentLabelGroupByArgs<ExtArgs>
-            result: $Utils.Optional<ShipmentLabelGroupByOutputType>[]
+            args: Prisma.NomenclatureGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NomenclatureGroupByOutputType>[]
           }
           count: {
-            args: Prisma.ShipmentLabelCountArgs<ExtArgs>
-            result: $Utils.Optional<ShipmentLabelCountAggregateOutputType> | number
+            args: Prisma.NomenclatureCountArgs<ExtArgs>
+            result: $Utils.Optional<NomenclatureCountAggregateOutputType> | number
           }
         }
       }
@@ -1263,10 +1291,10 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     reports?: ReportsOmit
     codes?: CodesOmit
-    shipmentTask?: ShipmentTaskOmit
-    shipmentProduct?: ShipmentProductOmit
-    certificate?: CertificateOmit
-    shipmentLabel?: ShipmentLabelOmit
+    pallet?: PalletOmit
+    box?: BoxOmit
+    contractor?: ContractorOmit
+    nomenclature?: NomenclatureOmit
   }
 
   /* Types for Logging */
@@ -1348,10 +1376,14 @@ export namespace Prisma {
 
   export type ReportsCountOutputType = {
     codes: number
+    pallets: number
+    boxes: number
   }
 
   export type ReportsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     codes?: boolean | ReportsCountOutputTypeCountCodesArgs
+    pallets?: boolean | ReportsCountOutputTypeCountPalletsArgs
+    boxes?: boolean | ReportsCountOutputTypeCountBoxesArgs
   }
 
   // Custom InputTypes
@@ -1372,75 +1404,111 @@ export namespace Prisma {
     where?: CodesWhereInput
   }
 
-
   /**
-   * Count Type ShipmentTaskCountOutputType
+   * ReportsCountOutputType without action
    */
-
-  export type ShipmentTaskCountOutputType = {
-    products: number
-    labels: number
+  export type ReportsCountOutputTypeCountPalletsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PalletWhereInput
   }
 
-  export type ShipmentTaskCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    products?: boolean | ShipmentTaskCountOutputTypeCountProductsArgs
-    labels?: boolean | ShipmentTaskCountOutputTypeCountLabelsArgs
+  /**
+   * ReportsCountOutputType without action
+   */
+  export type ReportsCountOutputTypeCountBoxesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BoxWhereInput
+  }
+
+
+  /**
+   * Count Type PalletCountOutputType
+   */
+
+  export type PalletCountOutputType = {
+    boxes: number
+  }
+
+  export type PalletCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    boxes?: boolean | PalletCountOutputTypeCountBoxesArgs
   }
 
   // Custom InputTypes
   /**
-   * ShipmentTaskCountOutputType without action
+   * PalletCountOutputType without action
    */
-  export type ShipmentTaskCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTaskCountOutputType
+     * Select specific fields to fetch from the PalletCountOutputType
      */
-    select?: ShipmentTaskCountOutputTypeSelect<ExtArgs> | null
+    select?: PalletCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * ShipmentTaskCountOutputType without action
+   * PalletCountOutputType without action
    */
-  export type ShipmentTaskCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ShipmentProductWhereInput
-  }
-
-  /**
-   * ShipmentTaskCountOutputType without action
-   */
-  export type ShipmentTaskCountOutputTypeCountLabelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ShipmentLabelWhereInput
+  export type PalletCountOutputTypeCountBoxesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BoxWhereInput
   }
 
 
   /**
-   * Count Type ShipmentProductCountOutputType
+   * Count Type BoxCountOutputType
    */
 
-  export type ShipmentProductCountOutputType = {
-    certificates: number
+  export type BoxCountOutputType = {
+    codes: number
   }
 
-  export type ShipmentProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    certificates?: boolean | ShipmentProductCountOutputTypeCountCertificatesArgs
+  export type BoxCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    codes?: boolean | BoxCountOutputTypeCountCodesArgs
   }
 
   // Custom InputTypes
   /**
-   * ShipmentProductCountOutputType without action
+   * BoxCountOutputType without action
    */
-  export type ShipmentProductCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProductCountOutputType
+     * Select specific fields to fetch from the BoxCountOutputType
      */
-    select?: ShipmentProductCountOutputTypeSelect<ExtArgs> | null
+    select?: BoxCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * ShipmentProductCountOutputType without action
+   * BoxCountOutputType without action
    */
-  export type ShipmentProductCountOutputTypeCountCertificatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CertificateWhereInput
+  export type BoxCountOutputTypeCountCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CodesWhereInput
+  }
+
+
+  /**
+   * Count Type ContractorCountOutputType
+   */
+
+  export type ContractorCountOutputType = {
+    nomenclatures: number
+  }
+
+  export type ContractorCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    nomenclatures?: boolean | ContractorCountOutputTypeCountNomenclaturesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ContractorCountOutputType without action
+   */
+  export type ContractorCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContractorCountOutputType
+     */
+    select?: ContractorCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ContractorCountOutputType without action
+   */
+  export type ContractorCountOutputTypeCountNomenclaturesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NomenclatureWhereInput
   }
 
 
@@ -1460,14 +1528,32 @@ export namespace Prisma {
 
   export type ReportsMinAggregateOutputType = {
     id: string | null
-    startDate: Date | null
-    endDate: Date | null
-    gtin: string | null
-    manufactureDate: string | null
-    bbd: string | null
+    agent: string | null
     batch: string | null
     name: string | null
     description: string | null
+    fullName: string | null
+    productBarcode: string | null
+    volume: string | null
+    contractorEgaisId: string | null
+    expirationDate: string | null
+    alcoholPercent: string | null
+    labelBox: string | null
+    labelPallet: string | null
+    dateManufacture: string | null
+    productionPlan: string | null
+    orderNumber: string | null
+    qualityCertificate: string | null
+    piecesPerPackage: string | null
+    packagingPerPallet: string | null
+    labelsPerBox: string | null
+    labelsPerPallet: string | null
+    nl: string | null
+    adInfo1: string | null
+    adInfo2: string | null
+    operatingHours: string | null
+    db: string | null
+    docId: string | null
     status: $Enums.ReportStatus | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -1475,14 +1561,32 @@ export namespace Prisma {
 
   export type ReportsMaxAggregateOutputType = {
     id: string | null
-    startDate: Date | null
-    endDate: Date | null
-    gtin: string | null
-    manufactureDate: string | null
-    bbd: string | null
+    agent: string | null
     batch: string | null
     name: string | null
     description: string | null
+    fullName: string | null
+    productBarcode: string | null
+    volume: string | null
+    contractorEgaisId: string | null
+    expirationDate: string | null
+    alcoholPercent: string | null
+    labelBox: string | null
+    labelPallet: string | null
+    dateManufacture: string | null
+    productionPlan: string | null
+    orderNumber: string | null
+    qualityCertificate: string | null
+    piecesPerPackage: string | null
+    packagingPerPallet: string | null
+    labelsPerBox: string | null
+    labelsPerPallet: string | null
+    nl: string | null
+    adInfo1: string | null
+    adInfo2: string | null
+    operatingHours: string | null
+    db: string | null
+    docId: string | null
     status: $Enums.ReportStatus | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -1490,14 +1594,32 @@ export namespace Prisma {
 
   export type ReportsCountAggregateOutputType = {
     id: number
-    startDate: number
-    endDate: number
-    gtin: number
-    manufactureDate: number
-    bbd: number
+    agent: number
     batch: number
     name: number
     description: number
+    fullName: number
+    productBarcode: number
+    volume: number
+    contractorEgaisId: number
+    expirationDate: number
+    alcoholPercent: number
+    labelBox: number
+    labelPallet: number
+    dateManufacture: number
+    productionPlan: number
+    orderNumber: number
+    qualityCertificate: number
+    piecesPerPackage: number
+    packagingPerPallet: number
+    labelsPerBox: number
+    labelsPerPallet: number
+    nl: number
+    adInfo1: number
+    adInfo2: number
+    operatingHours: number
+    db: number
+    docId: number
     status: number
     createdAt: number
     updatedAt: number
@@ -1507,14 +1629,32 @@ export namespace Prisma {
 
   export type ReportsMinAggregateInputType = {
     id?: true
-    startDate?: true
-    endDate?: true
-    gtin?: true
-    manufactureDate?: true
-    bbd?: true
+    agent?: true
     batch?: true
     name?: true
     description?: true
+    fullName?: true
+    productBarcode?: true
+    volume?: true
+    contractorEgaisId?: true
+    expirationDate?: true
+    alcoholPercent?: true
+    labelBox?: true
+    labelPallet?: true
+    dateManufacture?: true
+    productionPlan?: true
+    orderNumber?: true
+    qualityCertificate?: true
+    piecesPerPackage?: true
+    packagingPerPallet?: true
+    labelsPerBox?: true
+    labelsPerPallet?: true
+    nl?: true
+    adInfo1?: true
+    adInfo2?: true
+    operatingHours?: true
+    db?: true
+    docId?: true
     status?: true
     createdAt?: true
     updatedAt?: true
@@ -1522,14 +1662,32 @@ export namespace Prisma {
 
   export type ReportsMaxAggregateInputType = {
     id?: true
-    startDate?: true
-    endDate?: true
-    gtin?: true
-    manufactureDate?: true
-    bbd?: true
+    agent?: true
     batch?: true
     name?: true
     description?: true
+    fullName?: true
+    productBarcode?: true
+    volume?: true
+    contractorEgaisId?: true
+    expirationDate?: true
+    alcoholPercent?: true
+    labelBox?: true
+    labelPallet?: true
+    dateManufacture?: true
+    productionPlan?: true
+    orderNumber?: true
+    qualityCertificate?: true
+    piecesPerPackage?: true
+    packagingPerPallet?: true
+    labelsPerBox?: true
+    labelsPerPallet?: true
+    nl?: true
+    adInfo1?: true
+    adInfo2?: true
+    operatingHours?: true
+    db?: true
+    docId?: true
     status?: true
     createdAt?: true
     updatedAt?: true
@@ -1537,14 +1695,32 @@ export namespace Prisma {
 
   export type ReportsCountAggregateInputType = {
     id?: true
-    startDate?: true
-    endDate?: true
-    gtin?: true
-    manufactureDate?: true
-    bbd?: true
+    agent?: true
     batch?: true
     name?: true
     description?: true
+    fullName?: true
+    productBarcode?: true
+    volume?: true
+    contractorEgaisId?: true
+    expirationDate?: true
+    alcoholPercent?: true
+    labelBox?: true
+    labelPallet?: true
+    dateManufacture?: true
+    productionPlan?: true
+    orderNumber?: true
+    qualityCertificate?: true
+    piecesPerPackage?: true
+    packagingPerPallet?: true
+    labelsPerBox?: true
+    labelsPerPallet?: true
+    nl?: true
+    adInfo1?: true
+    adInfo2?: true
+    operatingHours?: true
+    db?: true
+    docId?: true
     status?: true
     createdAt?: true
     updatedAt?: true
@@ -1625,14 +1801,32 @@ export namespace Prisma {
 
   export type ReportsGroupByOutputType = {
     id: string
-    startDate: Date
-    endDate: Date
-    gtin: string
-    manufactureDate: string
-    bbd: string
-    batch: string
-    name: string
-    description: string
+    agent: string | null
+    batch: string | null
+    name: string | null
+    description: string | null
+    fullName: string | null
+    productBarcode: string | null
+    volume: string | null
+    contractorEgaisId: string | null
+    expirationDate: string | null
+    alcoholPercent: string | null
+    labelBox: string | null
+    labelPallet: string | null
+    dateManufacture: string | null
+    productionPlan: string | null
+    orderNumber: string | null
+    qualityCertificate: string | null
+    piecesPerPackage: string | null
+    packagingPerPallet: string | null
+    labelsPerBox: string | null
+    labelsPerPallet: string | null
+    nl: string | null
+    adInfo1: string | null
+    adInfo2: string | null
+    operatingHours: string | null
+    db: string | null
+    docId: string | null
     status: $Enums.ReportStatus
     createdAt: Date
     updatedAt: Date
@@ -1657,31 +1851,69 @@ export namespace Prisma {
 
   export type ReportsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    startDate?: boolean
-    endDate?: boolean
-    gtin?: boolean
-    manufactureDate?: boolean
-    bbd?: boolean
+    agent?: boolean
     batch?: boolean
     name?: boolean
     description?: boolean
+    fullName?: boolean
+    productBarcode?: boolean
+    volume?: boolean
+    contractorEgaisId?: boolean
+    expirationDate?: boolean
+    alcoholPercent?: boolean
+    labelBox?: boolean
+    labelPallet?: boolean
+    dateManufacture?: boolean
+    productionPlan?: boolean
+    orderNumber?: boolean
+    qualityCertificate?: boolean
+    piecesPerPackage?: boolean
+    packagingPerPallet?: boolean
+    labelsPerBox?: boolean
+    labelsPerPallet?: boolean
+    nl?: boolean
+    adInfo1?: boolean
+    adInfo2?: boolean
+    operatingHours?: boolean
+    db?: boolean
+    docId?: boolean
     status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     codes?: boolean | Reports$codesArgs<ExtArgs>
+    pallets?: boolean | Reports$palletsArgs<ExtArgs>
+    boxes?: boolean | Reports$boxesArgs<ExtArgs>
     _count?: boolean | ReportsCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["reports"]>
 
   export type ReportsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    startDate?: boolean
-    endDate?: boolean
-    gtin?: boolean
-    manufactureDate?: boolean
-    bbd?: boolean
+    agent?: boolean
     batch?: boolean
     name?: boolean
     description?: boolean
+    fullName?: boolean
+    productBarcode?: boolean
+    volume?: boolean
+    contractorEgaisId?: boolean
+    expirationDate?: boolean
+    alcoholPercent?: boolean
+    labelBox?: boolean
+    labelPallet?: boolean
+    dateManufacture?: boolean
+    productionPlan?: boolean
+    orderNumber?: boolean
+    qualityCertificate?: boolean
+    piecesPerPackage?: boolean
+    packagingPerPallet?: boolean
+    labelsPerBox?: boolean
+    labelsPerPallet?: boolean
+    nl?: boolean
+    adInfo1?: boolean
+    adInfo2?: boolean
+    operatingHours?: boolean
+    db?: boolean
+    docId?: boolean
     status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -1689,14 +1921,32 @@ export namespace Prisma {
 
   export type ReportsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    startDate?: boolean
-    endDate?: boolean
-    gtin?: boolean
-    manufactureDate?: boolean
-    bbd?: boolean
+    agent?: boolean
     batch?: boolean
     name?: boolean
     description?: boolean
+    fullName?: boolean
+    productBarcode?: boolean
+    volume?: boolean
+    contractorEgaisId?: boolean
+    expirationDate?: boolean
+    alcoholPercent?: boolean
+    labelBox?: boolean
+    labelPallet?: boolean
+    dateManufacture?: boolean
+    productionPlan?: boolean
+    orderNumber?: boolean
+    qualityCertificate?: boolean
+    piecesPerPackage?: boolean
+    packagingPerPallet?: boolean
+    labelsPerBox?: boolean
+    labelsPerPallet?: boolean
+    nl?: boolean
+    adInfo1?: boolean
+    adInfo2?: boolean
+    operatingHours?: boolean
+    db?: boolean
+    docId?: boolean
     status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -1704,22 +1954,42 @@ export namespace Prisma {
 
   export type ReportsSelectScalar = {
     id?: boolean
-    startDate?: boolean
-    endDate?: boolean
-    gtin?: boolean
-    manufactureDate?: boolean
-    bbd?: boolean
+    agent?: boolean
     batch?: boolean
     name?: boolean
     description?: boolean
+    fullName?: boolean
+    productBarcode?: boolean
+    volume?: boolean
+    contractorEgaisId?: boolean
+    expirationDate?: boolean
+    alcoholPercent?: boolean
+    labelBox?: boolean
+    labelPallet?: boolean
+    dateManufacture?: boolean
+    productionPlan?: boolean
+    orderNumber?: boolean
+    qualityCertificate?: boolean
+    piecesPerPackage?: boolean
+    packagingPerPallet?: boolean
+    labelsPerBox?: boolean
+    labelsPerPallet?: boolean
+    nl?: boolean
+    adInfo1?: boolean
+    adInfo2?: boolean
+    operatingHours?: boolean
+    db?: boolean
+    docId?: boolean
     status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ReportsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "startDate" | "endDate" | "gtin" | "manufactureDate" | "bbd" | "batch" | "name" | "description" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["reports"]>
+  export type ReportsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "agent" | "batch" | "name" | "description" | "fullName" | "productBarcode" | "volume" | "contractorEgaisId" | "expirationDate" | "alcoholPercent" | "labelBox" | "labelPallet" | "dateManufacture" | "productionPlan" | "orderNumber" | "qualityCertificate" | "piecesPerPackage" | "packagingPerPallet" | "labelsPerBox" | "labelsPerPallet" | "nl" | "adInfo1" | "adInfo2" | "operatingHours" | "db" | "docId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["reports"]>
   export type ReportsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     codes?: boolean | Reports$codesArgs<ExtArgs>
+    pallets?: boolean | Reports$palletsArgs<ExtArgs>
+    boxes?: boolean | Reports$boxesArgs<ExtArgs>
     _count?: boolean | ReportsCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ReportsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1729,17 +1999,37 @@ export namespace Prisma {
     name: "Reports"
     objects: {
       codes: Prisma.$CodesPayload<ExtArgs>[]
+      pallets: Prisma.$PalletPayload<ExtArgs>[]
+      boxes: Prisma.$BoxPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      startDate: Date
-      endDate: Date
-      gtin: string
-      manufactureDate: string
-      bbd: string
-      batch: string
-      name: string
-      description: string
+      agent: string | null
+      batch: string | null
+      name: string | null
+      description: string | null
+      fullName: string | null
+      productBarcode: string | null
+      volume: string | null
+      contractorEgaisId: string | null
+      expirationDate: string | null
+      alcoholPercent: string | null
+      labelBox: string | null
+      labelPallet: string | null
+      dateManufacture: string | null
+      productionPlan: string | null
+      orderNumber: string | null
+      qualityCertificate: string | null
+      piecesPerPackage: string | null
+      packagingPerPallet: string | null
+      labelsPerBox: string | null
+      labelsPerPallet: string | null
+      nl: string | null
+      adInfo1: string | null
+      adInfo2: string | null
+      operatingHours: string | null
+      db: string | null
+      docId: string | null
       status: $Enums.ReportStatus
       createdAt: Date
       updatedAt: Date
@@ -2138,6 +2428,8 @@ export namespace Prisma {
   export interface Prisma__ReportsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     codes<T extends Reports$codesArgs<ExtArgs> = {}>(args?: Subset<T, Reports$codesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CodesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pallets<T extends Reports$palletsArgs<ExtArgs> = {}>(args?: Subset<T, Reports$palletsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    boxes<T extends Reports$boxesArgs<ExtArgs> = {}>(args?: Subset<T, Reports$boxesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2168,14 +2460,32 @@ export namespace Prisma {
    */
   interface ReportsFieldRefs {
     readonly id: FieldRef<"Reports", 'String'>
-    readonly startDate: FieldRef<"Reports", 'DateTime'>
-    readonly endDate: FieldRef<"Reports", 'DateTime'>
-    readonly gtin: FieldRef<"Reports", 'String'>
-    readonly manufactureDate: FieldRef<"Reports", 'String'>
-    readonly bbd: FieldRef<"Reports", 'String'>
+    readonly agent: FieldRef<"Reports", 'String'>
     readonly batch: FieldRef<"Reports", 'String'>
     readonly name: FieldRef<"Reports", 'String'>
     readonly description: FieldRef<"Reports", 'String'>
+    readonly fullName: FieldRef<"Reports", 'String'>
+    readonly productBarcode: FieldRef<"Reports", 'String'>
+    readonly volume: FieldRef<"Reports", 'String'>
+    readonly contractorEgaisId: FieldRef<"Reports", 'String'>
+    readonly expirationDate: FieldRef<"Reports", 'String'>
+    readonly alcoholPercent: FieldRef<"Reports", 'String'>
+    readonly labelBox: FieldRef<"Reports", 'String'>
+    readonly labelPallet: FieldRef<"Reports", 'String'>
+    readonly dateManufacture: FieldRef<"Reports", 'String'>
+    readonly productionPlan: FieldRef<"Reports", 'String'>
+    readonly orderNumber: FieldRef<"Reports", 'String'>
+    readonly qualityCertificate: FieldRef<"Reports", 'String'>
+    readonly piecesPerPackage: FieldRef<"Reports", 'String'>
+    readonly packagingPerPallet: FieldRef<"Reports", 'String'>
+    readonly labelsPerBox: FieldRef<"Reports", 'String'>
+    readonly labelsPerPallet: FieldRef<"Reports", 'String'>
+    readonly nl: FieldRef<"Reports", 'String'>
+    readonly adInfo1: FieldRef<"Reports", 'String'>
+    readonly adInfo2: FieldRef<"Reports", 'String'>
+    readonly operatingHours: FieldRef<"Reports", 'String'>
+    readonly db: FieldRef<"Reports", 'String'>
+    readonly docId: FieldRef<"Reports", 'String'>
     readonly status: FieldRef<"Reports", 'ReportStatus'>
     readonly createdAt: FieldRef<"Reports", 'DateTime'>
     readonly updatedAt: FieldRef<"Reports", 'DateTime'>
@@ -2591,6 +2901,54 @@ export namespace Prisma {
   }
 
   /**
+   * Reports.pallets
+   */
+  export type Reports$palletsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pallet
+     */
+    select?: PalletSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pallet
+     */
+    omit?: PalletOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PalletInclude<ExtArgs> | null
+    where?: PalletWhereInput
+    orderBy?: PalletOrderByWithRelationInput | PalletOrderByWithRelationInput[]
+    cursor?: PalletWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PalletScalarFieldEnum | PalletScalarFieldEnum[]
+  }
+
+  /**
+   * Reports.boxes
+   */
+  export type Reports$boxesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Box
+     */
+    select?: BoxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Box
+     */
+    omit?: BoxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BoxInclude<ExtArgs> | null
+    where?: BoxWhereInput
+    orderBy?: BoxOrderByWithRelationInput | BoxOrderByWithRelationInput[]
+    cursor?: BoxWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BoxScalarFieldEnum | BoxScalarFieldEnum[]
+  }
+
+  /**
    * Reports without action
    */
   export type ReportsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2634,37 +2992,40 @@ export namespace Prisma {
   export type CodesMinAggregateOutputType = {
     id: string | null
     code: string | null
-    gtin: string | null
+    akciz: string | null
     boxNumber: number | null
     boxLabel: string | null
     palletNumber: number | null
     palletLabel: string | null
     status: $Enums.CodeStatus | null
     reportId: string | null
+    boxId: string | null
   }
 
   export type CodesMaxAggregateOutputType = {
     id: string | null
     code: string | null
-    gtin: string | null
+    akciz: string | null
     boxNumber: number | null
     boxLabel: string | null
     palletNumber: number | null
     palletLabel: string | null
     status: $Enums.CodeStatus | null
     reportId: string | null
+    boxId: string | null
   }
 
   export type CodesCountAggregateOutputType = {
     id: number
     code: number
-    gtin: number
+    akciz: number
     boxNumber: number
     boxLabel: number
     palletNumber: number
     palletLabel: number
     status: number
     reportId: number
+    boxId: number
     _all: number
   }
 
@@ -2682,37 +3043,40 @@ export namespace Prisma {
   export type CodesMinAggregateInputType = {
     id?: true
     code?: true
-    gtin?: true
+    akciz?: true
     boxNumber?: true
     boxLabel?: true
     palletNumber?: true
     palletLabel?: true
     status?: true
     reportId?: true
+    boxId?: true
   }
 
   export type CodesMaxAggregateInputType = {
     id?: true
     code?: true
-    gtin?: true
+    akciz?: true
     boxNumber?: true
     boxLabel?: true
     palletNumber?: true
     palletLabel?: true
     status?: true
     reportId?: true
+    boxId?: true
   }
 
   export type CodesCountAggregateInputType = {
     id?: true
     code?: true
-    gtin?: true
+    akciz?: true
     boxNumber?: true
     boxLabel?: true
     palletNumber?: true
     palletLabel?: true
     status?: true
     reportId?: true
+    boxId?: true
     _all?: true
   }
 
@@ -2805,13 +3169,14 @@ export namespace Prisma {
   export type CodesGroupByOutputType = {
     id: string
     code: string
-    gtin: string
+    akciz: string
     boxNumber: number | null
     boxLabel: string | null
     palletNumber: number | null
     palletLabel: string | null
     status: $Enums.CodeStatus
     reportId: string
+    boxId: string | null
     _count: CodesCountAggregateOutputType | null
     _avg: CodesAvgAggregateOutputType | null
     _sum: CodesSumAggregateOutputType | null
@@ -2836,80 +3201,92 @@ export namespace Prisma {
   export type CodesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    gtin?: boolean
+    akciz?: boolean
     boxNumber?: boolean
     boxLabel?: boolean
     palletNumber?: boolean
     palletLabel?: boolean
     status?: boolean
     reportId?: boolean
+    boxId?: boolean
     report?: boolean | ReportsDefaultArgs<ExtArgs>
+    box?: boolean | Codes$boxArgs<ExtArgs>
   }, ExtArgs["result"]["codes"]>
 
   export type CodesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    gtin?: boolean
+    akciz?: boolean
     boxNumber?: boolean
     boxLabel?: boolean
     palletNumber?: boolean
     palletLabel?: boolean
     status?: boolean
     reportId?: boolean
+    boxId?: boolean
     report?: boolean | ReportsDefaultArgs<ExtArgs>
+    box?: boolean | Codes$boxArgs<ExtArgs>
   }, ExtArgs["result"]["codes"]>
 
   export type CodesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    gtin?: boolean
+    akciz?: boolean
     boxNumber?: boolean
     boxLabel?: boolean
     palletNumber?: boolean
     palletLabel?: boolean
     status?: boolean
     reportId?: boolean
+    boxId?: boolean
     report?: boolean | ReportsDefaultArgs<ExtArgs>
+    box?: boolean | Codes$boxArgs<ExtArgs>
   }, ExtArgs["result"]["codes"]>
 
   export type CodesSelectScalar = {
     id?: boolean
     code?: boolean
-    gtin?: boolean
+    akciz?: boolean
     boxNumber?: boolean
     boxLabel?: boolean
     palletNumber?: boolean
     palletLabel?: boolean
     status?: boolean
     reportId?: boolean
+    boxId?: boolean
   }
 
-  export type CodesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "gtin" | "boxNumber" | "boxLabel" | "palletNumber" | "palletLabel" | "status" | "reportId", ExtArgs["result"]["codes"]>
+  export type CodesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "akciz" | "boxNumber" | "boxLabel" | "palletNumber" | "palletLabel" | "status" | "reportId" | "boxId", ExtArgs["result"]["codes"]>
   export type CodesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     report?: boolean | ReportsDefaultArgs<ExtArgs>
+    box?: boolean | Codes$boxArgs<ExtArgs>
   }
   export type CodesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     report?: boolean | ReportsDefaultArgs<ExtArgs>
+    box?: boolean | Codes$boxArgs<ExtArgs>
   }
   export type CodesIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     report?: boolean | ReportsDefaultArgs<ExtArgs>
+    box?: boolean | Codes$boxArgs<ExtArgs>
   }
 
   export type $CodesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Codes"
     objects: {
       report: Prisma.$ReportsPayload<ExtArgs>
+      box: Prisma.$BoxPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       code: string
-      gtin: string
+      akciz: string
       boxNumber: number | null
       boxLabel: string | null
       palletNumber: number | null
       palletLabel: string | null
       status: $Enums.CodeStatus
       reportId: string
+      boxId: string | null
     }, ExtArgs["result"]["codes"]>
     composites: {}
   }
@@ -3305,6 +3682,7 @@ export namespace Prisma {
   export interface Prisma__CodesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     report<T extends ReportsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ReportsDefaultArgs<ExtArgs>>): Prisma__ReportsClient<$Result.GetResult<Prisma.$ReportsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    box<T extends Codes$boxArgs<ExtArgs> = {}>(args?: Subset<T, Codes$boxArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3336,13 +3714,14 @@ export namespace Prisma {
   interface CodesFieldRefs {
     readonly id: FieldRef<"Codes", 'String'>
     readonly code: FieldRef<"Codes", 'String'>
-    readonly gtin: FieldRef<"Codes", 'String'>
+    readonly akciz: FieldRef<"Codes", 'String'>
     readonly boxNumber: FieldRef<"Codes", 'Int'>
     readonly boxLabel: FieldRef<"Codes", 'String'>
     readonly palletNumber: FieldRef<"Codes", 'Int'>
     readonly palletLabel: FieldRef<"Codes", 'String'>
     readonly status: FieldRef<"Codes", 'CodeStatus'>
     readonly reportId: FieldRef<"Codes", 'String'>
+    readonly boxId: FieldRef<"Codes", 'String'>
   }
     
 
@@ -3739,6 +4118,25 @@ export namespace Prisma {
   }
 
   /**
+   * Codes.box
+   */
+  export type Codes$boxArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Box
+     */
+    select?: BoxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Box
+     */
+    omit?: BoxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BoxInclude<ExtArgs> | null
+    where?: BoxWhereInput
+  }
+
+  /**
    * Codes without action
    */
   export type CodesDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3758,459 +4156,413 @@ export namespace Prisma {
 
 
   /**
-   * Model ShipmentTask
+   * Model Pallet
    */
 
-  export type AggregateShipmentTask = {
-    _count: ShipmentTaskCountAggregateOutputType | null
-    _avg: ShipmentTaskAvgAggregateOutputType | null
-    _sum: ShipmentTaskSumAggregateOutputType | null
-    _min: ShipmentTaskMinAggregateOutputType | null
-    _max: ShipmentTaskMaxAggregateOutputType | null
+  export type AggregatePallet = {
+    _count: PalletCountAggregateOutputType | null
+    _avg: PalletAvgAggregateOutputType | null
+    _sum: PalletSumAggregateOutputType | null
+    _min: PalletMinAggregateOutputType | null
+    _max: PalletMaxAggregateOutputType | null
   }
 
-  export type ShipmentTaskAvgAggregateOutputType = {
-    agent: number | null
-    count: number | null
+  export type PalletAvgAggregateOutputType = {
+    palletNumber: number | null
   }
 
-  export type ShipmentTaskSumAggregateOutputType = {
-    agent: number | null
-    count: number | null
+  export type PalletSumAggregateOutputType = {
+    palletNumber: number | null
   }
 
-  export type ShipmentTaskMinAggregateOutputType = {
+  export type PalletMinAggregateOutputType = {
     id: string | null
-    group: string | null
-    shippingDoc: string | null
-    nomerTn: string | null
-    country: string | null
-    agent: number | null
-    contract: string | null
-    count: number | null
-    operationDate: Date | null
+    palletNumber: number | null
+    palletLabel: string | null
+    status: $Enums.PalletStatus | null
+    reportId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type ShipmentTaskMaxAggregateOutputType = {
+  export type PalletMaxAggregateOutputType = {
     id: string | null
-    group: string | null
-    shippingDoc: string | null
-    nomerTn: string | null
-    country: string | null
-    agent: number | null
-    contract: string | null
-    count: number | null
-    operationDate: Date | null
+    palletNumber: number | null
+    palletLabel: string | null
+    status: $Enums.PalletStatus | null
+    reportId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type ShipmentTaskCountAggregateOutputType = {
+  export type PalletCountAggregateOutputType = {
     id: number
-    group: number
-    shippingDoc: number
-    nomerTn: number
-    country: number
-    agent: number
-    contract: number
-    count: number
-    operationDate: number
+    palletNumber: number
+    palletLabel: number
+    status: number
+    reportId: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
 
-  export type ShipmentTaskAvgAggregateInputType = {
-    agent?: true
-    count?: true
+  export type PalletAvgAggregateInputType = {
+    palletNumber?: true
   }
 
-  export type ShipmentTaskSumAggregateInputType = {
-    agent?: true
-    count?: true
+  export type PalletSumAggregateInputType = {
+    palletNumber?: true
   }
 
-  export type ShipmentTaskMinAggregateInputType = {
+  export type PalletMinAggregateInputType = {
     id?: true
-    group?: true
-    shippingDoc?: true
-    nomerTn?: true
-    country?: true
-    agent?: true
-    contract?: true
-    count?: true
-    operationDate?: true
+    palletNumber?: true
+    palletLabel?: true
+    status?: true
+    reportId?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type ShipmentTaskMaxAggregateInputType = {
+  export type PalletMaxAggregateInputType = {
     id?: true
-    group?: true
-    shippingDoc?: true
-    nomerTn?: true
-    country?: true
-    agent?: true
-    contract?: true
-    count?: true
-    operationDate?: true
+    palletNumber?: true
+    palletLabel?: true
+    status?: true
+    reportId?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type ShipmentTaskCountAggregateInputType = {
+  export type PalletCountAggregateInputType = {
     id?: true
-    group?: true
-    shippingDoc?: true
-    nomerTn?: true
-    country?: true
-    agent?: true
-    contract?: true
-    count?: true
-    operationDate?: true
+    palletNumber?: true
+    palletLabel?: true
+    status?: true
+    reportId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
   }
 
-  export type ShipmentTaskAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ShipmentTask to aggregate.
+     * Filter which Pallet to aggregate.
      */
-    where?: ShipmentTaskWhereInput
+    where?: PalletWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentTasks to fetch.
+     * Determine the order of Pallets to fetch.
      */
-    orderBy?: ShipmentTaskOrderByWithRelationInput | ShipmentTaskOrderByWithRelationInput[]
+    orderBy?: PalletOrderByWithRelationInput | PalletOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: ShipmentTaskWhereUniqueInput
+    cursor?: PalletWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentTasks from the position of the cursor.
+     * Take `±n` Pallets from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentTasks.
+     * Skip the first `n` Pallets.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned ShipmentTasks
+     * Count returned Pallets
     **/
-    _count?: true | ShipmentTaskCountAggregateInputType
+    _count?: true | PalletCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: ShipmentTaskAvgAggregateInputType
+    _avg?: PalletAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: ShipmentTaskSumAggregateInputType
+    _sum?: PalletSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: ShipmentTaskMinAggregateInputType
+    _min?: PalletMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: ShipmentTaskMaxAggregateInputType
+    _max?: PalletMaxAggregateInputType
   }
 
-  export type GetShipmentTaskAggregateType<T extends ShipmentTaskAggregateArgs> = {
-        [P in keyof T & keyof AggregateShipmentTask]: P extends '_count' | 'count'
+  export type GetPalletAggregateType<T extends PalletAggregateArgs> = {
+        [P in keyof T & keyof AggregatePallet]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateShipmentTask[P]>
-      : GetScalarType<T[P], AggregateShipmentTask[P]>
+        : GetScalarType<T[P], AggregatePallet[P]>
+      : GetScalarType<T[P], AggregatePallet[P]>
   }
 
 
 
 
-  export type ShipmentTaskGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ShipmentTaskWhereInput
-    orderBy?: ShipmentTaskOrderByWithAggregationInput | ShipmentTaskOrderByWithAggregationInput[]
-    by: ShipmentTaskScalarFieldEnum[] | ShipmentTaskScalarFieldEnum
-    having?: ShipmentTaskScalarWhereWithAggregatesInput
+  export type PalletGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PalletWhereInput
+    orderBy?: PalletOrderByWithAggregationInput | PalletOrderByWithAggregationInput[]
+    by: PalletScalarFieldEnum[] | PalletScalarFieldEnum
+    having?: PalletScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: ShipmentTaskCountAggregateInputType | true
-    _avg?: ShipmentTaskAvgAggregateInputType
-    _sum?: ShipmentTaskSumAggregateInputType
-    _min?: ShipmentTaskMinAggregateInputType
-    _max?: ShipmentTaskMaxAggregateInputType
+    _count?: PalletCountAggregateInputType | true
+    _avg?: PalletAvgAggregateInputType
+    _sum?: PalletSumAggregateInputType
+    _min?: PalletMinAggregateInputType
+    _max?: PalletMaxAggregateInputType
   }
 
-  export type ShipmentTaskGroupByOutputType = {
+  export type PalletGroupByOutputType = {
     id: string
-    group: string
-    shippingDoc: string
-    nomerTn: string | null
-    country: string
-    agent: number
-    contract: string | null
-    count: number
-    operationDate: Date
+    palletNumber: number | null
+    palletLabel: string | null
+    status: $Enums.PalletStatus
+    reportId: string
     createdAt: Date
     updatedAt: Date
-    _count: ShipmentTaskCountAggregateOutputType | null
-    _avg: ShipmentTaskAvgAggregateOutputType | null
-    _sum: ShipmentTaskSumAggregateOutputType | null
-    _min: ShipmentTaskMinAggregateOutputType | null
-    _max: ShipmentTaskMaxAggregateOutputType | null
+    _count: PalletCountAggregateOutputType | null
+    _avg: PalletAvgAggregateOutputType | null
+    _sum: PalletSumAggregateOutputType | null
+    _min: PalletMinAggregateOutputType | null
+    _max: PalletMaxAggregateOutputType | null
   }
 
-  type GetShipmentTaskGroupByPayload<T extends ShipmentTaskGroupByArgs> = Prisma.PrismaPromise<
+  type GetPalletGroupByPayload<T extends PalletGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<ShipmentTaskGroupByOutputType, T['by']> &
+      PickEnumerable<PalletGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof ShipmentTaskGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof PalletGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], ShipmentTaskGroupByOutputType[P]>
-            : GetScalarType<T[P], ShipmentTaskGroupByOutputType[P]>
+              : GetScalarType<T[P], PalletGroupByOutputType[P]>
+            : GetScalarType<T[P], PalletGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type ShipmentTaskSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PalletSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    group?: boolean
-    shippingDoc?: boolean
-    nomerTn?: boolean
-    country?: boolean
-    agent?: boolean
-    contract?: boolean
-    count?: boolean
-    operationDate?: boolean
+    palletNumber?: boolean
+    palletLabel?: boolean
+    status?: boolean
+    reportId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    products?: boolean | ShipmentTask$productsArgs<ExtArgs>
-    labels?: boolean | ShipmentTask$labelsArgs<ExtArgs>
-    _count?: boolean | ShipmentTaskCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["shipmentTask"]>
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+    boxes?: boolean | Pallet$boxesArgs<ExtArgs>
+    _count?: boolean | PalletCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pallet"]>
 
-  export type ShipmentTaskSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PalletSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    group?: boolean
-    shippingDoc?: boolean
-    nomerTn?: boolean
-    country?: boolean
-    agent?: boolean
-    contract?: boolean
-    count?: boolean
-    operationDate?: boolean
+    palletNumber?: boolean
+    palletLabel?: boolean
+    status?: boolean
+    reportId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-  }, ExtArgs["result"]["shipmentTask"]>
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pallet"]>
 
-  export type ShipmentTaskSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PalletSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    group?: boolean
-    shippingDoc?: boolean
-    nomerTn?: boolean
-    country?: boolean
-    agent?: boolean
-    contract?: boolean
-    count?: boolean
-    operationDate?: boolean
+    palletNumber?: boolean
+    palletLabel?: boolean
+    status?: boolean
+    reportId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-  }, ExtArgs["result"]["shipmentTask"]>
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pallet"]>
 
-  export type ShipmentTaskSelectScalar = {
+  export type PalletSelectScalar = {
     id?: boolean
-    group?: boolean
-    shippingDoc?: boolean
-    nomerTn?: boolean
-    country?: boolean
-    agent?: boolean
-    contract?: boolean
-    count?: boolean
-    operationDate?: boolean
+    palletNumber?: boolean
+    palletLabel?: boolean
+    status?: boolean
+    reportId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ShipmentTaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "group" | "shippingDoc" | "nomerTn" | "country" | "agent" | "contract" | "count" | "operationDate" | "createdAt" | "updatedAt", ExtArgs["result"]["shipmentTask"]>
-  export type ShipmentTaskInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    products?: boolean | ShipmentTask$productsArgs<ExtArgs>
-    labels?: boolean | ShipmentTask$labelsArgs<ExtArgs>
-    _count?: boolean | ShipmentTaskCountOutputTypeDefaultArgs<ExtArgs>
+  export type PalletOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "palletNumber" | "palletLabel" | "status" | "reportId" | "createdAt" | "updatedAt", ExtArgs["result"]["pallet"]>
+  export type PalletInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+    boxes?: boolean | Pallet$boxesArgs<ExtArgs>
+    _count?: boolean | PalletCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type ShipmentTaskIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type ShipmentTaskIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type PalletIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+  }
+  export type PalletIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+  }
 
-  export type $ShipmentTaskPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "ShipmentTask"
+  export type $PalletPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Pallet"
     objects: {
-      products: Prisma.$ShipmentProductPayload<ExtArgs>[]
-      labels: Prisma.$ShipmentLabelPayload<ExtArgs>[]
+      report: Prisma.$ReportsPayload<ExtArgs>
+      boxes: Prisma.$BoxPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      group: string
-      shippingDoc: string
-      nomerTn: string | null
-      country: string
-      agent: number
-      contract: string | null
-      count: number
-      operationDate: Date
+      palletNumber: number | null
+      palletLabel: string | null
+      status: $Enums.PalletStatus
+      reportId: string
       createdAt: Date
       updatedAt: Date
-    }, ExtArgs["result"]["shipmentTask"]>
+    }, ExtArgs["result"]["pallet"]>
     composites: {}
   }
 
-  type ShipmentTaskGetPayload<S extends boolean | null | undefined | ShipmentTaskDefaultArgs> = $Result.GetResult<Prisma.$ShipmentTaskPayload, S>
+  type PalletGetPayload<S extends boolean | null | undefined | PalletDefaultArgs> = $Result.GetResult<Prisma.$PalletPayload, S>
 
-  type ShipmentTaskCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<ShipmentTaskFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: ShipmentTaskCountAggregateInputType | true
+  type PalletCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PalletFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PalletCountAggregateInputType | true
     }
 
-  export interface ShipmentTaskDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ShipmentTask'], meta: { name: 'ShipmentTask' } }
+  export interface PalletDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Pallet'], meta: { name: 'Pallet' } }
     /**
-     * Find zero or one ShipmentTask that matches the filter.
-     * @param {ShipmentTaskFindUniqueArgs} args - Arguments to find a ShipmentTask
+     * Find zero or one Pallet that matches the filter.
+     * @param {PalletFindUniqueArgs} args - Arguments to find a Pallet
      * @example
-     * // Get one ShipmentTask
-     * const shipmentTask = await prisma.shipmentTask.findUnique({
+     * // Get one Pallet
+     * const pallet = await prisma.pallet.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends ShipmentTaskFindUniqueArgs>(args: SelectSubset<T, ShipmentTaskFindUniqueArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends PalletFindUniqueArgs>(args: SelectSubset<T, PalletFindUniqueArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one ShipmentTask that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Pallet that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {ShipmentTaskFindUniqueOrThrowArgs} args - Arguments to find a ShipmentTask
+     * @param {PalletFindUniqueOrThrowArgs} args - Arguments to find a Pallet
      * @example
-     * // Get one ShipmentTask
-     * const shipmentTask = await prisma.shipmentTask.findUniqueOrThrow({
+     * // Get one Pallet
+     * const pallet = await prisma.pallet.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ShipmentTaskFindUniqueOrThrowArgs>(args: SelectSubset<T, ShipmentTaskFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends PalletFindUniqueOrThrowArgs>(args: SelectSubset<T, PalletFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first ShipmentTask that matches the filter.
+     * Find the first Pallet that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentTaskFindFirstArgs} args - Arguments to find a ShipmentTask
+     * @param {PalletFindFirstArgs} args - Arguments to find a Pallet
      * @example
-     * // Get one ShipmentTask
-     * const shipmentTask = await prisma.shipmentTask.findFirst({
+     * // Get one Pallet
+     * const pallet = await prisma.pallet.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends ShipmentTaskFindFirstArgs>(args?: SelectSubset<T, ShipmentTaskFindFirstArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends PalletFindFirstArgs>(args?: SelectSubset<T, PalletFindFirstArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first ShipmentTask that matches the filter or
+     * Find the first Pallet that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentTaskFindFirstOrThrowArgs} args - Arguments to find a ShipmentTask
+     * @param {PalletFindFirstOrThrowArgs} args - Arguments to find a Pallet
      * @example
-     * // Get one ShipmentTask
-     * const shipmentTask = await prisma.shipmentTask.findFirstOrThrow({
+     * // Get one Pallet
+     * const pallet = await prisma.pallet.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends ShipmentTaskFindFirstOrThrowArgs>(args?: SelectSubset<T, ShipmentTaskFindFirstOrThrowArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends PalletFindFirstOrThrowArgs>(args?: SelectSubset<T, PalletFindFirstOrThrowArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more ShipmentTasks that matches the filter.
+     * Find zero or more Pallets that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentTaskFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {PalletFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all ShipmentTasks
-     * const shipmentTasks = await prisma.shipmentTask.findMany()
+     * // Get all Pallets
+     * const pallets = await prisma.pallet.findMany()
      * 
-     * // Get first 10 ShipmentTasks
-     * const shipmentTasks = await prisma.shipmentTask.findMany({ take: 10 })
+     * // Get first 10 Pallets
+     * const pallets = await prisma.pallet.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const shipmentTaskWithIdOnly = await prisma.shipmentTask.findMany({ select: { id: true } })
+     * const palletWithIdOnly = await prisma.pallet.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ShipmentTaskFindManyArgs>(args?: SelectSubset<T, ShipmentTaskFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends PalletFindManyArgs>(args?: SelectSubset<T, PalletFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a ShipmentTask.
-     * @param {ShipmentTaskCreateArgs} args - Arguments to create a ShipmentTask.
+     * Create a Pallet.
+     * @param {PalletCreateArgs} args - Arguments to create a Pallet.
      * @example
-     * // Create one ShipmentTask
-     * const ShipmentTask = await prisma.shipmentTask.create({
+     * // Create one Pallet
+     * const Pallet = await prisma.pallet.create({
      *   data: {
-     *     // ... data to create a ShipmentTask
+     *     // ... data to create a Pallet
      *   }
      * })
      * 
      */
-    create<T extends ShipmentTaskCreateArgs>(args: SelectSubset<T, ShipmentTaskCreateArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends PalletCreateArgs>(args: SelectSubset<T, PalletCreateArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many ShipmentTasks.
-     * @param {ShipmentTaskCreateManyArgs} args - Arguments to create many ShipmentTasks.
+     * Create many Pallets.
+     * @param {PalletCreateManyArgs} args - Arguments to create many Pallets.
      * @example
-     * // Create many ShipmentTasks
-     * const shipmentTask = await prisma.shipmentTask.createMany({
+     * // Create many Pallets
+     * const pallet = await prisma.pallet.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends ShipmentTaskCreateManyArgs>(args?: SelectSubset<T, ShipmentTaskCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends PalletCreateManyArgs>(args?: SelectSubset<T, PalletCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many ShipmentTasks and returns the data saved in the database.
-     * @param {ShipmentTaskCreateManyAndReturnArgs} args - Arguments to create many ShipmentTasks.
+     * Create many Pallets and returns the data saved in the database.
+     * @param {PalletCreateManyAndReturnArgs} args - Arguments to create many Pallets.
      * @example
-     * // Create many ShipmentTasks
-     * const shipmentTask = await prisma.shipmentTask.createManyAndReturn({
+     * // Create many Pallets
+     * const pallet = await prisma.pallet.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many ShipmentTasks and only return the `id`
-     * const shipmentTaskWithIdOnly = await prisma.shipmentTask.createManyAndReturn({
+     * // Create many Pallets and only return the `id`
+     * const palletWithIdOnly = await prisma.pallet.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -4220,28 +4572,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends ShipmentTaskCreateManyAndReturnArgs>(args?: SelectSubset<T, ShipmentTaskCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends PalletCreateManyAndReturnArgs>(args?: SelectSubset<T, PalletCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a ShipmentTask.
-     * @param {ShipmentTaskDeleteArgs} args - Arguments to delete one ShipmentTask.
+     * Delete a Pallet.
+     * @param {PalletDeleteArgs} args - Arguments to delete one Pallet.
      * @example
-     * // Delete one ShipmentTask
-     * const ShipmentTask = await prisma.shipmentTask.delete({
+     * // Delete one Pallet
+     * const Pallet = await prisma.pallet.delete({
      *   where: {
-     *     // ... filter to delete one ShipmentTask
+     *     // ... filter to delete one Pallet
      *   }
      * })
      * 
      */
-    delete<T extends ShipmentTaskDeleteArgs>(args: SelectSubset<T, ShipmentTaskDeleteArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends PalletDeleteArgs>(args: SelectSubset<T, PalletDeleteArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one ShipmentTask.
-     * @param {ShipmentTaskUpdateArgs} args - Arguments to update one ShipmentTask.
+     * Update one Pallet.
+     * @param {PalletUpdateArgs} args - Arguments to update one Pallet.
      * @example
-     * // Update one ShipmentTask
-     * const shipmentTask = await prisma.shipmentTask.update({
+     * // Update one Pallet
+     * const pallet = await prisma.pallet.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -4251,30 +4603,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ShipmentTaskUpdateArgs>(args: SelectSubset<T, ShipmentTaskUpdateArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends PalletUpdateArgs>(args: SelectSubset<T, PalletUpdateArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more ShipmentTasks.
-     * @param {ShipmentTaskDeleteManyArgs} args - Arguments to filter ShipmentTasks to delete.
+     * Delete zero or more Pallets.
+     * @param {PalletDeleteManyArgs} args - Arguments to filter Pallets to delete.
      * @example
-     * // Delete a few ShipmentTasks
-     * const { count } = await prisma.shipmentTask.deleteMany({
+     * // Delete a few Pallets
+     * const { count } = await prisma.pallet.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends ShipmentTaskDeleteManyArgs>(args?: SelectSubset<T, ShipmentTaskDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends PalletDeleteManyArgs>(args?: SelectSubset<T, PalletDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ShipmentTasks.
+     * Update zero or more Pallets.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentTaskUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {PalletUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many ShipmentTasks
-     * const shipmentTask = await prisma.shipmentTask.updateMany({
+     * // Update many Pallets
+     * const pallet = await prisma.pallet.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -4284,14 +4636,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends ShipmentTaskUpdateManyArgs>(args: SelectSubset<T, ShipmentTaskUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends PalletUpdateManyArgs>(args: SelectSubset<T, PalletUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ShipmentTasks and returns the data updated in the database.
-     * @param {ShipmentTaskUpdateManyAndReturnArgs} args - Arguments to update many ShipmentTasks.
+     * Update zero or more Pallets and returns the data updated in the database.
+     * @param {PalletUpdateManyAndReturnArgs} args - Arguments to update many Pallets.
      * @example
-     * // Update many ShipmentTasks
-     * const shipmentTask = await prisma.shipmentTask.updateManyAndReturn({
+     * // Update many Pallets
+     * const pallet = await prisma.pallet.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -4300,8 +4652,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more ShipmentTasks and only return the `id`
-     * const shipmentTaskWithIdOnly = await prisma.shipmentTask.updateManyAndReturn({
+     * // Update zero or more Pallets and only return the `id`
+     * const palletWithIdOnly = await prisma.pallet.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -4314,56 +4666,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends ShipmentTaskUpdateManyAndReturnArgs>(args: SelectSubset<T, ShipmentTaskUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends PalletUpdateManyAndReturnArgs>(args: SelectSubset<T, PalletUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one ShipmentTask.
-     * @param {ShipmentTaskUpsertArgs} args - Arguments to update or create a ShipmentTask.
+     * Create or update one Pallet.
+     * @param {PalletUpsertArgs} args - Arguments to update or create a Pallet.
      * @example
-     * // Update or create a ShipmentTask
-     * const shipmentTask = await prisma.shipmentTask.upsert({
+     * // Update or create a Pallet
+     * const pallet = await prisma.pallet.upsert({
      *   create: {
-     *     // ... data to create a ShipmentTask
+     *     // ... data to create a Pallet
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the ShipmentTask we want to update
+     *     // ... the filter for the Pallet we want to update
      *   }
      * })
      */
-    upsert<T extends ShipmentTaskUpsertArgs>(args: SelectSubset<T, ShipmentTaskUpsertArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends PalletUpsertArgs>(args: SelectSubset<T, PalletUpsertArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of ShipmentTasks.
+     * Count the number of Pallets.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentTaskCountArgs} args - Arguments to filter ShipmentTasks to count.
+     * @param {PalletCountArgs} args - Arguments to filter Pallets to count.
      * @example
-     * // Count the number of ShipmentTasks
-     * const count = await prisma.shipmentTask.count({
+     * // Count the number of Pallets
+     * const count = await prisma.pallet.count({
      *   where: {
-     *     // ... the filter for the ShipmentTasks we want to count
+     *     // ... the filter for the Pallets we want to count
      *   }
      * })
     **/
-    count<T extends ShipmentTaskCountArgs>(
-      args?: Subset<T, ShipmentTaskCountArgs>,
+    count<T extends PalletCountArgs>(
+      args?: Subset<T, PalletCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], ShipmentTaskCountAggregateOutputType>
+          : GetScalarType<T['select'], PalletCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a ShipmentTask.
+     * Allows you to perform aggregations operations on a Pallet.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentTaskAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {PalletAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -4383,13 +4735,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends ShipmentTaskAggregateArgs>(args: Subset<T, ShipmentTaskAggregateArgs>): Prisma.PrismaPromise<GetShipmentTaskAggregateType<T>>
+    aggregate<T extends PalletAggregateArgs>(args: Subset<T, PalletAggregateArgs>): Prisma.PrismaPromise<GetPalletAggregateType<T>>
 
     /**
-     * Group by ShipmentTask.
+     * Group by Pallet.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentTaskGroupByArgs} args - Group by arguments.
+     * @param {PalletGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -4404,14 +4756,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends ShipmentTaskGroupByArgs,
+      T extends PalletGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: ShipmentTaskGroupByArgs['orderBy'] }
-        : { orderBy?: ShipmentTaskGroupByArgs['orderBy'] },
+        ? { orderBy: PalletGroupByArgs['orderBy'] }
+        : { orderBy?: PalletGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -4460,23 +4812,23 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, ShipmentTaskGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetShipmentTaskGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, PalletGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPalletGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the ShipmentTask model
+   * Fields of the Pallet model
    */
-  readonly fields: ShipmentTaskFieldRefs;
+  readonly fields: PalletFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for ShipmentTask.
+   * The delegate class that acts as a "Promise-like" for Pallet.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ShipmentTaskClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__PalletClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    products<T extends ShipmentTask$productsArgs<ExtArgs> = {}>(args?: Subset<T, ShipmentTask$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    labels<T extends ShipmentTask$labelsArgs<ExtArgs> = {}>(args?: Subset<T, ShipmentTask$labelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    report<T extends ReportsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ReportsDefaultArgs<ExtArgs>>): Prisma__ReportsClient<$Result.GetResult<Prisma.$ReportsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    boxes<T extends Pallet$boxesArgs<ExtArgs> = {}>(args?: Subset<T, Pallet$boxesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4503,874 +4855,881 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the ShipmentTask model
+   * Fields of the Pallet model
    */
-  interface ShipmentTaskFieldRefs {
-    readonly id: FieldRef<"ShipmentTask", 'String'>
-    readonly group: FieldRef<"ShipmentTask", 'String'>
-    readonly shippingDoc: FieldRef<"ShipmentTask", 'String'>
-    readonly nomerTn: FieldRef<"ShipmentTask", 'String'>
-    readonly country: FieldRef<"ShipmentTask", 'String'>
-    readonly agent: FieldRef<"ShipmentTask", 'Int'>
-    readonly contract: FieldRef<"ShipmentTask", 'String'>
-    readonly count: FieldRef<"ShipmentTask", 'Int'>
-    readonly operationDate: FieldRef<"ShipmentTask", 'DateTime'>
-    readonly createdAt: FieldRef<"ShipmentTask", 'DateTime'>
-    readonly updatedAt: FieldRef<"ShipmentTask", 'DateTime'>
+  interface PalletFieldRefs {
+    readonly id: FieldRef<"Pallet", 'String'>
+    readonly palletNumber: FieldRef<"Pallet", 'Int'>
+    readonly palletLabel: FieldRef<"Pallet", 'String'>
+    readonly status: FieldRef<"Pallet", 'PalletStatus'>
+    readonly reportId: FieldRef<"Pallet", 'String'>
+    readonly createdAt: FieldRef<"Pallet", 'DateTime'>
+    readonly updatedAt: FieldRef<"Pallet", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * ShipmentTask findUnique
+   * Pallet findUnique
    */
-  export type ShipmentTaskFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentTaskSelect<ExtArgs> | null
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentTaskInclude<ExtArgs> | null
+    include?: PalletInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentTask to fetch.
+     * Filter, which Pallet to fetch.
      */
-    where: ShipmentTaskWhereUniqueInput
+    where: PalletWhereUniqueInput
   }
 
   /**
-   * ShipmentTask findUniqueOrThrow
+   * Pallet findUniqueOrThrow
    */
-  export type ShipmentTaskFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentTaskSelect<ExtArgs> | null
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentTaskInclude<ExtArgs> | null
+    include?: PalletInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentTask to fetch.
+     * Filter, which Pallet to fetch.
      */
-    where: ShipmentTaskWhereUniqueInput
+    where: PalletWhereUniqueInput
   }
 
   /**
-   * ShipmentTask findFirst
+   * Pallet findFirst
    */
-  export type ShipmentTaskFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentTaskSelect<ExtArgs> | null
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentTaskInclude<ExtArgs> | null
+    include?: PalletInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentTask to fetch.
+     * Filter, which Pallet to fetch.
      */
-    where?: ShipmentTaskWhereInput
+    where?: PalletWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentTasks to fetch.
+     * Determine the order of Pallets to fetch.
      */
-    orderBy?: ShipmentTaskOrderByWithRelationInput | ShipmentTaskOrderByWithRelationInput[]
+    orderBy?: PalletOrderByWithRelationInput | PalletOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ShipmentTasks.
+     * Sets the position for searching for Pallets.
      */
-    cursor?: ShipmentTaskWhereUniqueInput
+    cursor?: PalletWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentTasks from the position of the cursor.
+     * Take `±n` Pallets from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentTasks.
+     * Skip the first `n` Pallets.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ShipmentTasks.
+     * Filter by unique combinations of Pallets.
      */
-    distinct?: ShipmentTaskScalarFieldEnum | ShipmentTaskScalarFieldEnum[]
+    distinct?: PalletScalarFieldEnum | PalletScalarFieldEnum[]
   }
 
   /**
-   * ShipmentTask findFirstOrThrow
+   * Pallet findFirstOrThrow
    */
-  export type ShipmentTaskFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentTaskSelect<ExtArgs> | null
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentTaskInclude<ExtArgs> | null
+    include?: PalletInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentTask to fetch.
+     * Filter, which Pallet to fetch.
      */
-    where?: ShipmentTaskWhereInput
+    where?: PalletWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentTasks to fetch.
+     * Determine the order of Pallets to fetch.
      */
-    orderBy?: ShipmentTaskOrderByWithRelationInput | ShipmentTaskOrderByWithRelationInput[]
+    orderBy?: PalletOrderByWithRelationInput | PalletOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ShipmentTasks.
+     * Sets the position for searching for Pallets.
      */
-    cursor?: ShipmentTaskWhereUniqueInput
+    cursor?: PalletWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentTasks from the position of the cursor.
+     * Take `±n` Pallets from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentTasks.
+     * Skip the first `n` Pallets.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ShipmentTasks.
+     * Filter by unique combinations of Pallets.
      */
-    distinct?: ShipmentTaskScalarFieldEnum | ShipmentTaskScalarFieldEnum[]
+    distinct?: PalletScalarFieldEnum | PalletScalarFieldEnum[]
   }
 
   /**
-   * ShipmentTask findMany
+   * Pallet findMany
    */
-  export type ShipmentTaskFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentTaskSelect<ExtArgs> | null
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentTaskInclude<ExtArgs> | null
+    include?: PalletInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentTasks to fetch.
+     * Filter, which Pallets to fetch.
      */
-    where?: ShipmentTaskWhereInput
+    where?: PalletWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentTasks to fetch.
+     * Determine the order of Pallets to fetch.
      */
-    orderBy?: ShipmentTaskOrderByWithRelationInput | ShipmentTaskOrderByWithRelationInput[]
+    orderBy?: PalletOrderByWithRelationInput | PalletOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing ShipmentTasks.
+     * Sets the position for listing Pallets.
      */
-    cursor?: ShipmentTaskWhereUniqueInput
+    cursor?: PalletWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentTasks from the position of the cursor.
+     * Take `±n` Pallets from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentTasks.
+     * Skip the first `n` Pallets.
      */
     skip?: number
-    distinct?: ShipmentTaskScalarFieldEnum | ShipmentTaskScalarFieldEnum[]
+    distinct?: PalletScalarFieldEnum | PalletScalarFieldEnum[]
   }
 
   /**
-   * ShipmentTask create
+   * Pallet create
    */
-  export type ShipmentTaskCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentTaskSelect<ExtArgs> | null
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentTaskInclude<ExtArgs> | null
+    include?: PalletInclude<ExtArgs> | null
     /**
-     * The data needed to create a ShipmentTask.
+     * The data needed to create a Pallet.
      */
-    data: XOR<ShipmentTaskCreateInput, ShipmentTaskUncheckedCreateInput>
+    data: XOR<PalletCreateInput, PalletUncheckedCreateInput>
   }
 
   /**
-   * ShipmentTask createMany
+   * Pallet createMany
    */
-  export type ShipmentTaskCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many ShipmentTasks.
+     * The data used to create many Pallets.
      */
-    data: ShipmentTaskCreateManyInput | ShipmentTaskCreateManyInput[]
+    data: PalletCreateManyInput | PalletCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * ShipmentTask createManyAndReturn
+   * Pallet createManyAndReturn
    */
-  export type ShipmentTaskCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentTaskSelectCreateManyAndReturn<ExtArgs> | null
+    select?: PalletSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
-     * The data used to create many ShipmentTasks.
+     * The data used to create many Pallets.
      */
-    data: ShipmentTaskCreateManyInput | ShipmentTaskCreateManyInput[]
+    data: PalletCreateManyInput | PalletCreateManyInput[]
     skipDuplicates?: boolean
-  }
-
-  /**
-   * ShipmentTask update
-   */
-  export type ShipmentTaskUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ShipmentTask
-     */
-    select?: ShipmentTaskSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the ShipmentTask
-     */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentTaskInclude<ExtArgs> | null
-    /**
-     * The data needed to update a ShipmentTask.
-     */
-    data: XOR<ShipmentTaskUpdateInput, ShipmentTaskUncheckedUpdateInput>
-    /**
-     * Choose, which ShipmentTask to update.
-     */
-    where: ShipmentTaskWhereUniqueInput
+    include?: PalletIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * ShipmentTask updateMany
+   * Pallet update
    */
-  export type ShipmentTaskUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update ShipmentTasks.
+     * Select specific fields to fetch from the Pallet
      */
-    data: XOR<ShipmentTaskUpdateManyMutationInput, ShipmentTaskUncheckedUpdateManyInput>
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Filter which ShipmentTasks to update
+     * Omit specific fields from the Pallet
      */
-    where?: ShipmentTaskWhereInput
+    omit?: PalletOmit<ExtArgs> | null
     /**
-     * Limit how many ShipmentTasks to update.
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PalletInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Pallet.
+     */
+    data: XOR<PalletUpdateInput, PalletUncheckedUpdateInput>
+    /**
+     * Choose, which Pallet to update.
+     */
+    where: PalletWhereUniqueInput
+  }
+
+  /**
+   * Pallet updateMany
+   */
+  export type PalletUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Pallets.
+     */
+    data: XOR<PalletUpdateManyMutationInput, PalletUncheckedUpdateManyInput>
+    /**
+     * Filter which Pallets to update
+     */
+    where?: PalletWhereInput
+    /**
+     * Limit how many Pallets to update.
      */
     limit?: number
   }
 
   /**
-   * ShipmentTask updateManyAndReturn
+   * Pallet updateManyAndReturn
    */
-  export type ShipmentTaskUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentTaskSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: PalletSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
-     * The data used to update ShipmentTasks.
+     * The data used to update Pallets.
      */
-    data: XOR<ShipmentTaskUpdateManyMutationInput, ShipmentTaskUncheckedUpdateManyInput>
+    data: XOR<PalletUpdateManyMutationInput, PalletUncheckedUpdateManyInput>
     /**
-     * Filter which ShipmentTasks to update
+     * Filter which Pallets to update
      */
-    where?: ShipmentTaskWhereInput
+    where?: PalletWhereInput
     /**
-     * Limit how many ShipmentTasks to update.
+     * Limit how many Pallets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PalletIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Pallet upsert
+   */
+  export type PalletUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pallet
+     */
+    select?: PalletSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pallet
+     */
+    omit?: PalletOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PalletInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Pallet to update in case it exists.
+     */
+    where: PalletWhereUniqueInput
+    /**
+     * In case the Pallet found by the `where` argument doesn't exist, create a new Pallet with this data.
+     */
+    create: XOR<PalletCreateInput, PalletUncheckedCreateInput>
+    /**
+     * In case the Pallet was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PalletUpdateInput, PalletUncheckedUpdateInput>
+  }
+
+  /**
+   * Pallet delete
+   */
+  export type PalletDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pallet
+     */
+    select?: PalletSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pallet
+     */
+    omit?: PalletOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PalletInclude<ExtArgs> | null
+    /**
+     * Filter which Pallet to delete.
+     */
+    where: PalletWhereUniqueInput
+  }
+
+  /**
+   * Pallet deleteMany
+   */
+  export type PalletDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Pallets to delete
+     */
+    where?: PalletWhereInput
+    /**
+     * Limit how many Pallets to delete.
      */
     limit?: number
   }
 
   /**
-   * ShipmentTask upsert
+   * Pallet.boxes
    */
-  export type ShipmentTaskUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Pallet$boxesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentTask
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentTaskSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentTask
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentTaskInclude<ExtArgs> | null
-    /**
-     * The filter to search for the ShipmentTask to update in case it exists.
-     */
-    where: ShipmentTaskWhereUniqueInput
-    /**
-     * In case the ShipmentTask found by the `where` argument doesn't exist, create a new ShipmentTask with this data.
-     */
-    create: XOR<ShipmentTaskCreateInput, ShipmentTaskUncheckedCreateInput>
-    /**
-     * In case the ShipmentTask was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<ShipmentTaskUpdateInput, ShipmentTaskUncheckedUpdateInput>
-  }
-
-  /**
-   * ShipmentTask delete
-   */
-  export type ShipmentTaskDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ShipmentTask
-     */
-    select?: ShipmentTaskSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the ShipmentTask
-     */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ShipmentTaskInclude<ExtArgs> | null
-    /**
-     * Filter which ShipmentTask to delete.
-     */
-    where: ShipmentTaskWhereUniqueInput
-  }
-
-  /**
-   * ShipmentTask deleteMany
-   */
-  export type ShipmentTaskDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which ShipmentTasks to delete
-     */
-    where?: ShipmentTaskWhereInput
-    /**
-     * Limit how many ShipmentTasks to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * ShipmentTask.products
-   */
-  export type ShipmentTask$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ShipmentProduct
-     */
-    select?: ShipmentProductSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the ShipmentProduct
-     */
-    omit?: ShipmentProductOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ShipmentProductInclude<ExtArgs> | null
-    where?: ShipmentProductWhereInput
-    orderBy?: ShipmentProductOrderByWithRelationInput | ShipmentProductOrderByWithRelationInput[]
-    cursor?: ShipmentProductWhereUniqueInput
+    include?: BoxInclude<ExtArgs> | null
+    where?: BoxWhereInput
+    orderBy?: BoxOrderByWithRelationInput | BoxOrderByWithRelationInput[]
+    cursor?: BoxWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: ShipmentProductScalarFieldEnum | ShipmentProductScalarFieldEnum[]
+    distinct?: BoxScalarFieldEnum | BoxScalarFieldEnum[]
   }
 
   /**
-   * ShipmentTask.labels
+   * Pallet without action
    */
-  export type ShipmentTask$labelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PalletDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Pallet
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Pallet
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
-    where?: ShipmentLabelWhereInput
-    orderBy?: ShipmentLabelOrderByWithRelationInput | ShipmentLabelOrderByWithRelationInput[]
-    cursor?: ShipmentLabelWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: ShipmentLabelScalarFieldEnum | ShipmentLabelScalarFieldEnum[]
-  }
-
-  /**
-   * ShipmentTask without action
-   */
-  export type ShipmentTaskDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ShipmentTask
-     */
-    select?: ShipmentTaskSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the ShipmentTask
-     */
-    omit?: ShipmentTaskOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ShipmentTaskInclude<ExtArgs> | null
+    include?: PalletInclude<ExtArgs> | null
   }
 
 
   /**
-   * Model ShipmentProduct
+   * Model Box
    */
 
-  export type AggregateShipmentProduct = {
-    _count: ShipmentProductCountAggregateOutputType | null
-    _avg: ShipmentProductAvgAggregateOutputType | null
-    _sum: ShipmentProductSumAggregateOutputType | null
-    _min: ShipmentProductMinAggregateOutputType | null
-    _max: ShipmentProductMaxAggregateOutputType | null
+  export type AggregateBox = {
+    _count: BoxCountAggregateOutputType | null
+    _avg: BoxAvgAggregateOutputType | null
+    _sum: BoxSumAggregateOutputType | null
+    _min: BoxMinAggregateOutputType | null
+    _max: BoxMaxAggregateOutputType | null
   }
 
-  export type ShipmentProductAvgAggregateOutputType = {
-    cost: number | null
-    tax: number | null
+  export type BoxAvgAggregateOutputType = {
+    boxNumber: number | null
   }
 
-  export type ShipmentProductSumAggregateOutputType = {
-    cost: number | null
-    tax: number | null
+  export type BoxSumAggregateOutputType = {
+    boxNumber: number | null
   }
 
-  export type ShipmentProductMinAggregateOutputType = {
+  export type BoxMinAggregateOutputType = {
     id: string | null
-    gtin: string | null
-    cost: number | null
-    tax: number | null
-    currency: string | null
-    shipmentId: string | null
+    boxNumber: number | null
+    boxLabel: string | null
+    status: $Enums.BoxStatus | null
+    reportId: string | null
+    palletId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
-  export type ShipmentProductMaxAggregateOutputType = {
+  export type BoxMaxAggregateOutputType = {
     id: string | null
-    gtin: string | null
-    cost: number | null
-    tax: number | null
-    currency: string | null
-    shipmentId: string | null
+    boxNumber: number | null
+    boxLabel: string | null
+    status: $Enums.BoxStatus | null
+    reportId: string | null
+    palletId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
-  export type ShipmentProductCountAggregateOutputType = {
+  export type BoxCountAggregateOutputType = {
     id: number
-    gtin: number
-    cost: number
-    tax: number
-    currency: number
-    shipmentId: number
+    boxNumber: number
+    boxLabel: number
+    status: number
+    reportId: number
+    palletId: number
+    createdAt: number
+    updatedAt: number
     _all: number
   }
 
 
-  export type ShipmentProductAvgAggregateInputType = {
-    cost?: true
-    tax?: true
+  export type BoxAvgAggregateInputType = {
+    boxNumber?: true
   }
 
-  export type ShipmentProductSumAggregateInputType = {
-    cost?: true
-    tax?: true
+  export type BoxSumAggregateInputType = {
+    boxNumber?: true
   }
 
-  export type ShipmentProductMinAggregateInputType = {
+  export type BoxMinAggregateInputType = {
     id?: true
-    gtin?: true
-    cost?: true
-    tax?: true
-    currency?: true
-    shipmentId?: true
+    boxNumber?: true
+    boxLabel?: true
+    status?: true
+    reportId?: true
+    palletId?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
-  export type ShipmentProductMaxAggregateInputType = {
+  export type BoxMaxAggregateInputType = {
     id?: true
-    gtin?: true
-    cost?: true
-    tax?: true
-    currency?: true
-    shipmentId?: true
+    boxNumber?: true
+    boxLabel?: true
+    status?: true
+    reportId?: true
+    palletId?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
-  export type ShipmentProductCountAggregateInputType = {
+  export type BoxCountAggregateInputType = {
     id?: true
-    gtin?: true
-    cost?: true
-    tax?: true
-    currency?: true
-    shipmentId?: true
+    boxNumber?: true
+    boxLabel?: true
+    status?: true
+    reportId?: true
+    palletId?: true
+    createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
-  export type ShipmentProductAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ShipmentProduct to aggregate.
+     * Filter which Box to aggregate.
      */
-    where?: ShipmentProductWhereInput
+    where?: BoxWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentProducts to fetch.
+     * Determine the order of Boxes to fetch.
      */
-    orderBy?: ShipmentProductOrderByWithRelationInput | ShipmentProductOrderByWithRelationInput[]
+    orderBy?: BoxOrderByWithRelationInput | BoxOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: ShipmentProductWhereUniqueInput
+    cursor?: BoxWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentProducts from the position of the cursor.
+     * Take `±n` Boxes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentProducts.
+     * Skip the first `n` Boxes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned ShipmentProducts
+     * Count returned Boxes
     **/
-    _count?: true | ShipmentProductCountAggregateInputType
+    _count?: true | BoxCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: ShipmentProductAvgAggregateInputType
+    _avg?: BoxAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: ShipmentProductSumAggregateInputType
+    _sum?: BoxSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: ShipmentProductMinAggregateInputType
+    _min?: BoxMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: ShipmentProductMaxAggregateInputType
+    _max?: BoxMaxAggregateInputType
   }
 
-  export type GetShipmentProductAggregateType<T extends ShipmentProductAggregateArgs> = {
-        [P in keyof T & keyof AggregateShipmentProduct]: P extends '_count' | 'count'
+  export type GetBoxAggregateType<T extends BoxAggregateArgs> = {
+        [P in keyof T & keyof AggregateBox]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateShipmentProduct[P]>
-      : GetScalarType<T[P], AggregateShipmentProduct[P]>
+        : GetScalarType<T[P], AggregateBox[P]>
+      : GetScalarType<T[P], AggregateBox[P]>
   }
 
 
 
 
-  export type ShipmentProductGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ShipmentProductWhereInput
-    orderBy?: ShipmentProductOrderByWithAggregationInput | ShipmentProductOrderByWithAggregationInput[]
-    by: ShipmentProductScalarFieldEnum[] | ShipmentProductScalarFieldEnum
-    having?: ShipmentProductScalarWhereWithAggregatesInput
+  export type BoxGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BoxWhereInput
+    orderBy?: BoxOrderByWithAggregationInput | BoxOrderByWithAggregationInput[]
+    by: BoxScalarFieldEnum[] | BoxScalarFieldEnum
+    having?: BoxScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: ShipmentProductCountAggregateInputType | true
-    _avg?: ShipmentProductAvgAggregateInputType
-    _sum?: ShipmentProductSumAggregateInputType
-    _min?: ShipmentProductMinAggregateInputType
-    _max?: ShipmentProductMaxAggregateInputType
+    _count?: BoxCountAggregateInputType | true
+    _avg?: BoxAvgAggregateInputType
+    _sum?: BoxSumAggregateInputType
+    _min?: BoxMinAggregateInputType
+    _max?: BoxMaxAggregateInputType
   }
 
-  export type ShipmentProductGroupByOutputType = {
+  export type BoxGroupByOutputType = {
     id: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
-    shipmentId: string
-    _count: ShipmentProductCountAggregateOutputType | null
-    _avg: ShipmentProductAvgAggregateOutputType | null
-    _sum: ShipmentProductSumAggregateOutputType | null
-    _min: ShipmentProductMinAggregateOutputType | null
-    _max: ShipmentProductMaxAggregateOutputType | null
+    boxNumber: number | null
+    boxLabel: string | null
+    status: $Enums.BoxStatus
+    reportId: string
+    palletId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: BoxCountAggregateOutputType | null
+    _avg: BoxAvgAggregateOutputType | null
+    _sum: BoxSumAggregateOutputType | null
+    _min: BoxMinAggregateOutputType | null
+    _max: BoxMaxAggregateOutputType | null
   }
 
-  type GetShipmentProductGroupByPayload<T extends ShipmentProductGroupByArgs> = Prisma.PrismaPromise<
+  type GetBoxGroupByPayload<T extends BoxGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<ShipmentProductGroupByOutputType, T['by']> &
+      PickEnumerable<BoxGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof ShipmentProductGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof BoxGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], ShipmentProductGroupByOutputType[P]>
-            : GetScalarType<T[P], ShipmentProductGroupByOutputType[P]>
+              : GetScalarType<T[P], BoxGroupByOutputType[P]>
+            : GetScalarType<T[P], BoxGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type ShipmentProductSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type BoxSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    gtin?: boolean
-    cost?: boolean
-    tax?: boolean
-    currency?: boolean
-    shipmentId?: boolean
-    certificates?: boolean | ShipmentProduct$certificatesArgs<ExtArgs>
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-    _count?: boolean | ShipmentProductCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["shipmentProduct"]>
+    boxNumber?: boolean
+    boxLabel?: boolean
+    status?: boolean
+    reportId?: boolean
+    palletId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+    pallet?: boolean | Box$palletArgs<ExtArgs>
+    codes?: boolean | Box$codesArgs<ExtArgs>
+    _count?: boolean | BoxCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["box"]>
 
-  export type ShipmentProductSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type BoxSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    gtin?: boolean
-    cost?: boolean
-    tax?: boolean
-    currency?: boolean
-    shipmentId?: boolean
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["shipmentProduct"]>
+    boxNumber?: boolean
+    boxLabel?: boolean
+    status?: boolean
+    reportId?: boolean
+    palletId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+    pallet?: boolean | Box$palletArgs<ExtArgs>
+  }, ExtArgs["result"]["box"]>
 
-  export type ShipmentProductSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type BoxSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    gtin?: boolean
-    cost?: boolean
-    tax?: boolean
-    currency?: boolean
-    shipmentId?: boolean
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["shipmentProduct"]>
+    boxNumber?: boolean
+    boxLabel?: boolean
+    status?: boolean
+    reportId?: boolean
+    palletId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+    pallet?: boolean | Box$palletArgs<ExtArgs>
+  }, ExtArgs["result"]["box"]>
 
-  export type ShipmentProductSelectScalar = {
+  export type BoxSelectScalar = {
     id?: boolean
-    gtin?: boolean
-    cost?: boolean
-    tax?: boolean
-    currency?: boolean
-    shipmentId?: boolean
+    boxNumber?: boolean
+    boxLabel?: boolean
+    status?: boolean
+    reportId?: boolean
+    palletId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type ShipmentProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "gtin" | "cost" | "tax" | "currency" | "shipmentId", ExtArgs["result"]["shipmentProduct"]>
-  export type ShipmentProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    certificates?: boolean | ShipmentProduct$certificatesArgs<ExtArgs>
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-    _count?: boolean | ShipmentProductCountOutputTypeDefaultArgs<ExtArgs>
+  export type BoxOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "boxNumber" | "boxLabel" | "status" | "reportId" | "palletId" | "createdAt" | "updatedAt", ExtArgs["result"]["box"]>
+  export type BoxInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+    pallet?: boolean | Box$palletArgs<ExtArgs>
+    codes?: boolean | Box$codesArgs<ExtArgs>
+    _count?: boolean | BoxCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type ShipmentProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
+  export type BoxIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+    pallet?: boolean | Box$palletArgs<ExtArgs>
   }
-  export type ShipmentProductIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
+  export type BoxIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | ReportsDefaultArgs<ExtArgs>
+    pallet?: boolean | Box$palletArgs<ExtArgs>
   }
 
-  export type $ShipmentProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "ShipmentProduct"
+  export type $BoxPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Box"
     objects: {
-      certificates: Prisma.$CertificatePayload<ExtArgs>[]
-      shipment: Prisma.$ShipmentTaskPayload<ExtArgs>
+      report: Prisma.$ReportsPayload<ExtArgs>
+      pallet: Prisma.$PalletPayload<ExtArgs> | null
+      codes: Prisma.$CodesPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      gtin: string
-      cost: number
-      tax: number
-      currency: string
-      shipmentId: string
-    }, ExtArgs["result"]["shipmentProduct"]>
+      boxNumber: number | null
+      boxLabel: string | null
+      status: $Enums.BoxStatus
+      reportId: string
+      palletId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["box"]>
     composites: {}
   }
 
-  type ShipmentProductGetPayload<S extends boolean | null | undefined | ShipmentProductDefaultArgs> = $Result.GetResult<Prisma.$ShipmentProductPayload, S>
+  type BoxGetPayload<S extends boolean | null | undefined | BoxDefaultArgs> = $Result.GetResult<Prisma.$BoxPayload, S>
 
-  type ShipmentProductCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<ShipmentProductFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: ShipmentProductCountAggregateInputType | true
+  type BoxCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BoxFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BoxCountAggregateInputType | true
     }
 
-  export interface ShipmentProductDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ShipmentProduct'], meta: { name: 'ShipmentProduct' } }
+  export interface BoxDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Box'], meta: { name: 'Box' } }
     /**
-     * Find zero or one ShipmentProduct that matches the filter.
-     * @param {ShipmentProductFindUniqueArgs} args - Arguments to find a ShipmentProduct
+     * Find zero or one Box that matches the filter.
+     * @param {BoxFindUniqueArgs} args - Arguments to find a Box
      * @example
-     * // Get one ShipmentProduct
-     * const shipmentProduct = await prisma.shipmentProduct.findUnique({
+     * // Get one Box
+     * const box = await prisma.box.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends ShipmentProductFindUniqueArgs>(args: SelectSubset<T, ShipmentProductFindUniqueArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends BoxFindUniqueArgs>(args: SelectSubset<T, BoxFindUniqueArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one ShipmentProduct that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Box that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {ShipmentProductFindUniqueOrThrowArgs} args - Arguments to find a ShipmentProduct
+     * @param {BoxFindUniqueOrThrowArgs} args - Arguments to find a Box
      * @example
-     * // Get one ShipmentProduct
-     * const shipmentProduct = await prisma.shipmentProduct.findUniqueOrThrow({
+     * // Get one Box
+     * const box = await prisma.box.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ShipmentProductFindUniqueOrThrowArgs>(args: SelectSubset<T, ShipmentProductFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends BoxFindUniqueOrThrowArgs>(args: SelectSubset<T, BoxFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first ShipmentProduct that matches the filter.
+     * Find the first Box that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentProductFindFirstArgs} args - Arguments to find a ShipmentProduct
+     * @param {BoxFindFirstArgs} args - Arguments to find a Box
      * @example
-     * // Get one ShipmentProduct
-     * const shipmentProduct = await prisma.shipmentProduct.findFirst({
+     * // Get one Box
+     * const box = await prisma.box.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends ShipmentProductFindFirstArgs>(args?: SelectSubset<T, ShipmentProductFindFirstArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends BoxFindFirstArgs>(args?: SelectSubset<T, BoxFindFirstArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first ShipmentProduct that matches the filter or
+     * Find the first Box that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentProductFindFirstOrThrowArgs} args - Arguments to find a ShipmentProduct
+     * @param {BoxFindFirstOrThrowArgs} args - Arguments to find a Box
      * @example
-     * // Get one ShipmentProduct
-     * const shipmentProduct = await prisma.shipmentProduct.findFirstOrThrow({
+     * // Get one Box
+     * const box = await prisma.box.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends ShipmentProductFindFirstOrThrowArgs>(args?: SelectSubset<T, ShipmentProductFindFirstOrThrowArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends BoxFindFirstOrThrowArgs>(args?: SelectSubset<T, BoxFindFirstOrThrowArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more ShipmentProducts that matches the filter.
+     * Find zero or more Boxes that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentProductFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {BoxFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all ShipmentProducts
-     * const shipmentProducts = await prisma.shipmentProduct.findMany()
+     * // Get all Boxes
+     * const boxes = await prisma.box.findMany()
      * 
-     * // Get first 10 ShipmentProducts
-     * const shipmentProducts = await prisma.shipmentProduct.findMany({ take: 10 })
+     * // Get first 10 Boxes
+     * const boxes = await prisma.box.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const shipmentProductWithIdOnly = await prisma.shipmentProduct.findMany({ select: { id: true } })
+     * const boxWithIdOnly = await prisma.box.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ShipmentProductFindManyArgs>(args?: SelectSubset<T, ShipmentProductFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends BoxFindManyArgs>(args?: SelectSubset<T, BoxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a ShipmentProduct.
-     * @param {ShipmentProductCreateArgs} args - Arguments to create a ShipmentProduct.
+     * Create a Box.
+     * @param {BoxCreateArgs} args - Arguments to create a Box.
      * @example
-     * // Create one ShipmentProduct
-     * const ShipmentProduct = await prisma.shipmentProduct.create({
+     * // Create one Box
+     * const Box = await prisma.box.create({
      *   data: {
-     *     // ... data to create a ShipmentProduct
+     *     // ... data to create a Box
      *   }
      * })
      * 
      */
-    create<T extends ShipmentProductCreateArgs>(args: SelectSubset<T, ShipmentProductCreateArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends BoxCreateArgs>(args: SelectSubset<T, BoxCreateArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many ShipmentProducts.
-     * @param {ShipmentProductCreateManyArgs} args - Arguments to create many ShipmentProducts.
+     * Create many Boxes.
+     * @param {BoxCreateManyArgs} args - Arguments to create many Boxes.
      * @example
-     * // Create many ShipmentProducts
-     * const shipmentProduct = await prisma.shipmentProduct.createMany({
+     * // Create many Boxes
+     * const box = await prisma.box.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends ShipmentProductCreateManyArgs>(args?: SelectSubset<T, ShipmentProductCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends BoxCreateManyArgs>(args?: SelectSubset<T, BoxCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many ShipmentProducts and returns the data saved in the database.
-     * @param {ShipmentProductCreateManyAndReturnArgs} args - Arguments to create many ShipmentProducts.
+     * Create many Boxes and returns the data saved in the database.
+     * @param {BoxCreateManyAndReturnArgs} args - Arguments to create many Boxes.
      * @example
-     * // Create many ShipmentProducts
-     * const shipmentProduct = await prisma.shipmentProduct.createManyAndReturn({
+     * // Create many Boxes
+     * const box = await prisma.box.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many ShipmentProducts and only return the `id`
-     * const shipmentProductWithIdOnly = await prisma.shipmentProduct.createManyAndReturn({
+     * // Create many Boxes and only return the `id`
+     * const boxWithIdOnly = await prisma.box.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -5380,28 +5739,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends ShipmentProductCreateManyAndReturnArgs>(args?: SelectSubset<T, ShipmentProductCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends BoxCreateManyAndReturnArgs>(args?: SelectSubset<T, BoxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a ShipmentProduct.
-     * @param {ShipmentProductDeleteArgs} args - Arguments to delete one ShipmentProduct.
+     * Delete a Box.
+     * @param {BoxDeleteArgs} args - Arguments to delete one Box.
      * @example
-     * // Delete one ShipmentProduct
-     * const ShipmentProduct = await prisma.shipmentProduct.delete({
+     * // Delete one Box
+     * const Box = await prisma.box.delete({
      *   where: {
-     *     // ... filter to delete one ShipmentProduct
+     *     // ... filter to delete one Box
      *   }
      * })
      * 
      */
-    delete<T extends ShipmentProductDeleteArgs>(args: SelectSubset<T, ShipmentProductDeleteArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends BoxDeleteArgs>(args: SelectSubset<T, BoxDeleteArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one ShipmentProduct.
-     * @param {ShipmentProductUpdateArgs} args - Arguments to update one ShipmentProduct.
+     * Update one Box.
+     * @param {BoxUpdateArgs} args - Arguments to update one Box.
      * @example
-     * // Update one ShipmentProduct
-     * const shipmentProduct = await prisma.shipmentProduct.update({
+     * // Update one Box
+     * const box = await prisma.box.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -5411,30 +5770,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ShipmentProductUpdateArgs>(args: SelectSubset<T, ShipmentProductUpdateArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends BoxUpdateArgs>(args: SelectSubset<T, BoxUpdateArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more ShipmentProducts.
-     * @param {ShipmentProductDeleteManyArgs} args - Arguments to filter ShipmentProducts to delete.
+     * Delete zero or more Boxes.
+     * @param {BoxDeleteManyArgs} args - Arguments to filter Boxes to delete.
      * @example
-     * // Delete a few ShipmentProducts
-     * const { count } = await prisma.shipmentProduct.deleteMany({
+     * // Delete a few Boxes
+     * const { count } = await prisma.box.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends ShipmentProductDeleteManyArgs>(args?: SelectSubset<T, ShipmentProductDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends BoxDeleteManyArgs>(args?: SelectSubset<T, BoxDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ShipmentProducts.
+     * Update zero or more Boxes.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentProductUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {BoxUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many ShipmentProducts
-     * const shipmentProduct = await prisma.shipmentProduct.updateMany({
+     * // Update many Boxes
+     * const box = await prisma.box.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -5444,14 +5803,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends ShipmentProductUpdateManyArgs>(args: SelectSubset<T, ShipmentProductUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends BoxUpdateManyArgs>(args: SelectSubset<T, BoxUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ShipmentProducts and returns the data updated in the database.
-     * @param {ShipmentProductUpdateManyAndReturnArgs} args - Arguments to update many ShipmentProducts.
+     * Update zero or more Boxes and returns the data updated in the database.
+     * @param {BoxUpdateManyAndReturnArgs} args - Arguments to update many Boxes.
      * @example
-     * // Update many ShipmentProducts
-     * const shipmentProduct = await prisma.shipmentProduct.updateManyAndReturn({
+     * // Update many Boxes
+     * const box = await prisma.box.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -5460,8 +5819,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more ShipmentProducts and only return the `id`
-     * const shipmentProductWithIdOnly = await prisma.shipmentProduct.updateManyAndReturn({
+     * // Update zero or more Boxes and only return the `id`
+     * const boxWithIdOnly = await prisma.box.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -5474,56 +5833,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends ShipmentProductUpdateManyAndReturnArgs>(args: SelectSubset<T, ShipmentProductUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends BoxUpdateManyAndReturnArgs>(args: SelectSubset<T, BoxUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one ShipmentProduct.
-     * @param {ShipmentProductUpsertArgs} args - Arguments to update or create a ShipmentProduct.
+     * Create or update one Box.
+     * @param {BoxUpsertArgs} args - Arguments to update or create a Box.
      * @example
-     * // Update or create a ShipmentProduct
-     * const shipmentProduct = await prisma.shipmentProduct.upsert({
+     * // Update or create a Box
+     * const box = await prisma.box.upsert({
      *   create: {
-     *     // ... data to create a ShipmentProduct
+     *     // ... data to create a Box
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the ShipmentProduct we want to update
+     *     // ... the filter for the Box we want to update
      *   }
      * })
      */
-    upsert<T extends ShipmentProductUpsertArgs>(args: SelectSubset<T, ShipmentProductUpsertArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends BoxUpsertArgs>(args: SelectSubset<T, BoxUpsertArgs<ExtArgs>>): Prisma__BoxClient<$Result.GetResult<Prisma.$BoxPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of ShipmentProducts.
+     * Count the number of Boxes.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentProductCountArgs} args - Arguments to filter ShipmentProducts to count.
+     * @param {BoxCountArgs} args - Arguments to filter Boxes to count.
      * @example
-     * // Count the number of ShipmentProducts
-     * const count = await prisma.shipmentProduct.count({
+     * // Count the number of Boxes
+     * const count = await prisma.box.count({
      *   where: {
-     *     // ... the filter for the ShipmentProducts we want to count
+     *     // ... the filter for the Boxes we want to count
      *   }
      * })
     **/
-    count<T extends ShipmentProductCountArgs>(
-      args?: Subset<T, ShipmentProductCountArgs>,
+    count<T extends BoxCountArgs>(
+      args?: Subset<T, BoxCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], ShipmentProductCountAggregateOutputType>
+          : GetScalarType<T['select'], BoxCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a ShipmentProduct.
+     * Allows you to perform aggregations operations on a Box.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentProductAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {BoxAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -5543,13 +5902,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends ShipmentProductAggregateArgs>(args: Subset<T, ShipmentProductAggregateArgs>): Prisma.PrismaPromise<GetShipmentProductAggregateType<T>>
+    aggregate<T extends BoxAggregateArgs>(args: Subset<T, BoxAggregateArgs>): Prisma.PrismaPromise<GetBoxAggregateType<T>>
 
     /**
-     * Group by ShipmentProduct.
+     * Group by Box.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentProductGroupByArgs} args - Group by arguments.
+     * @param {BoxGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -5564,14 +5923,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends ShipmentProductGroupByArgs,
+      T extends BoxGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: ShipmentProductGroupByArgs['orderBy'] }
-        : { orderBy?: ShipmentProductGroupByArgs['orderBy'] },
+        ? { orderBy: BoxGroupByArgs['orderBy'] }
+        : { orderBy?: BoxGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -5620,23 +5979,24 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, ShipmentProductGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetShipmentProductGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, BoxGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBoxGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the ShipmentProduct model
+   * Fields of the Box model
    */
-  readonly fields: ShipmentProductFieldRefs;
+  readonly fields: BoxFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for ShipmentProduct.
+   * The delegate class that acts as a "Promise-like" for Box.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ShipmentProductClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__BoxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    certificates<T extends ShipmentProduct$certificatesArgs<ExtArgs> = {}>(args?: Subset<T, ShipmentProduct$certificatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    shipment<T extends ShipmentTaskDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ShipmentTaskDefaultArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    report<T extends ReportsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ReportsDefaultArgs<ExtArgs>>): Prisma__ReportsClient<$Result.GetResult<Prisma.$ReportsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    pallet<T extends Box$palletArgs<ExtArgs> = {}>(args?: Subset<T, Box$palletArgs<ExtArgs>>): Prisma__PalletClient<$Result.GetResult<Prisma.$PalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    codes<T extends Box$codesArgs<ExtArgs> = {}>(args?: Subset<T, Box$codesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CodesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5663,1832 +6023,959 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the ShipmentProduct model
+   * Fields of the Box model
    */
-  interface ShipmentProductFieldRefs {
-    readonly id: FieldRef<"ShipmentProduct", 'String'>
-    readonly gtin: FieldRef<"ShipmentProduct", 'String'>
-    readonly cost: FieldRef<"ShipmentProduct", 'Float'>
-    readonly tax: FieldRef<"ShipmentProduct", 'Float'>
-    readonly currency: FieldRef<"ShipmentProduct", 'String'>
-    readonly shipmentId: FieldRef<"ShipmentProduct", 'String'>
+  interface BoxFieldRefs {
+    readonly id: FieldRef<"Box", 'String'>
+    readonly boxNumber: FieldRef<"Box", 'Int'>
+    readonly boxLabel: FieldRef<"Box", 'String'>
+    readonly status: FieldRef<"Box", 'BoxStatus'>
+    readonly reportId: FieldRef<"Box", 'String'>
+    readonly palletId: FieldRef<"Box", 'String'>
+    readonly createdAt: FieldRef<"Box", 'DateTime'>
+    readonly updatedAt: FieldRef<"Box", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * ShipmentProduct findUnique
+   * Box findUnique
    */
-  export type ShipmentProductFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentProduct to fetch.
+     * Filter, which Box to fetch.
      */
-    where: ShipmentProductWhereUniqueInput
+    where: BoxWhereUniqueInput
   }
 
   /**
-   * ShipmentProduct findUniqueOrThrow
+   * Box findUniqueOrThrow
    */
-  export type ShipmentProductFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentProduct to fetch.
+     * Filter, which Box to fetch.
      */
-    where: ShipmentProductWhereUniqueInput
+    where: BoxWhereUniqueInput
   }
 
   /**
-   * ShipmentProduct findFirst
+   * Box findFirst
    */
-  export type ShipmentProductFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentProduct to fetch.
+     * Filter, which Box to fetch.
      */
-    where?: ShipmentProductWhereInput
+    where?: BoxWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentProducts to fetch.
+     * Determine the order of Boxes to fetch.
      */
-    orderBy?: ShipmentProductOrderByWithRelationInput | ShipmentProductOrderByWithRelationInput[]
+    orderBy?: BoxOrderByWithRelationInput | BoxOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ShipmentProducts.
+     * Sets the position for searching for Boxes.
      */
-    cursor?: ShipmentProductWhereUniqueInput
+    cursor?: BoxWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentProducts from the position of the cursor.
+     * Take `±n` Boxes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentProducts.
+     * Skip the first `n` Boxes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ShipmentProducts.
+     * Filter by unique combinations of Boxes.
      */
-    distinct?: ShipmentProductScalarFieldEnum | ShipmentProductScalarFieldEnum[]
+    distinct?: BoxScalarFieldEnum | BoxScalarFieldEnum[]
   }
 
   /**
-   * ShipmentProduct findFirstOrThrow
+   * Box findFirstOrThrow
    */
-  export type ShipmentProductFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentProduct to fetch.
+     * Filter, which Box to fetch.
      */
-    where?: ShipmentProductWhereInput
+    where?: BoxWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentProducts to fetch.
+     * Determine the order of Boxes to fetch.
      */
-    orderBy?: ShipmentProductOrderByWithRelationInput | ShipmentProductOrderByWithRelationInput[]
+    orderBy?: BoxOrderByWithRelationInput | BoxOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ShipmentProducts.
+     * Sets the position for searching for Boxes.
      */
-    cursor?: ShipmentProductWhereUniqueInput
+    cursor?: BoxWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentProducts from the position of the cursor.
+     * Take `±n` Boxes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentProducts.
+     * Skip the first `n` Boxes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ShipmentProducts.
+     * Filter by unique combinations of Boxes.
      */
-    distinct?: ShipmentProductScalarFieldEnum | ShipmentProductScalarFieldEnum[]
+    distinct?: BoxScalarFieldEnum | BoxScalarFieldEnum[]
   }
 
   /**
-   * ShipmentProduct findMany
+   * Box findMany
    */
-  export type ShipmentProductFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentProducts to fetch.
+     * Filter, which Boxes to fetch.
      */
-    where?: ShipmentProductWhereInput
+    where?: BoxWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentProducts to fetch.
+     * Determine the order of Boxes to fetch.
      */
-    orderBy?: ShipmentProductOrderByWithRelationInput | ShipmentProductOrderByWithRelationInput[]
+    orderBy?: BoxOrderByWithRelationInput | BoxOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing ShipmentProducts.
+     * Sets the position for listing Boxes.
      */
-    cursor?: ShipmentProductWhereUniqueInput
+    cursor?: BoxWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentProducts from the position of the cursor.
+     * Take `±n` Boxes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentProducts.
+     * Skip the first `n` Boxes.
      */
     skip?: number
-    distinct?: ShipmentProductScalarFieldEnum | ShipmentProductScalarFieldEnum[]
+    distinct?: BoxScalarFieldEnum | BoxScalarFieldEnum[]
   }
 
   /**
-   * ShipmentProduct create
+   * Box create
    */
-  export type ShipmentProductCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * The data needed to create a ShipmentProduct.
+     * The data needed to create a Box.
      */
-    data: XOR<ShipmentProductCreateInput, ShipmentProductUncheckedCreateInput>
+    data: XOR<BoxCreateInput, BoxUncheckedCreateInput>
   }
 
   /**
-   * ShipmentProduct createMany
+   * Box createMany
    */
-  export type ShipmentProductCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many ShipmentProducts.
+     * The data used to create many Boxes.
      */
-    data: ShipmentProductCreateManyInput | ShipmentProductCreateManyInput[]
+    data: BoxCreateManyInput | BoxCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * ShipmentProduct createManyAndReturn
+   * Box createManyAndReturn
    */
-  export type ShipmentProductCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelectCreateManyAndReturn<ExtArgs> | null
+    select?: BoxSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
-     * The data used to create many ShipmentProducts.
+     * The data used to create many Boxes.
      */
-    data: ShipmentProductCreateManyInput | ShipmentProductCreateManyInput[]
+    data: BoxCreateManyInput | BoxCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: BoxIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * ShipmentProduct update
+   * Box update
    */
-  export type ShipmentProductUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * The data needed to update a ShipmentProduct.
+     * The data needed to update a Box.
      */
-    data: XOR<ShipmentProductUpdateInput, ShipmentProductUncheckedUpdateInput>
+    data: XOR<BoxUpdateInput, BoxUncheckedUpdateInput>
     /**
-     * Choose, which ShipmentProduct to update.
+     * Choose, which Box to update.
      */
-    where: ShipmentProductWhereUniqueInput
+    where: BoxWhereUniqueInput
   }
 
   /**
-   * ShipmentProduct updateMany
+   * Box updateMany
    */
-  export type ShipmentProductUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update ShipmentProducts.
+     * The data used to update Boxes.
      */
-    data: XOR<ShipmentProductUpdateManyMutationInput, ShipmentProductUncheckedUpdateManyInput>
+    data: XOR<BoxUpdateManyMutationInput, BoxUncheckedUpdateManyInput>
     /**
-     * Filter which ShipmentProducts to update
+     * Filter which Boxes to update
      */
-    where?: ShipmentProductWhereInput
+    where?: BoxWhereInput
     /**
-     * Limit how many ShipmentProducts to update.
+     * Limit how many Boxes to update.
      */
     limit?: number
   }
 
   /**
-   * ShipmentProduct updateManyAndReturn
+   * Box updateManyAndReturn
    */
-  export type ShipmentProductUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: BoxSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
-     * The data used to update ShipmentProducts.
+     * The data used to update Boxes.
      */
-    data: XOR<ShipmentProductUpdateManyMutationInput, ShipmentProductUncheckedUpdateManyInput>
+    data: XOR<BoxUpdateManyMutationInput, BoxUncheckedUpdateManyInput>
     /**
-     * Filter which ShipmentProducts to update
+     * Filter which Boxes to update
      */
-    where?: ShipmentProductWhereInput
+    where?: BoxWhereInput
     /**
-     * Limit how many ShipmentProducts to update.
+     * Limit how many Boxes to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: BoxIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * ShipmentProduct upsert
+   * Box upsert
    */
-  export type ShipmentProductUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * The filter to search for the ShipmentProduct to update in case it exists.
+     * The filter to search for the Box to update in case it exists.
      */
-    where: ShipmentProductWhereUniqueInput
+    where: BoxWhereUniqueInput
     /**
-     * In case the ShipmentProduct found by the `where` argument doesn't exist, create a new ShipmentProduct with this data.
+     * In case the Box found by the `where` argument doesn't exist, create a new Box with this data.
      */
-    create: XOR<ShipmentProductCreateInput, ShipmentProductUncheckedCreateInput>
+    create: XOR<BoxCreateInput, BoxUncheckedCreateInput>
     /**
-     * In case the ShipmentProduct was found with the provided `where` argument, update it with this data.
+     * In case the Box was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<ShipmentProductUpdateInput, ShipmentProductUncheckedUpdateInput>
+    update: XOR<BoxUpdateInput, BoxUncheckedUpdateInput>
   }
 
   /**
-   * ShipmentProduct delete
+   * Box delete
    */
-  export type ShipmentProductDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
     /**
-     * Filter which ShipmentProduct to delete.
+     * Filter which Box to delete.
      */
-    where: ShipmentProductWhereUniqueInput
+    where: BoxWhereUniqueInput
   }
 
   /**
-   * ShipmentProduct deleteMany
+   * Box deleteMany
    */
-  export type ShipmentProductDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ShipmentProducts to delete
+     * Filter which Boxes to delete
      */
-    where?: ShipmentProductWhereInput
+    where?: BoxWhereInput
     /**
-     * Limit how many ShipmentProducts to delete.
+     * Limit how many Boxes to delete.
      */
     limit?: number
   }
 
   /**
-   * ShipmentProduct.certificates
+   * Box.pallet
    */
-  export type ShipmentProduct$certificatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Box$palletArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Certificate
+     * Select specific fields to fetch from the Pallet
      */
-    select?: CertificateSelect<ExtArgs> | null
+    select?: PalletSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Certificate
+     * Omit specific fields from the Pallet
      */
-    omit?: CertificateOmit<ExtArgs> | null
+    omit?: PalletOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CertificateInclude<ExtArgs> | null
-    where?: CertificateWhereInput
-    orderBy?: CertificateOrderByWithRelationInput | CertificateOrderByWithRelationInput[]
-    cursor?: CertificateWhereUniqueInput
+    include?: PalletInclude<ExtArgs> | null
+    where?: PalletWhereInput
+  }
+
+  /**
+   * Box.codes
+   */
+  export type Box$codesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Codes
+     */
+    select?: CodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Codes
+     */
+    omit?: CodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CodesInclude<ExtArgs> | null
+    where?: CodesWhereInput
+    orderBy?: CodesOrderByWithRelationInput | CodesOrderByWithRelationInput[]
+    cursor?: CodesWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: CertificateScalarFieldEnum | CertificateScalarFieldEnum[]
+    distinct?: CodesScalarFieldEnum | CodesScalarFieldEnum[]
   }
 
   /**
-   * ShipmentProduct without action
+   * Box without action
    */
-  export type ShipmentProductDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BoxDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentProduct
+     * Select specific fields to fetch from the Box
      */
-    select?: ShipmentProductSelect<ExtArgs> | null
+    select?: BoxSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentProduct
+     * Omit specific fields from the Box
      */
-    omit?: ShipmentProductOmit<ExtArgs> | null
+    omit?: BoxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentProductInclude<ExtArgs> | null
+    include?: BoxInclude<ExtArgs> | null
   }
 
 
   /**
-   * Model Certificate
+   * Model Contractor
    */
 
-  export type AggregateCertificate = {
-    _count: CertificateCountAggregateOutputType | null
-    _min: CertificateMinAggregateOutputType | null
-    _max: CertificateMaxAggregateOutputType | null
+  export type AggregateContractor = {
+    _count: ContractorCountAggregateOutputType | null
+    _min: ContractorMinAggregateOutputType | null
+    _max: ContractorMaxAggregateOutputType | null
   }
 
-  export type CertificateMinAggregateOutputType = {
-    id: string | null
-    type: string | null
-    number: string | null
-    certificateDate: Date | null
-    productId: string | null
-  }
-
-  export type CertificateMaxAggregateOutputType = {
-    id: string | null
-    type: string | null
-    number: string | null
-    certificateDate: Date | null
-    productId: string | null
-  }
-
-  export type CertificateCountAggregateOutputType = {
-    id: number
-    type: number
-    number: number
-    certificateDate: number
-    productId: number
-    _all: number
-  }
-
-
-  export type CertificateMinAggregateInputType = {
-    id?: true
-    type?: true
-    number?: true
-    certificateDate?: true
-    productId?: true
-  }
-
-  export type CertificateMaxAggregateInputType = {
-    id?: true
-    type?: true
-    number?: true
-    certificateDate?: true
-    productId?: true
-  }
-
-  export type CertificateCountAggregateInputType = {
-    id?: true
-    type?: true
-    number?: true
-    certificateDate?: true
-    productId?: true
-    _all?: true
-  }
-
-  export type CertificateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Certificate to aggregate.
-     */
-    where?: CertificateWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Certificates to fetch.
-     */
-    orderBy?: CertificateOrderByWithRelationInput | CertificateOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: CertificateWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Certificates from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Certificates.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned Certificates
-    **/
-    _count?: true | CertificateCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: CertificateMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: CertificateMaxAggregateInputType
-  }
-
-  export type GetCertificateAggregateType<T extends CertificateAggregateArgs> = {
-        [P in keyof T & keyof AggregateCertificate]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateCertificate[P]>
-      : GetScalarType<T[P], AggregateCertificate[P]>
-  }
-
-
-
-
-  export type CertificateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CertificateWhereInput
-    orderBy?: CertificateOrderByWithAggregationInput | CertificateOrderByWithAggregationInput[]
-    by: CertificateScalarFieldEnum[] | CertificateScalarFieldEnum
-    having?: CertificateScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: CertificateCountAggregateInputType | true
-    _min?: CertificateMinAggregateInputType
-    _max?: CertificateMaxAggregateInputType
-  }
-
-  export type CertificateGroupByOutputType = {
-    id: string
-    type: string
-    number: string
-    certificateDate: Date
-    productId: string
-    _count: CertificateCountAggregateOutputType | null
-    _min: CertificateMinAggregateOutputType | null
-    _max: CertificateMaxAggregateOutputType | null
-  }
-
-  type GetCertificateGroupByPayload<T extends CertificateGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<CertificateGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof CertificateGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], CertificateGroupByOutputType[P]>
-            : GetScalarType<T[P], CertificateGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type CertificateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    type?: boolean
-    number?: boolean
-    certificateDate?: boolean
-    productId?: boolean
-    product?: boolean | ShipmentProductDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["certificate"]>
-
-  export type CertificateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    type?: boolean
-    number?: boolean
-    certificateDate?: boolean
-    productId?: boolean
-    product?: boolean | ShipmentProductDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["certificate"]>
-
-  export type CertificateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    type?: boolean
-    number?: boolean
-    certificateDate?: boolean
-    productId?: boolean
-    product?: boolean | ShipmentProductDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["certificate"]>
-
-  export type CertificateSelectScalar = {
-    id?: boolean
-    type?: boolean
-    number?: boolean
-    certificateDate?: boolean
-    productId?: boolean
-  }
-
-  export type CertificateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "type" | "number" | "certificateDate" | "productId", ExtArgs["result"]["certificate"]>
-  export type CertificateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    product?: boolean | ShipmentProductDefaultArgs<ExtArgs>
-  }
-  export type CertificateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    product?: boolean | ShipmentProductDefaultArgs<ExtArgs>
-  }
-  export type CertificateIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    product?: boolean | ShipmentProductDefaultArgs<ExtArgs>
-  }
-
-  export type $CertificatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Certificate"
-    objects: {
-      product: Prisma.$ShipmentProductPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      type: string
-      number: string
-      certificateDate: Date
-      productId: string
-    }, ExtArgs["result"]["certificate"]>
-    composites: {}
-  }
-
-  type CertificateGetPayload<S extends boolean | null | undefined | CertificateDefaultArgs> = $Result.GetResult<Prisma.$CertificatePayload, S>
-
-  type CertificateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<CertificateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: CertificateCountAggregateInputType | true
-    }
-
-  export interface CertificateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Certificate'], meta: { name: 'Certificate' } }
-    /**
-     * Find zero or one Certificate that matches the filter.
-     * @param {CertificateFindUniqueArgs} args - Arguments to find a Certificate
-     * @example
-     * // Get one Certificate
-     * const certificate = await prisma.certificate.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends CertificateFindUniqueArgs>(args: SelectSubset<T, CertificateFindUniqueArgs<ExtArgs>>): Prisma__CertificateClient<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Certificate that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {CertificateFindUniqueOrThrowArgs} args - Arguments to find a Certificate
-     * @example
-     * // Get one Certificate
-     * const certificate = await prisma.certificate.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends CertificateFindUniqueOrThrowArgs>(args: SelectSubset<T, CertificateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CertificateClient<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Certificate that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {CertificateFindFirstArgs} args - Arguments to find a Certificate
-     * @example
-     * // Get one Certificate
-     * const certificate = await prisma.certificate.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends CertificateFindFirstArgs>(args?: SelectSubset<T, CertificateFindFirstArgs<ExtArgs>>): Prisma__CertificateClient<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Certificate that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {CertificateFindFirstOrThrowArgs} args - Arguments to find a Certificate
-     * @example
-     * // Get one Certificate
-     * const certificate = await prisma.certificate.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends CertificateFindFirstOrThrowArgs>(args?: SelectSubset<T, CertificateFindFirstOrThrowArgs<ExtArgs>>): Prisma__CertificateClient<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Certificates that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {CertificateFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Certificates
-     * const certificates = await prisma.certificate.findMany()
-     * 
-     * // Get first 10 Certificates
-     * const certificates = await prisma.certificate.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const certificateWithIdOnly = await prisma.certificate.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends CertificateFindManyArgs>(args?: SelectSubset<T, CertificateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Certificate.
-     * @param {CertificateCreateArgs} args - Arguments to create a Certificate.
-     * @example
-     * // Create one Certificate
-     * const Certificate = await prisma.certificate.create({
-     *   data: {
-     *     // ... data to create a Certificate
-     *   }
-     * })
-     * 
-     */
-    create<T extends CertificateCreateArgs>(args: SelectSubset<T, CertificateCreateArgs<ExtArgs>>): Prisma__CertificateClient<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Certificates.
-     * @param {CertificateCreateManyArgs} args - Arguments to create many Certificates.
-     * @example
-     * // Create many Certificates
-     * const certificate = await prisma.certificate.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends CertificateCreateManyArgs>(args?: SelectSubset<T, CertificateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many Certificates and returns the data saved in the database.
-     * @param {CertificateCreateManyAndReturnArgs} args - Arguments to create many Certificates.
-     * @example
-     * // Create many Certificates
-     * const certificate = await prisma.certificate.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Certificates and only return the `id`
-     * const certificateWithIdOnly = await prisma.certificate.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends CertificateCreateManyAndReturnArgs>(args?: SelectSubset<T, CertificateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a Certificate.
-     * @param {CertificateDeleteArgs} args - Arguments to delete one Certificate.
-     * @example
-     * // Delete one Certificate
-     * const Certificate = await prisma.certificate.delete({
-     *   where: {
-     *     // ... filter to delete one Certificate
-     *   }
-     * })
-     * 
-     */
-    delete<T extends CertificateDeleteArgs>(args: SelectSubset<T, CertificateDeleteArgs<ExtArgs>>): Prisma__CertificateClient<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Certificate.
-     * @param {CertificateUpdateArgs} args - Arguments to update one Certificate.
-     * @example
-     * // Update one Certificate
-     * const certificate = await prisma.certificate.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends CertificateUpdateArgs>(args: SelectSubset<T, CertificateUpdateArgs<ExtArgs>>): Prisma__CertificateClient<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Certificates.
-     * @param {CertificateDeleteManyArgs} args - Arguments to filter Certificates to delete.
-     * @example
-     * // Delete a few Certificates
-     * const { count } = await prisma.certificate.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends CertificateDeleteManyArgs>(args?: SelectSubset<T, CertificateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Certificates.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {CertificateUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Certificates
-     * const certificate = await prisma.certificate.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends CertificateUpdateManyArgs>(args: SelectSubset<T, CertificateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Certificates and returns the data updated in the database.
-     * @param {CertificateUpdateManyAndReturnArgs} args - Arguments to update many Certificates.
-     * @example
-     * // Update many Certificates
-     * const certificate = await prisma.certificate.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Certificates and only return the `id`
-     * const certificateWithIdOnly = await prisma.certificate.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends CertificateUpdateManyAndReturnArgs>(args: SelectSubset<T, CertificateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one Certificate.
-     * @param {CertificateUpsertArgs} args - Arguments to update or create a Certificate.
-     * @example
-     * // Update or create a Certificate
-     * const certificate = await prisma.certificate.upsert({
-     *   create: {
-     *     // ... data to create a Certificate
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Certificate we want to update
-     *   }
-     * })
-     */
-    upsert<T extends CertificateUpsertArgs>(args: SelectSubset<T, CertificateUpsertArgs<ExtArgs>>): Prisma__CertificateClient<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Certificates.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {CertificateCountArgs} args - Arguments to filter Certificates to count.
-     * @example
-     * // Count the number of Certificates
-     * const count = await prisma.certificate.count({
-     *   where: {
-     *     // ... the filter for the Certificates we want to count
-     *   }
-     * })
-    **/
-    count<T extends CertificateCountArgs>(
-      args?: Subset<T, CertificateCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], CertificateCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Certificate.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {CertificateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends CertificateAggregateArgs>(args: Subset<T, CertificateAggregateArgs>): Prisma.PrismaPromise<GetCertificateAggregateType<T>>
-
-    /**
-     * Group by Certificate.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {CertificateGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends CertificateGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: CertificateGroupByArgs['orderBy'] }
-        : { orderBy?: CertificateGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, CertificateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCertificateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the Certificate model
-   */
-  readonly fields: CertificateFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for Certificate.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__CertificateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    product<T extends ShipmentProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ShipmentProductDefaultArgs<ExtArgs>>): Prisma__ShipmentProductClient<$Result.GetResult<Prisma.$ShipmentProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the Certificate model
-   */
-  interface CertificateFieldRefs {
-    readonly id: FieldRef<"Certificate", 'String'>
-    readonly type: FieldRef<"Certificate", 'String'>
-    readonly number: FieldRef<"Certificate", 'String'>
-    readonly certificateDate: FieldRef<"Certificate", 'DateTime'>
-    readonly productId: FieldRef<"Certificate", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * Certificate findUnique
-   */
-  export type CertificateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * Filter, which Certificate to fetch.
-     */
-    where: CertificateWhereUniqueInput
-  }
-
-  /**
-   * Certificate findUniqueOrThrow
-   */
-  export type CertificateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * Filter, which Certificate to fetch.
-     */
-    where: CertificateWhereUniqueInput
-  }
-
-  /**
-   * Certificate findFirst
-   */
-  export type CertificateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * Filter, which Certificate to fetch.
-     */
-    where?: CertificateWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Certificates to fetch.
-     */
-    orderBy?: CertificateOrderByWithRelationInput | CertificateOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Certificates.
-     */
-    cursor?: CertificateWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Certificates from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Certificates.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Certificates.
-     */
-    distinct?: CertificateScalarFieldEnum | CertificateScalarFieldEnum[]
-  }
-
-  /**
-   * Certificate findFirstOrThrow
-   */
-  export type CertificateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * Filter, which Certificate to fetch.
-     */
-    where?: CertificateWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Certificates to fetch.
-     */
-    orderBy?: CertificateOrderByWithRelationInput | CertificateOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Certificates.
-     */
-    cursor?: CertificateWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Certificates from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Certificates.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Certificates.
-     */
-    distinct?: CertificateScalarFieldEnum | CertificateScalarFieldEnum[]
-  }
-
-  /**
-   * Certificate findMany
-   */
-  export type CertificateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * Filter, which Certificates to fetch.
-     */
-    where?: CertificateWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Certificates to fetch.
-     */
-    orderBy?: CertificateOrderByWithRelationInput | CertificateOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing Certificates.
-     */
-    cursor?: CertificateWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Certificates from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Certificates.
-     */
-    skip?: number
-    distinct?: CertificateScalarFieldEnum | CertificateScalarFieldEnum[]
-  }
-
-  /**
-   * Certificate create
-   */
-  export type CertificateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * The data needed to create a Certificate.
-     */
-    data: XOR<CertificateCreateInput, CertificateUncheckedCreateInput>
-  }
-
-  /**
-   * Certificate createMany
-   */
-  export type CertificateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many Certificates.
-     */
-    data: CertificateCreateManyInput | CertificateCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * Certificate createManyAndReturn
-   */
-  export type CertificateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * The data used to create many Certificates.
-     */
-    data: CertificateCreateManyInput | CertificateCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * Certificate update
-   */
-  export type CertificateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * The data needed to update a Certificate.
-     */
-    data: XOR<CertificateUpdateInput, CertificateUncheckedUpdateInput>
-    /**
-     * Choose, which Certificate to update.
-     */
-    where: CertificateWhereUniqueInput
-  }
-
-  /**
-   * Certificate updateMany
-   */
-  export type CertificateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update Certificates.
-     */
-    data: XOR<CertificateUpdateManyMutationInput, CertificateUncheckedUpdateManyInput>
-    /**
-     * Filter which Certificates to update
-     */
-    where?: CertificateWhereInput
-    /**
-     * Limit how many Certificates to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * Certificate updateManyAndReturn
-   */
-  export type CertificateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * The data used to update Certificates.
-     */
-    data: XOR<CertificateUpdateManyMutationInput, CertificateUncheckedUpdateManyInput>
-    /**
-     * Filter which Certificates to update
-     */
-    where?: CertificateWhereInput
-    /**
-     * Limit how many Certificates to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * Certificate upsert
-   */
-  export type CertificateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * The filter to search for the Certificate to update in case it exists.
-     */
-    where: CertificateWhereUniqueInput
-    /**
-     * In case the Certificate found by the `where` argument doesn't exist, create a new Certificate with this data.
-     */
-    create: XOR<CertificateCreateInput, CertificateUncheckedCreateInput>
-    /**
-     * In case the Certificate was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<CertificateUpdateInput, CertificateUncheckedUpdateInput>
-  }
-
-  /**
-   * Certificate delete
-   */
-  export type CertificateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-    /**
-     * Filter which Certificate to delete.
-     */
-    where: CertificateWhereUniqueInput
-  }
-
-  /**
-   * Certificate deleteMany
-   */
-  export type CertificateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Certificates to delete
-     */
-    where?: CertificateWhereInput
-    /**
-     * Limit how many Certificates to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * Certificate without action
-   */
-  export type CertificateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Certificate
-     */
-    select?: CertificateSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Certificate
-     */
-    omit?: CertificateOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CertificateInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model ShipmentLabel
-   */
-
-  export type AggregateShipmentLabel = {
-    _count: ShipmentLabelCountAggregateOutputType | null
-    _min: ShipmentLabelMinAggregateOutputType | null
-    _max: ShipmentLabelMaxAggregateOutputType | null
-  }
-
-  export type ShipmentLabelMinAggregateOutputType = {
+  export type ContractorMinAggregateOutputType = {
     id: string | null
     code: string | null
-    shipmentId: string | null
+    name: string | null
+    exportFormat: string | null
+    barcodeType: string | null
+    fileNameFormat: string | null
+    lineNumber: string | null
+    contractorEgaisId: string | null
+    shipperEgaisId: string | null
+    shipperName: string | null
+    recipientEgaisId: string | null
+    recipientName: string | null
+    ssccExtension: string | null
+    gs1Code: string | null
+    additionalInfo: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
-  export type ShipmentLabelMaxAggregateOutputType = {
+  export type ContractorMaxAggregateOutputType = {
     id: string | null
     code: string | null
-    shipmentId: string | null
+    name: string | null
+    exportFormat: string | null
+    barcodeType: string | null
+    fileNameFormat: string | null
+    lineNumber: string | null
+    contractorEgaisId: string | null
+    shipperEgaisId: string | null
+    shipperName: string | null
+    recipientEgaisId: string | null
+    recipientName: string | null
+    ssccExtension: string | null
+    gs1Code: string | null
+    additionalInfo: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
-  export type ShipmentLabelCountAggregateOutputType = {
+  export type ContractorCountAggregateOutputType = {
     id: number
     code: number
-    shipmentId: number
+    name: number
+    exportFormat: number
+    barcodeType: number
+    fileNameFormat: number
+    lineNumber: number
+    contractorEgaisId: number
+    shipperEgaisId: number
+    shipperName: number
+    recipientEgaisId: number
+    recipientName: number
+    ssccExtension: number
+    gs1Code: number
+    additionalInfo: number
+    createdAt: number
+    updatedAt: number
     _all: number
   }
 
 
-  export type ShipmentLabelMinAggregateInputType = {
+  export type ContractorMinAggregateInputType = {
     id?: true
     code?: true
-    shipmentId?: true
+    name?: true
+    exportFormat?: true
+    barcodeType?: true
+    fileNameFormat?: true
+    lineNumber?: true
+    contractorEgaisId?: true
+    shipperEgaisId?: true
+    shipperName?: true
+    recipientEgaisId?: true
+    recipientName?: true
+    ssccExtension?: true
+    gs1Code?: true
+    additionalInfo?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
-  export type ShipmentLabelMaxAggregateInputType = {
+  export type ContractorMaxAggregateInputType = {
     id?: true
     code?: true
-    shipmentId?: true
+    name?: true
+    exportFormat?: true
+    barcodeType?: true
+    fileNameFormat?: true
+    lineNumber?: true
+    contractorEgaisId?: true
+    shipperEgaisId?: true
+    shipperName?: true
+    recipientEgaisId?: true
+    recipientName?: true
+    ssccExtension?: true
+    gs1Code?: true
+    additionalInfo?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
-  export type ShipmentLabelCountAggregateInputType = {
+  export type ContractorCountAggregateInputType = {
     id?: true
     code?: true
-    shipmentId?: true
+    name?: true
+    exportFormat?: true
+    barcodeType?: true
+    fileNameFormat?: true
+    lineNumber?: true
+    contractorEgaisId?: true
+    shipperEgaisId?: true
+    shipperName?: true
+    recipientEgaisId?: true
+    recipientName?: true
+    ssccExtension?: true
+    gs1Code?: true
+    additionalInfo?: true
+    createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
-  export type ShipmentLabelAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ShipmentLabel to aggregate.
+     * Filter which Contractor to aggregate.
      */
-    where?: ShipmentLabelWhereInput
+    where?: ContractorWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentLabels to fetch.
+     * Determine the order of Contractors to fetch.
      */
-    orderBy?: ShipmentLabelOrderByWithRelationInput | ShipmentLabelOrderByWithRelationInput[]
+    orderBy?: ContractorOrderByWithRelationInput | ContractorOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: ShipmentLabelWhereUniqueInput
+    cursor?: ContractorWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentLabels from the position of the cursor.
+     * Take `±n` Contractors from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentLabels.
+     * Skip the first `n` Contractors.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned ShipmentLabels
+     * Count returned Contractors
     **/
-    _count?: true | ShipmentLabelCountAggregateInputType
+    _count?: true | ContractorCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: ShipmentLabelMinAggregateInputType
+    _min?: ContractorMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: ShipmentLabelMaxAggregateInputType
+    _max?: ContractorMaxAggregateInputType
   }
 
-  export type GetShipmentLabelAggregateType<T extends ShipmentLabelAggregateArgs> = {
-        [P in keyof T & keyof AggregateShipmentLabel]: P extends '_count' | 'count'
+  export type GetContractorAggregateType<T extends ContractorAggregateArgs> = {
+        [P in keyof T & keyof AggregateContractor]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateShipmentLabel[P]>
-      : GetScalarType<T[P], AggregateShipmentLabel[P]>
+        : GetScalarType<T[P], AggregateContractor[P]>
+      : GetScalarType<T[P], AggregateContractor[P]>
   }
 
 
 
 
-  export type ShipmentLabelGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ShipmentLabelWhereInput
-    orderBy?: ShipmentLabelOrderByWithAggregationInput | ShipmentLabelOrderByWithAggregationInput[]
-    by: ShipmentLabelScalarFieldEnum[] | ShipmentLabelScalarFieldEnum
-    having?: ShipmentLabelScalarWhereWithAggregatesInput
+  export type ContractorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ContractorWhereInput
+    orderBy?: ContractorOrderByWithAggregationInput | ContractorOrderByWithAggregationInput[]
+    by: ContractorScalarFieldEnum[] | ContractorScalarFieldEnum
+    having?: ContractorScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: ShipmentLabelCountAggregateInputType | true
-    _min?: ShipmentLabelMinAggregateInputType
-    _max?: ShipmentLabelMaxAggregateInputType
+    _count?: ContractorCountAggregateInputType | true
+    _min?: ContractorMinAggregateInputType
+    _max?: ContractorMaxAggregateInputType
   }
 
-  export type ShipmentLabelGroupByOutputType = {
+  export type ContractorGroupByOutputType = {
     id: string
-    code: string
-    shipmentId: string
-    _count: ShipmentLabelCountAggregateOutputType | null
-    _min: ShipmentLabelMinAggregateOutputType | null
-    _max: ShipmentLabelMaxAggregateOutputType | null
+    code: string | null
+    name: string | null
+    exportFormat: string | null
+    barcodeType: string | null
+    fileNameFormat: string | null
+    lineNumber: string | null
+    contractorEgaisId: string | null
+    shipperEgaisId: string | null
+    shipperName: string | null
+    recipientEgaisId: string | null
+    recipientName: string | null
+    ssccExtension: string | null
+    gs1Code: string | null
+    additionalInfo: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ContractorCountAggregateOutputType | null
+    _min: ContractorMinAggregateOutputType | null
+    _max: ContractorMaxAggregateOutputType | null
   }
 
-  type GetShipmentLabelGroupByPayload<T extends ShipmentLabelGroupByArgs> = Prisma.PrismaPromise<
+  type GetContractorGroupByPayload<T extends ContractorGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<ShipmentLabelGroupByOutputType, T['by']> &
+      PickEnumerable<ContractorGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof ShipmentLabelGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof ContractorGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], ShipmentLabelGroupByOutputType[P]>
-            : GetScalarType<T[P], ShipmentLabelGroupByOutputType[P]>
+              : GetScalarType<T[P], ContractorGroupByOutputType[P]>
+            : GetScalarType<T[P], ContractorGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type ShipmentLabelSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ContractorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    shipmentId?: boolean
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["shipmentLabel"]>
+    name?: boolean
+    exportFormat?: boolean
+    barcodeType?: boolean
+    fileNameFormat?: boolean
+    lineNumber?: boolean
+    contractorEgaisId?: boolean
+    shipperEgaisId?: boolean
+    shipperName?: boolean
+    recipientEgaisId?: boolean
+    recipientName?: boolean
+    ssccExtension?: boolean
+    gs1Code?: boolean
+    additionalInfo?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    nomenclatures?: boolean | Contractor$nomenclaturesArgs<ExtArgs>
+    _count?: boolean | ContractorCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["contractor"]>
 
-  export type ShipmentLabelSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ContractorSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    shipmentId?: boolean
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["shipmentLabel"]>
+    name?: boolean
+    exportFormat?: boolean
+    barcodeType?: boolean
+    fileNameFormat?: boolean
+    lineNumber?: boolean
+    contractorEgaisId?: boolean
+    shipperEgaisId?: boolean
+    shipperName?: boolean
+    recipientEgaisId?: boolean
+    recipientName?: boolean
+    ssccExtension?: boolean
+    gs1Code?: boolean
+    additionalInfo?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["contractor"]>
 
-  export type ShipmentLabelSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ContractorSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    shipmentId?: boolean
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["shipmentLabel"]>
+    name?: boolean
+    exportFormat?: boolean
+    barcodeType?: boolean
+    fileNameFormat?: boolean
+    lineNumber?: boolean
+    contractorEgaisId?: boolean
+    shipperEgaisId?: boolean
+    shipperName?: boolean
+    recipientEgaisId?: boolean
+    recipientName?: boolean
+    ssccExtension?: boolean
+    gs1Code?: boolean
+    additionalInfo?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["contractor"]>
 
-  export type ShipmentLabelSelectScalar = {
+  export type ContractorSelectScalar = {
     id?: boolean
     code?: boolean
-    shipmentId?: boolean
+    name?: boolean
+    exportFormat?: boolean
+    barcodeType?: boolean
+    fileNameFormat?: boolean
+    lineNumber?: boolean
+    contractorEgaisId?: boolean
+    shipperEgaisId?: boolean
+    shipperName?: boolean
+    recipientEgaisId?: boolean
+    recipientName?: boolean
+    ssccExtension?: boolean
+    gs1Code?: boolean
+    additionalInfo?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type ShipmentLabelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "shipmentId", ExtArgs["result"]["shipmentLabel"]>
-  export type ShipmentLabelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
+  export type ContractorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "exportFormat" | "barcodeType" | "fileNameFormat" | "lineNumber" | "contractorEgaisId" | "shipperEgaisId" | "shipperName" | "recipientEgaisId" | "recipientName" | "ssccExtension" | "gs1Code" | "additionalInfo" | "createdAt" | "updatedAt", ExtArgs["result"]["contractor"]>
+  export type ContractorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    nomenclatures?: boolean | Contractor$nomenclaturesArgs<ExtArgs>
+    _count?: boolean | ContractorCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type ShipmentLabelIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-  }
-  export type ShipmentLabelIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    shipment?: boolean | ShipmentTaskDefaultArgs<ExtArgs>
-  }
+  export type ContractorIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ContractorIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
-  export type $ShipmentLabelPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "ShipmentLabel"
+  export type $ContractorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Contractor"
     objects: {
-      shipment: Prisma.$ShipmentTaskPayload<ExtArgs>
+      nomenclatures: Prisma.$NomenclaturePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      code: string
-      shipmentId: string
-    }, ExtArgs["result"]["shipmentLabel"]>
+      code: string | null
+      name: string | null
+      exportFormat: string | null
+      barcodeType: string | null
+      fileNameFormat: string | null
+      lineNumber: string | null
+      contractorEgaisId: string | null
+      shipperEgaisId: string | null
+      shipperName: string | null
+      recipientEgaisId: string | null
+      recipientName: string | null
+      ssccExtension: string | null
+      gs1Code: string | null
+      additionalInfo: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["contractor"]>
     composites: {}
   }
 
-  type ShipmentLabelGetPayload<S extends boolean | null | undefined | ShipmentLabelDefaultArgs> = $Result.GetResult<Prisma.$ShipmentLabelPayload, S>
+  type ContractorGetPayload<S extends boolean | null | undefined | ContractorDefaultArgs> = $Result.GetResult<Prisma.$ContractorPayload, S>
 
-  type ShipmentLabelCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<ShipmentLabelFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: ShipmentLabelCountAggregateInputType | true
+  type ContractorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ContractorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ContractorCountAggregateInputType | true
     }
 
-  export interface ShipmentLabelDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ShipmentLabel'], meta: { name: 'ShipmentLabel' } }
+  export interface ContractorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Contractor'], meta: { name: 'Contractor' } }
     /**
-     * Find zero or one ShipmentLabel that matches the filter.
-     * @param {ShipmentLabelFindUniqueArgs} args - Arguments to find a ShipmentLabel
+     * Find zero or one Contractor that matches the filter.
+     * @param {ContractorFindUniqueArgs} args - Arguments to find a Contractor
      * @example
-     * // Get one ShipmentLabel
-     * const shipmentLabel = await prisma.shipmentLabel.findUnique({
+     * // Get one Contractor
+     * const contractor = await prisma.contractor.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends ShipmentLabelFindUniqueArgs>(args: SelectSubset<T, ShipmentLabelFindUniqueArgs<ExtArgs>>): Prisma__ShipmentLabelClient<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends ContractorFindUniqueArgs>(args: SelectSubset<T, ContractorFindUniqueArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one ShipmentLabel that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Contractor that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {ShipmentLabelFindUniqueOrThrowArgs} args - Arguments to find a ShipmentLabel
+     * @param {ContractorFindUniqueOrThrowArgs} args - Arguments to find a Contractor
      * @example
-     * // Get one ShipmentLabel
-     * const shipmentLabel = await prisma.shipmentLabel.findUniqueOrThrow({
+     * // Get one Contractor
+     * const contractor = await prisma.contractor.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ShipmentLabelFindUniqueOrThrowArgs>(args: SelectSubset<T, ShipmentLabelFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ShipmentLabelClient<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends ContractorFindUniqueOrThrowArgs>(args: SelectSubset<T, ContractorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first ShipmentLabel that matches the filter.
+     * Find the first Contractor that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentLabelFindFirstArgs} args - Arguments to find a ShipmentLabel
+     * @param {ContractorFindFirstArgs} args - Arguments to find a Contractor
      * @example
-     * // Get one ShipmentLabel
-     * const shipmentLabel = await prisma.shipmentLabel.findFirst({
+     * // Get one Contractor
+     * const contractor = await prisma.contractor.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends ShipmentLabelFindFirstArgs>(args?: SelectSubset<T, ShipmentLabelFindFirstArgs<ExtArgs>>): Prisma__ShipmentLabelClient<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends ContractorFindFirstArgs>(args?: SelectSubset<T, ContractorFindFirstArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first ShipmentLabel that matches the filter or
+     * Find the first Contractor that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentLabelFindFirstOrThrowArgs} args - Arguments to find a ShipmentLabel
+     * @param {ContractorFindFirstOrThrowArgs} args - Arguments to find a Contractor
      * @example
-     * // Get one ShipmentLabel
-     * const shipmentLabel = await prisma.shipmentLabel.findFirstOrThrow({
+     * // Get one Contractor
+     * const contractor = await prisma.contractor.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends ShipmentLabelFindFirstOrThrowArgs>(args?: SelectSubset<T, ShipmentLabelFindFirstOrThrowArgs<ExtArgs>>): Prisma__ShipmentLabelClient<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends ContractorFindFirstOrThrowArgs>(args?: SelectSubset<T, ContractorFindFirstOrThrowArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more ShipmentLabels that matches the filter.
+     * Find zero or more Contractors that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentLabelFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {ContractorFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all ShipmentLabels
-     * const shipmentLabels = await prisma.shipmentLabel.findMany()
+     * // Get all Contractors
+     * const contractors = await prisma.contractor.findMany()
      * 
-     * // Get first 10 ShipmentLabels
-     * const shipmentLabels = await prisma.shipmentLabel.findMany({ take: 10 })
+     * // Get first 10 Contractors
+     * const contractors = await prisma.contractor.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const shipmentLabelWithIdOnly = await prisma.shipmentLabel.findMany({ select: { id: true } })
+     * const contractorWithIdOnly = await prisma.contractor.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ShipmentLabelFindManyArgs>(args?: SelectSubset<T, ShipmentLabelFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends ContractorFindManyArgs>(args?: SelectSubset<T, ContractorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a ShipmentLabel.
-     * @param {ShipmentLabelCreateArgs} args - Arguments to create a ShipmentLabel.
+     * Create a Contractor.
+     * @param {ContractorCreateArgs} args - Arguments to create a Contractor.
      * @example
-     * // Create one ShipmentLabel
-     * const ShipmentLabel = await prisma.shipmentLabel.create({
+     * // Create one Contractor
+     * const Contractor = await prisma.contractor.create({
      *   data: {
-     *     // ... data to create a ShipmentLabel
+     *     // ... data to create a Contractor
      *   }
      * })
      * 
      */
-    create<T extends ShipmentLabelCreateArgs>(args: SelectSubset<T, ShipmentLabelCreateArgs<ExtArgs>>): Prisma__ShipmentLabelClient<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends ContractorCreateArgs>(args: SelectSubset<T, ContractorCreateArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many ShipmentLabels.
-     * @param {ShipmentLabelCreateManyArgs} args - Arguments to create many ShipmentLabels.
+     * Create many Contractors.
+     * @param {ContractorCreateManyArgs} args - Arguments to create many Contractors.
      * @example
-     * // Create many ShipmentLabels
-     * const shipmentLabel = await prisma.shipmentLabel.createMany({
+     * // Create many Contractors
+     * const contractor = await prisma.contractor.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends ShipmentLabelCreateManyArgs>(args?: SelectSubset<T, ShipmentLabelCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends ContractorCreateManyArgs>(args?: SelectSubset<T, ContractorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many ShipmentLabels and returns the data saved in the database.
-     * @param {ShipmentLabelCreateManyAndReturnArgs} args - Arguments to create many ShipmentLabels.
+     * Create many Contractors and returns the data saved in the database.
+     * @param {ContractorCreateManyAndReturnArgs} args - Arguments to create many Contractors.
      * @example
-     * // Create many ShipmentLabels
-     * const shipmentLabel = await prisma.shipmentLabel.createManyAndReturn({
+     * // Create many Contractors
+     * const contractor = await prisma.contractor.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many ShipmentLabels and only return the `id`
-     * const shipmentLabelWithIdOnly = await prisma.shipmentLabel.createManyAndReturn({
+     * // Create many Contractors and only return the `id`
+     * const contractorWithIdOnly = await prisma.contractor.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -7498,28 +6985,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends ShipmentLabelCreateManyAndReturnArgs>(args?: SelectSubset<T, ShipmentLabelCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends ContractorCreateManyAndReturnArgs>(args?: SelectSubset<T, ContractorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a ShipmentLabel.
-     * @param {ShipmentLabelDeleteArgs} args - Arguments to delete one ShipmentLabel.
+     * Delete a Contractor.
+     * @param {ContractorDeleteArgs} args - Arguments to delete one Contractor.
      * @example
-     * // Delete one ShipmentLabel
-     * const ShipmentLabel = await prisma.shipmentLabel.delete({
+     * // Delete one Contractor
+     * const Contractor = await prisma.contractor.delete({
      *   where: {
-     *     // ... filter to delete one ShipmentLabel
+     *     // ... filter to delete one Contractor
      *   }
      * })
      * 
      */
-    delete<T extends ShipmentLabelDeleteArgs>(args: SelectSubset<T, ShipmentLabelDeleteArgs<ExtArgs>>): Prisma__ShipmentLabelClient<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends ContractorDeleteArgs>(args: SelectSubset<T, ContractorDeleteArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one ShipmentLabel.
-     * @param {ShipmentLabelUpdateArgs} args - Arguments to update one ShipmentLabel.
+     * Update one Contractor.
+     * @param {ContractorUpdateArgs} args - Arguments to update one Contractor.
      * @example
-     * // Update one ShipmentLabel
-     * const shipmentLabel = await prisma.shipmentLabel.update({
+     * // Update one Contractor
+     * const contractor = await prisma.contractor.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -7529,30 +7016,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ShipmentLabelUpdateArgs>(args: SelectSubset<T, ShipmentLabelUpdateArgs<ExtArgs>>): Prisma__ShipmentLabelClient<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends ContractorUpdateArgs>(args: SelectSubset<T, ContractorUpdateArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more ShipmentLabels.
-     * @param {ShipmentLabelDeleteManyArgs} args - Arguments to filter ShipmentLabels to delete.
+     * Delete zero or more Contractors.
+     * @param {ContractorDeleteManyArgs} args - Arguments to filter Contractors to delete.
      * @example
-     * // Delete a few ShipmentLabels
-     * const { count } = await prisma.shipmentLabel.deleteMany({
+     * // Delete a few Contractors
+     * const { count } = await prisma.contractor.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends ShipmentLabelDeleteManyArgs>(args?: SelectSubset<T, ShipmentLabelDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends ContractorDeleteManyArgs>(args?: SelectSubset<T, ContractorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ShipmentLabels.
+     * Update zero or more Contractors.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentLabelUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {ContractorUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many ShipmentLabels
-     * const shipmentLabel = await prisma.shipmentLabel.updateMany({
+     * // Update many Contractors
+     * const contractor = await prisma.contractor.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -7562,14 +7049,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends ShipmentLabelUpdateManyArgs>(args: SelectSubset<T, ShipmentLabelUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends ContractorUpdateManyArgs>(args: SelectSubset<T, ContractorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ShipmentLabels and returns the data updated in the database.
-     * @param {ShipmentLabelUpdateManyAndReturnArgs} args - Arguments to update many ShipmentLabels.
+     * Update zero or more Contractors and returns the data updated in the database.
+     * @param {ContractorUpdateManyAndReturnArgs} args - Arguments to update many Contractors.
      * @example
-     * // Update many ShipmentLabels
-     * const shipmentLabel = await prisma.shipmentLabel.updateManyAndReturn({
+     * // Update many Contractors
+     * const contractor = await prisma.contractor.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -7578,8 +7065,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more ShipmentLabels and only return the `id`
-     * const shipmentLabelWithIdOnly = await prisma.shipmentLabel.updateManyAndReturn({
+     * // Update zero or more Contractors and only return the `id`
+     * const contractorWithIdOnly = await prisma.contractor.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -7592,56 +7079,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends ShipmentLabelUpdateManyAndReturnArgs>(args: SelectSubset<T, ShipmentLabelUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends ContractorUpdateManyAndReturnArgs>(args: SelectSubset<T, ContractorUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one ShipmentLabel.
-     * @param {ShipmentLabelUpsertArgs} args - Arguments to update or create a ShipmentLabel.
+     * Create or update one Contractor.
+     * @param {ContractorUpsertArgs} args - Arguments to update or create a Contractor.
      * @example
-     * // Update or create a ShipmentLabel
-     * const shipmentLabel = await prisma.shipmentLabel.upsert({
+     * // Update or create a Contractor
+     * const contractor = await prisma.contractor.upsert({
      *   create: {
-     *     // ... data to create a ShipmentLabel
+     *     // ... data to create a Contractor
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the ShipmentLabel we want to update
+     *     // ... the filter for the Contractor we want to update
      *   }
      * })
      */
-    upsert<T extends ShipmentLabelUpsertArgs>(args: SelectSubset<T, ShipmentLabelUpsertArgs<ExtArgs>>): Prisma__ShipmentLabelClient<$Result.GetResult<Prisma.$ShipmentLabelPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends ContractorUpsertArgs>(args: SelectSubset<T, ContractorUpsertArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of ShipmentLabels.
+     * Count the number of Contractors.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentLabelCountArgs} args - Arguments to filter ShipmentLabels to count.
+     * @param {ContractorCountArgs} args - Arguments to filter Contractors to count.
      * @example
-     * // Count the number of ShipmentLabels
-     * const count = await prisma.shipmentLabel.count({
+     * // Count the number of Contractors
+     * const count = await prisma.contractor.count({
      *   where: {
-     *     // ... the filter for the ShipmentLabels we want to count
+     *     // ... the filter for the Contractors we want to count
      *   }
      * })
     **/
-    count<T extends ShipmentLabelCountArgs>(
-      args?: Subset<T, ShipmentLabelCountArgs>,
+    count<T extends ContractorCountArgs>(
+      args?: Subset<T, ContractorCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], ShipmentLabelCountAggregateOutputType>
+          : GetScalarType<T['select'], ContractorCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a ShipmentLabel.
+     * Allows you to perform aggregations operations on a Contractor.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentLabelAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {ContractorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -7661,13 +7148,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends ShipmentLabelAggregateArgs>(args: Subset<T, ShipmentLabelAggregateArgs>): Prisma.PrismaPromise<GetShipmentLabelAggregateType<T>>
+    aggregate<T extends ContractorAggregateArgs>(args: Subset<T, ContractorAggregateArgs>): Prisma.PrismaPromise<GetContractorAggregateType<T>>
 
     /**
-     * Group by ShipmentLabel.
+     * Group by Contractor.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentLabelGroupByArgs} args - Group by arguments.
+     * @param {ContractorGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -7682,14 +7169,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends ShipmentLabelGroupByArgs,
+      T extends ContractorGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: ShipmentLabelGroupByArgs['orderBy'] }
-        : { orderBy?: ShipmentLabelGroupByArgs['orderBy'] },
+        ? { orderBy: ContractorGroupByArgs['orderBy'] }
+        : { orderBy?: ContractorGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -7738,22 +7225,22 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, ShipmentLabelGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetShipmentLabelGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, ContractorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetContractorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the ShipmentLabel model
+   * Fields of the Contractor model
    */
-  readonly fields: ShipmentLabelFieldRefs;
+  readonly fields: ContractorFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for ShipmentLabel.
+   * The delegate class that acts as a "Promise-like" for Contractor.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ShipmentLabelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ContractorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    shipment<T extends ShipmentTaskDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ShipmentTaskDefaultArgs<ExtArgs>>): Prisma__ShipmentTaskClient<$Result.GetResult<Prisma.$ShipmentTaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    nomenclatures<T extends Contractor$nomenclaturesArgs<ExtArgs> = {}>(args?: Subset<T, Contractor$nomenclaturesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7780,423 +7267,1686 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the ShipmentLabel model
+   * Fields of the Contractor model
    */
-  interface ShipmentLabelFieldRefs {
-    readonly id: FieldRef<"ShipmentLabel", 'String'>
-    readonly code: FieldRef<"ShipmentLabel", 'String'>
-    readonly shipmentId: FieldRef<"ShipmentLabel", 'String'>
+  interface ContractorFieldRefs {
+    readonly id: FieldRef<"Contractor", 'String'>
+    readonly code: FieldRef<"Contractor", 'String'>
+    readonly name: FieldRef<"Contractor", 'String'>
+    readonly exportFormat: FieldRef<"Contractor", 'String'>
+    readonly barcodeType: FieldRef<"Contractor", 'String'>
+    readonly fileNameFormat: FieldRef<"Contractor", 'String'>
+    readonly lineNumber: FieldRef<"Contractor", 'String'>
+    readonly contractorEgaisId: FieldRef<"Contractor", 'String'>
+    readonly shipperEgaisId: FieldRef<"Contractor", 'String'>
+    readonly shipperName: FieldRef<"Contractor", 'String'>
+    readonly recipientEgaisId: FieldRef<"Contractor", 'String'>
+    readonly recipientName: FieldRef<"Contractor", 'String'>
+    readonly ssccExtension: FieldRef<"Contractor", 'String'>
+    readonly gs1Code: FieldRef<"Contractor", 'String'>
+    readonly additionalInfo: FieldRef<"Contractor", 'String'>
+    readonly createdAt: FieldRef<"Contractor", 'DateTime'>
+    readonly updatedAt: FieldRef<"Contractor", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * ShipmentLabel findUnique
+   * Contractor findUnique
    */
-  export type ShipmentLabelFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Contractor
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: ContractorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Contractor
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: ContractorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: ContractorInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentLabel to fetch.
+     * Filter, which Contractor to fetch.
      */
-    where: ShipmentLabelWhereUniqueInput
+    where: ContractorWhereUniqueInput
   }
 
   /**
-   * ShipmentLabel findUniqueOrThrow
+   * Contractor findUniqueOrThrow
    */
-  export type ShipmentLabelFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Contractor
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: ContractorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Contractor
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: ContractorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: ContractorInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentLabel to fetch.
+     * Filter, which Contractor to fetch.
      */
-    where: ShipmentLabelWhereUniqueInput
+    where: ContractorWhereUniqueInput
   }
 
   /**
-   * ShipmentLabel findFirst
+   * Contractor findFirst
    */
-  export type ShipmentLabelFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Contractor
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: ContractorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Contractor
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: ContractorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: ContractorInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentLabel to fetch.
+     * Filter, which Contractor to fetch.
      */
-    where?: ShipmentLabelWhereInput
+    where?: ContractorWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentLabels to fetch.
+     * Determine the order of Contractors to fetch.
      */
-    orderBy?: ShipmentLabelOrderByWithRelationInput | ShipmentLabelOrderByWithRelationInput[]
+    orderBy?: ContractorOrderByWithRelationInput | ContractorOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ShipmentLabels.
+     * Sets the position for searching for Contractors.
      */
-    cursor?: ShipmentLabelWhereUniqueInput
+    cursor?: ContractorWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentLabels from the position of the cursor.
+     * Take `±n` Contractors from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentLabels.
+     * Skip the first `n` Contractors.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ShipmentLabels.
+     * Filter by unique combinations of Contractors.
      */
-    distinct?: ShipmentLabelScalarFieldEnum | ShipmentLabelScalarFieldEnum[]
+    distinct?: ContractorScalarFieldEnum | ContractorScalarFieldEnum[]
   }
 
   /**
-   * ShipmentLabel findFirstOrThrow
+   * Contractor findFirstOrThrow
    */
-  export type ShipmentLabelFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Contractor
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: ContractorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Contractor
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: ContractorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: ContractorInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentLabel to fetch.
+     * Filter, which Contractor to fetch.
      */
-    where?: ShipmentLabelWhereInput
+    where?: ContractorWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentLabels to fetch.
+     * Determine the order of Contractors to fetch.
      */
-    orderBy?: ShipmentLabelOrderByWithRelationInput | ShipmentLabelOrderByWithRelationInput[]
+    orderBy?: ContractorOrderByWithRelationInput | ContractorOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ShipmentLabels.
+     * Sets the position for searching for Contractors.
      */
-    cursor?: ShipmentLabelWhereUniqueInput
+    cursor?: ContractorWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentLabels from the position of the cursor.
+     * Take `±n` Contractors from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentLabels.
+     * Skip the first `n` Contractors.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ShipmentLabels.
+     * Filter by unique combinations of Contractors.
      */
-    distinct?: ShipmentLabelScalarFieldEnum | ShipmentLabelScalarFieldEnum[]
+    distinct?: ContractorScalarFieldEnum | ContractorScalarFieldEnum[]
   }
 
   /**
-   * ShipmentLabel findMany
+   * Contractor findMany
    */
-  export type ShipmentLabelFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Contractor
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: ContractorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Contractor
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: ContractorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: ContractorInclude<ExtArgs> | null
     /**
-     * Filter, which ShipmentLabels to fetch.
+     * Filter, which Contractors to fetch.
      */
-    where?: ShipmentLabelWhereInput
+    where?: ContractorWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ShipmentLabels to fetch.
+     * Determine the order of Contractors to fetch.
      */
-    orderBy?: ShipmentLabelOrderByWithRelationInput | ShipmentLabelOrderByWithRelationInput[]
+    orderBy?: ContractorOrderByWithRelationInput | ContractorOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing ShipmentLabels.
+     * Sets the position for listing Contractors.
      */
-    cursor?: ShipmentLabelWhereUniqueInput
+    cursor?: ContractorWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ShipmentLabels from the position of the cursor.
+     * Take `±n` Contractors from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ShipmentLabels.
+     * Skip the first `n` Contractors.
      */
     skip?: number
-    distinct?: ShipmentLabelScalarFieldEnum | ShipmentLabelScalarFieldEnum[]
+    distinct?: ContractorScalarFieldEnum | ContractorScalarFieldEnum[]
   }
 
   /**
-   * ShipmentLabel create
+   * Contractor create
    */
-  export type ShipmentLabelCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Contractor
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: ContractorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Contractor
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: ContractorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: ContractorInclude<ExtArgs> | null
     /**
-     * The data needed to create a ShipmentLabel.
+     * The data needed to create a Contractor.
      */
-    data: XOR<ShipmentLabelCreateInput, ShipmentLabelUncheckedCreateInput>
+    data: XOR<ContractorCreateInput, ContractorUncheckedCreateInput>
   }
 
   /**
-   * ShipmentLabel createMany
+   * Contractor createMany
    */
-  export type ShipmentLabelCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many ShipmentLabels.
+     * The data used to create many Contractors.
      */
-    data: ShipmentLabelCreateManyInput | ShipmentLabelCreateManyInput[]
+    data: ContractorCreateManyInput | ContractorCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * ShipmentLabel createManyAndReturn
+   * Contractor createManyAndReturn
    */
-  export type ShipmentLabelCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ContractorCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Contractor
      */
-    select?: ShipmentLabelSelectCreateManyAndReturn<ExtArgs> | null
+    select?: ContractorSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Contractor
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: ContractorOmit<ExtArgs> | null
     /**
-     * The data used to create many ShipmentLabels.
+     * The data used to create many Contractors.
      */
-    data: ShipmentLabelCreateManyInput | ShipmentLabelCreateManyInput[]
+    data: ContractorCreateManyInput | ContractorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Contractor update
+   */
+  export type ContractorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Contractor
+     */
+    select?: ContractorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contractor
+     */
+    omit?: ContractorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContractorInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Contractor.
+     */
+    data: XOR<ContractorUpdateInput, ContractorUncheckedUpdateInput>
+    /**
+     * Choose, which Contractor to update.
+     */
+    where: ContractorWhereUniqueInput
+  }
+
+  /**
+   * Contractor updateMany
+   */
+  export type ContractorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Contractors.
+     */
+    data: XOR<ContractorUpdateManyMutationInput, ContractorUncheckedUpdateManyInput>
+    /**
+     * Filter which Contractors to update
+     */
+    where?: ContractorWhereInput
+    /**
+     * Limit how many Contractors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Contractor updateManyAndReturn
+   */
+  export type ContractorUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Contractor
+     */
+    select?: ContractorSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contractor
+     */
+    omit?: ContractorOmit<ExtArgs> | null
+    /**
+     * The data used to update Contractors.
+     */
+    data: XOR<ContractorUpdateManyMutationInput, ContractorUncheckedUpdateManyInput>
+    /**
+     * Filter which Contractors to update
+     */
+    where?: ContractorWhereInput
+    /**
+     * Limit how many Contractors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Contractor upsert
+   */
+  export type ContractorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Contractor
+     */
+    select?: ContractorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contractor
+     */
+    omit?: ContractorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContractorInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Contractor to update in case it exists.
+     */
+    where: ContractorWhereUniqueInput
+    /**
+     * In case the Contractor found by the `where` argument doesn't exist, create a new Contractor with this data.
+     */
+    create: XOR<ContractorCreateInput, ContractorUncheckedCreateInput>
+    /**
+     * In case the Contractor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ContractorUpdateInput, ContractorUncheckedUpdateInput>
+  }
+
+  /**
+   * Contractor delete
+   */
+  export type ContractorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Contractor
+     */
+    select?: ContractorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contractor
+     */
+    omit?: ContractorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContractorInclude<ExtArgs> | null
+    /**
+     * Filter which Contractor to delete.
+     */
+    where: ContractorWhereUniqueInput
+  }
+
+  /**
+   * Contractor deleteMany
+   */
+  export type ContractorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Contractors to delete
+     */
+    where?: ContractorWhereInput
+    /**
+     * Limit how many Contractors to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Contractor.nomenclatures
+   */
+  export type Contractor$nomenclaturesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NomenclatureInclude<ExtArgs> | null
+    where?: NomenclatureWhereInput
+    orderBy?: NomenclatureOrderByWithRelationInput | NomenclatureOrderByWithRelationInput[]
+    cursor?: NomenclatureWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NomenclatureScalarFieldEnum | NomenclatureScalarFieldEnum[]
+  }
+
+  /**
+   * Contractor without action
+   */
+  export type ContractorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Contractor
+     */
+    select?: ContractorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contractor
+     */
+    omit?: ContractorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContractorInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Nomenclature
+   */
+
+  export type AggregateNomenclature = {
+    _count: NomenclatureCountAggregateOutputType | null
+    _min: NomenclatureMinAggregateOutputType | null
+    _max: NomenclatureMaxAggregateOutputType | null
+  }
+
+  export type NomenclatureMinAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    displayName: string | null
+    productBarcode: string | null
+    volume: string | null
+    egaisCode: string | null
+    expirationDate: string | null
+    alcoholPercent: string | null
+    contractorId: string | null
+    labelBox: string | null
+    labelPallet: string | null
+    externalCode: string | null
+    adInfo1: string | null
+    adInfo2: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type NomenclatureMaxAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    displayName: string | null
+    productBarcode: string | null
+    volume: string | null
+    egaisCode: string | null
+    expirationDate: string | null
+    alcoholPercent: string | null
+    contractorId: string | null
+    labelBox: string | null
+    labelPallet: string | null
+    externalCode: string | null
+    adInfo1: string | null
+    adInfo2: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type NomenclatureCountAggregateOutputType = {
+    id: number
+    code: number
+    name: number
+    displayName: number
+    productBarcode: number
+    volume: number
+    egaisCode: number
+    expirationDate: number
+    alcoholPercent: number
+    contractorId: number
+    labelBox: number
+    labelPallet: number
+    externalCode: number
+    adInfo1: number
+    adInfo2: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type NomenclatureMinAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    displayName?: true
+    productBarcode?: true
+    volume?: true
+    egaisCode?: true
+    expirationDate?: true
+    alcoholPercent?: true
+    contractorId?: true
+    labelBox?: true
+    labelPallet?: true
+    externalCode?: true
+    adInfo1?: true
+    adInfo2?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type NomenclatureMaxAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    displayName?: true
+    productBarcode?: true
+    volume?: true
+    egaisCode?: true
+    expirationDate?: true
+    alcoholPercent?: true
+    contractorId?: true
+    labelBox?: true
+    labelPallet?: true
+    externalCode?: true
+    adInfo1?: true
+    adInfo2?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type NomenclatureCountAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    displayName?: true
+    productBarcode?: true
+    volume?: true
+    egaisCode?: true
+    expirationDate?: true
+    alcoholPercent?: true
+    contractorId?: true
+    labelBox?: true
+    labelPallet?: true
+    externalCode?: true
+    adInfo1?: true
+    adInfo2?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type NomenclatureAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Nomenclature to aggregate.
+     */
+    where?: NomenclatureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Nomenclatures to fetch.
+     */
+    orderBy?: NomenclatureOrderByWithRelationInput | NomenclatureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NomenclatureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Nomenclatures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Nomenclatures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Nomenclatures
+    **/
+    _count?: true | NomenclatureCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NomenclatureMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NomenclatureMaxAggregateInputType
+  }
+
+  export type GetNomenclatureAggregateType<T extends NomenclatureAggregateArgs> = {
+        [P in keyof T & keyof AggregateNomenclature]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNomenclature[P]>
+      : GetScalarType<T[P], AggregateNomenclature[P]>
+  }
+
+
+
+
+  export type NomenclatureGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NomenclatureWhereInput
+    orderBy?: NomenclatureOrderByWithAggregationInput | NomenclatureOrderByWithAggregationInput[]
+    by: NomenclatureScalarFieldEnum[] | NomenclatureScalarFieldEnum
+    having?: NomenclatureScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NomenclatureCountAggregateInputType | true
+    _min?: NomenclatureMinAggregateInputType
+    _max?: NomenclatureMaxAggregateInputType
+  }
+
+  export type NomenclatureGroupByOutputType = {
+    id: string
+    code: string | null
+    name: string | null
+    displayName: string | null
+    productBarcode: string | null
+    volume: string | null
+    egaisCode: string | null
+    expirationDate: string | null
+    alcoholPercent: string | null
+    contractorId: string | null
+    labelBox: string | null
+    labelPallet: string | null
+    externalCode: string | null
+    adInfo1: string | null
+    adInfo2: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: NomenclatureCountAggregateOutputType | null
+    _min: NomenclatureMinAggregateOutputType | null
+    _max: NomenclatureMaxAggregateOutputType | null
+  }
+
+  type GetNomenclatureGroupByPayload<T extends NomenclatureGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NomenclatureGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NomenclatureGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NomenclatureGroupByOutputType[P]>
+            : GetScalarType<T[P], NomenclatureGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NomenclatureSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    displayName?: boolean
+    productBarcode?: boolean
+    volume?: boolean
+    egaisCode?: boolean
+    expirationDate?: boolean
+    alcoholPercent?: boolean
+    contractorId?: boolean
+    labelBox?: boolean
+    labelPallet?: boolean
+    externalCode?: boolean
+    adInfo1?: boolean
+    adInfo2?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    contractor?: boolean | Nomenclature$contractorArgs<ExtArgs>
+  }, ExtArgs["result"]["nomenclature"]>
+
+  export type NomenclatureSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    displayName?: boolean
+    productBarcode?: boolean
+    volume?: boolean
+    egaisCode?: boolean
+    expirationDate?: boolean
+    alcoholPercent?: boolean
+    contractorId?: boolean
+    labelBox?: boolean
+    labelPallet?: boolean
+    externalCode?: boolean
+    adInfo1?: boolean
+    adInfo2?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    contractor?: boolean | Nomenclature$contractorArgs<ExtArgs>
+  }, ExtArgs["result"]["nomenclature"]>
+
+  export type NomenclatureSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    displayName?: boolean
+    productBarcode?: boolean
+    volume?: boolean
+    egaisCode?: boolean
+    expirationDate?: boolean
+    alcoholPercent?: boolean
+    contractorId?: boolean
+    labelBox?: boolean
+    labelPallet?: boolean
+    externalCode?: boolean
+    adInfo1?: boolean
+    adInfo2?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    contractor?: boolean | Nomenclature$contractorArgs<ExtArgs>
+  }, ExtArgs["result"]["nomenclature"]>
+
+  export type NomenclatureSelectScalar = {
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    displayName?: boolean
+    productBarcode?: boolean
+    volume?: boolean
+    egaisCode?: boolean
+    expirationDate?: boolean
+    alcoholPercent?: boolean
+    contractorId?: boolean
+    labelBox?: boolean
+    labelPallet?: boolean
+    externalCode?: boolean
+    adInfo1?: boolean
+    adInfo2?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type NomenclatureOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "displayName" | "productBarcode" | "volume" | "egaisCode" | "expirationDate" | "alcoholPercent" | "contractorId" | "labelBox" | "labelPallet" | "externalCode" | "adInfo1" | "adInfo2" | "createdAt" | "updatedAt", ExtArgs["result"]["nomenclature"]>
+  export type NomenclatureInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    contractor?: boolean | Nomenclature$contractorArgs<ExtArgs>
+  }
+  export type NomenclatureIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    contractor?: boolean | Nomenclature$contractorArgs<ExtArgs>
+  }
+  export type NomenclatureIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    contractor?: boolean | Nomenclature$contractorArgs<ExtArgs>
+  }
+
+  export type $NomenclaturePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Nomenclature"
+    objects: {
+      contractor: Prisma.$ContractorPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      code: string | null
+      name: string | null
+      displayName: string | null
+      productBarcode: string | null
+      volume: string | null
+      egaisCode: string | null
+      expirationDate: string | null
+      alcoholPercent: string | null
+      contractorId: string | null
+      labelBox: string | null
+      labelPallet: string | null
+      externalCode: string | null
+      adInfo1: string | null
+      adInfo2: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["nomenclature"]>
+    composites: {}
+  }
+
+  type NomenclatureGetPayload<S extends boolean | null | undefined | NomenclatureDefaultArgs> = $Result.GetResult<Prisma.$NomenclaturePayload, S>
+
+  type NomenclatureCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NomenclatureFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NomenclatureCountAggregateInputType | true
+    }
+
+  export interface NomenclatureDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Nomenclature'], meta: { name: 'Nomenclature' } }
+    /**
+     * Find zero or one Nomenclature that matches the filter.
+     * @param {NomenclatureFindUniqueArgs} args - Arguments to find a Nomenclature
+     * @example
+     * // Get one Nomenclature
+     * const nomenclature = await prisma.nomenclature.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NomenclatureFindUniqueArgs>(args: SelectSubset<T, NomenclatureFindUniqueArgs<ExtArgs>>): Prisma__NomenclatureClient<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Nomenclature that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NomenclatureFindUniqueOrThrowArgs} args - Arguments to find a Nomenclature
+     * @example
+     * // Get one Nomenclature
+     * const nomenclature = await prisma.nomenclature.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NomenclatureFindUniqueOrThrowArgs>(args: SelectSubset<T, NomenclatureFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NomenclatureClient<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Nomenclature that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NomenclatureFindFirstArgs} args - Arguments to find a Nomenclature
+     * @example
+     * // Get one Nomenclature
+     * const nomenclature = await prisma.nomenclature.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NomenclatureFindFirstArgs>(args?: SelectSubset<T, NomenclatureFindFirstArgs<ExtArgs>>): Prisma__NomenclatureClient<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Nomenclature that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NomenclatureFindFirstOrThrowArgs} args - Arguments to find a Nomenclature
+     * @example
+     * // Get one Nomenclature
+     * const nomenclature = await prisma.nomenclature.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NomenclatureFindFirstOrThrowArgs>(args?: SelectSubset<T, NomenclatureFindFirstOrThrowArgs<ExtArgs>>): Prisma__NomenclatureClient<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Nomenclatures that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NomenclatureFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Nomenclatures
+     * const nomenclatures = await prisma.nomenclature.findMany()
+     * 
+     * // Get first 10 Nomenclatures
+     * const nomenclatures = await prisma.nomenclature.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const nomenclatureWithIdOnly = await prisma.nomenclature.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NomenclatureFindManyArgs>(args?: SelectSubset<T, NomenclatureFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Nomenclature.
+     * @param {NomenclatureCreateArgs} args - Arguments to create a Nomenclature.
+     * @example
+     * // Create one Nomenclature
+     * const Nomenclature = await prisma.nomenclature.create({
+     *   data: {
+     *     // ... data to create a Nomenclature
+     *   }
+     * })
+     * 
+     */
+    create<T extends NomenclatureCreateArgs>(args: SelectSubset<T, NomenclatureCreateArgs<ExtArgs>>): Prisma__NomenclatureClient<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Nomenclatures.
+     * @param {NomenclatureCreateManyArgs} args - Arguments to create many Nomenclatures.
+     * @example
+     * // Create many Nomenclatures
+     * const nomenclature = await prisma.nomenclature.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NomenclatureCreateManyArgs>(args?: SelectSubset<T, NomenclatureCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Nomenclatures and returns the data saved in the database.
+     * @param {NomenclatureCreateManyAndReturnArgs} args - Arguments to create many Nomenclatures.
+     * @example
+     * // Create many Nomenclatures
+     * const nomenclature = await prisma.nomenclature.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Nomenclatures and only return the `id`
+     * const nomenclatureWithIdOnly = await prisma.nomenclature.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NomenclatureCreateManyAndReturnArgs>(args?: SelectSubset<T, NomenclatureCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Nomenclature.
+     * @param {NomenclatureDeleteArgs} args - Arguments to delete one Nomenclature.
+     * @example
+     * // Delete one Nomenclature
+     * const Nomenclature = await prisma.nomenclature.delete({
+     *   where: {
+     *     // ... filter to delete one Nomenclature
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NomenclatureDeleteArgs>(args: SelectSubset<T, NomenclatureDeleteArgs<ExtArgs>>): Prisma__NomenclatureClient<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Nomenclature.
+     * @param {NomenclatureUpdateArgs} args - Arguments to update one Nomenclature.
+     * @example
+     * // Update one Nomenclature
+     * const nomenclature = await prisma.nomenclature.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NomenclatureUpdateArgs>(args: SelectSubset<T, NomenclatureUpdateArgs<ExtArgs>>): Prisma__NomenclatureClient<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Nomenclatures.
+     * @param {NomenclatureDeleteManyArgs} args - Arguments to filter Nomenclatures to delete.
+     * @example
+     * // Delete a few Nomenclatures
+     * const { count } = await prisma.nomenclature.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NomenclatureDeleteManyArgs>(args?: SelectSubset<T, NomenclatureDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Nomenclatures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NomenclatureUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Nomenclatures
+     * const nomenclature = await prisma.nomenclature.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NomenclatureUpdateManyArgs>(args: SelectSubset<T, NomenclatureUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Nomenclatures and returns the data updated in the database.
+     * @param {NomenclatureUpdateManyAndReturnArgs} args - Arguments to update many Nomenclatures.
+     * @example
+     * // Update many Nomenclatures
+     * const nomenclature = await prisma.nomenclature.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Nomenclatures and only return the `id`
+     * const nomenclatureWithIdOnly = await prisma.nomenclature.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NomenclatureUpdateManyAndReturnArgs>(args: SelectSubset<T, NomenclatureUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Nomenclature.
+     * @param {NomenclatureUpsertArgs} args - Arguments to update or create a Nomenclature.
+     * @example
+     * // Update or create a Nomenclature
+     * const nomenclature = await prisma.nomenclature.upsert({
+     *   create: {
+     *     // ... data to create a Nomenclature
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Nomenclature we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NomenclatureUpsertArgs>(args: SelectSubset<T, NomenclatureUpsertArgs<ExtArgs>>): Prisma__NomenclatureClient<$Result.GetResult<Prisma.$NomenclaturePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Nomenclatures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NomenclatureCountArgs} args - Arguments to filter Nomenclatures to count.
+     * @example
+     * // Count the number of Nomenclatures
+     * const count = await prisma.nomenclature.count({
+     *   where: {
+     *     // ... the filter for the Nomenclatures we want to count
+     *   }
+     * })
+    **/
+    count<T extends NomenclatureCountArgs>(
+      args?: Subset<T, NomenclatureCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NomenclatureCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Nomenclature.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NomenclatureAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NomenclatureAggregateArgs>(args: Subset<T, NomenclatureAggregateArgs>): Prisma.PrismaPromise<GetNomenclatureAggregateType<T>>
+
+    /**
+     * Group by Nomenclature.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NomenclatureGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NomenclatureGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NomenclatureGroupByArgs['orderBy'] }
+        : { orderBy?: NomenclatureGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NomenclatureGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNomenclatureGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Nomenclature model
+   */
+  readonly fields: NomenclatureFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Nomenclature.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NomenclatureClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    contractor<T extends Nomenclature$contractorArgs<ExtArgs> = {}>(args?: Subset<T, Nomenclature$contractorArgs<ExtArgs>>): Prisma__ContractorClient<$Result.GetResult<Prisma.$ContractorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Nomenclature model
+   */
+  interface NomenclatureFieldRefs {
+    readonly id: FieldRef<"Nomenclature", 'String'>
+    readonly code: FieldRef<"Nomenclature", 'String'>
+    readonly name: FieldRef<"Nomenclature", 'String'>
+    readonly displayName: FieldRef<"Nomenclature", 'String'>
+    readonly productBarcode: FieldRef<"Nomenclature", 'String'>
+    readonly volume: FieldRef<"Nomenclature", 'String'>
+    readonly egaisCode: FieldRef<"Nomenclature", 'String'>
+    readonly expirationDate: FieldRef<"Nomenclature", 'String'>
+    readonly alcoholPercent: FieldRef<"Nomenclature", 'String'>
+    readonly contractorId: FieldRef<"Nomenclature", 'String'>
+    readonly labelBox: FieldRef<"Nomenclature", 'String'>
+    readonly labelPallet: FieldRef<"Nomenclature", 'String'>
+    readonly externalCode: FieldRef<"Nomenclature", 'String'>
+    readonly adInfo1: FieldRef<"Nomenclature", 'String'>
+    readonly adInfo2: FieldRef<"Nomenclature", 'String'>
+    readonly createdAt: FieldRef<"Nomenclature", 'DateTime'>
+    readonly updatedAt: FieldRef<"Nomenclature", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Nomenclature findUnique
+   */
+  export type NomenclatureFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NomenclatureInclude<ExtArgs> | null
+    /**
+     * Filter, which Nomenclature to fetch.
+     */
+    where: NomenclatureWhereUniqueInput
+  }
+
+  /**
+   * Nomenclature findUniqueOrThrow
+   */
+  export type NomenclatureFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NomenclatureInclude<ExtArgs> | null
+    /**
+     * Filter, which Nomenclature to fetch.
+     */
+    where: NomenclatureWhereUniqueInput
+  }
+
+  /**
+   * Nomenclature findFirst
+   */
+  export type NomenclatureFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NomenclatureInclude<ExtArgs> | null
+    /**
+     * Filter, which Nomenclature to fetch.
+     */
+    where?: NomenclatureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Nomenclatures to fetch.
+     */
+    orderBy?: NomenclatureOrderByWithRelationInput | NomenclatureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Nomenclatures.
+     */
+    cursor?: NomenclatureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Nomenclatures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Nomenclatures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Nomenclatures.
+     */
+    distinct?: NomenclatureScalarFieldEnum | NomenclatureScalarFieldEnum[]
+  }
+
+  /**
+   * Nomenclature findFirstOrThrow
+   */
+  export type NomenclatureFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NomenclatureInclude<ExtArgs> | null
+    /**
+     * Filter, which Nomenclature to fetch.
+     */
+    where?: NomenclatureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Nomenclatures to fetch.
+     */
+    orderBy?: NomenclatureOrderByWithRelationInput | NomenclatureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Nomenclatures.
+     */
+    cursor?: NomenclatureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Nomenclatures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Nomenclatures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Nomenclatures.
+     */
+    distinct?: NomenclatureScalarFieldEnum | NomenclatureScalarFieldEnum[]
+  }
+
+  /**
+   * Nomenclature findMany
+   */
+  export type NomenclatureFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NomenclatureInclude<ExtArgs> | null
+    /**
+     * Filter, which Nomenclatures to fetch.
+     */
+    where?: NomenclatureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Nomenclatures to fetch.
+     */
+    orderBy?: NomenclatureOrderByWithRelationInput | NomenclatureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Nomenclatures.
+     */
+    cursor?: NomenclatureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Nomenclatures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Nomenclatures.
+     */
+    skip?: number
+    distinct?: NomenclatureScalarFieldEnum | NomenclatureScalarFieldEnum[]
+  }
+
+  /**
+   * Nomenclature create
+   */
+  export type NomenclatureCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NomenclatureInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Nomenclature.
+     */
+    data: XOR<NomenclatureCreateInput, NomenclatureUncheckedCreateInput>
+  }
+
+  /**
+   * Nomenclature createMany
+   */
+  export type NomenclatureCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Nomenclatures.
+     */
+    data: NomenclatureCreateManyInput | NomenclatureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Nomenclature createManyAndReturn
+   */
+  export type NomenclatureCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * The data used to create many Nomenclatures.
+     */
+    data: NomenclatureCreateManyInput | NomenclatureCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: NomenclatureIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * ShipmentLabel update
+   * Nomenclature update
    */
-  export type ShipmentLabelUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type NomenclatureUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Nomenclature
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: NomenclatureSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Nomenclature
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: NomenclatureOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: NomenclatureInclude<ExtArgs> | null
     /**
-     * The data needed to update a ShipmentLabel.
+     * The data needed to update a Nomenclature.
      */
-    data: XOR<ShipmentLabelUpdateInput, ShipmentLabelUncheckedUpdateInput>
+    data: XOR<NomenclatureUpdateInput, NomenclatureUncheckedUpdateInput>
     /**
-     * Choose, which ShipmentLabel to update.
+     * Choose, which Nomenclature to update.
      */
-    where: ShipmentLabelWhereUniqueInput
+    where: NomenclatureWhereUniqueInput
   }
 
   /**
-   * ShipmentLabel updateMany
+   * Nomenclature updateMany
    */
-  export type ShipmentLabelUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type NomenclatureUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update ShipmentLabels.
+     * The data used to update Nomenclatures.
      */
-    data: XOR<ShipmentLabelUpdateManyMutationInput, ShipmentLabelUncheckedUpdateManyInput>
+    data: XOR<NomenclatureUpdateManyMutationInput, NomenclatureUncheckedUpdateManyInput>
     /**
-     * Filter which ShipmentLabels to update
+     * Filter which Nomenclatures to update
      */
-    where?: ShipmentLabelWhereInput
+    where?: NomenclatureWhereInput
     /**
-     * Limit how many ShipmentLabels to update.
+     * Limit how many Nomenclatures to update.
      */
     limit?: number
   }
 
   /**
-   * ShipmentLabel updateManyAndReturn
+   * Nomenclature updateManyAndReturn
    */
-  export type ShipmentLabelUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type NomenclatureUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Nomenclature
      */
-    select?: ShipmentLabelSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: NomenclatureSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Nomenclature
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: NomenclatureOmit<ExtArgs> | null
     /**
-     * The data used to update ShipmentLabels.
+     * The data used to update Nomenclatures.
      */
-    data: XOR<ShipmentLabelUpdateManyMutationInput, ShipmentLabelUncheckedUpdateManyInput>
+    data: XOR<NomenclatureUpdateManyMutationInput, NomenclatureUncheckedUpdateManyInput>
     /**
-     * Filter which ShipmentLabels to update
+     * Filter which Nomenclatures to update
      */
-    where?: ShipmentLabelWhereInput
+    where?: NomenclatureWhereInput
     /**
-     * Limit how many ShipmentLabels to update.
+     * Limit how many Nomenclatures to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: NomenclatureIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * ShipmentLabel upsert
+   * Nomenclature upsert
    */
-  export type ShipmentLabelUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type NomenclatureUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Nomenclature
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: NomenclatureSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Nomenclature
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: NomenclatureOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: NomenclatureInclude<ExtArgs> | null
     /**
-     * The filter to search for the ShipmentLabel to update in case it exists.
+     * The filter to search for the Nomenclature to update in case it exists.
      */
-    where: ShipmentLabelWhereUniqueInput
+    where: NomenclatureWhereUniqueInput
     /**
-     * In case the ShipmentLabel found by the `where` argument doesn't exist, create a new ShipmentLabel with this data.
+     * In case the Nomenclature found by the `where` argument doesn't exist, create a new Nomenclature with this data.
      */
-    create: XOR<ShipmentLabelCreateInput, ShipmentLabelUncheckedCreateInput>
+    create: XOR<NomenclatureCreateInput, NomenclatureUncheckedCreateInput>
     /**
-     * In case the ShipmentLabel was found with the provided `where` argument, update it with this data.
+     * In case the Nomenclature was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<ShipmentLabelUpdateInput, ShipmentLabelUncheckedUpdateInput>
+    update: XOR<NomenclatureUpdateInput, NomenclatureUncheckedUpdateInput>
   }
 
   /**
-   * ShipmentLabel delete
+   * Nomenclature delete
    */
-  export type ShipmentLabelDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type NomenclatureDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Nomenclature
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: NomenclatureSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Nomenclature
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: NomenclatureOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: NomenclatureInclude<ExtArgs> | null
     /**
-     * Filter which ShipmentLabel to delete.
+     * Filter which Nomenclature to delete.
      */
-    where: ShipmentLabelWhereUniqueInput
+    where: NomenclatureWhereUniqueInput
   }
 
   /**
-   * ShipmentLabel deleteMany
+   * Nomenclature deleteMany
    */
-  export type ShipmentLabelDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type NomenclatureDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ShipmentLabels to delete
+     * Filter which Nomenclatures to delete
      */
-    where?: ShipmentLabelWhereInput
+    where?: NomenclatureWhereInput
     /**
-     * Limit how many ShipmentLabels to delete.
+     * Limit how many Nomenclatures to delete.
      */
     limit?: number
   }
 
   /**
-   * ShipmentLabel without action
+   * Nomenclature.contractor
    */
-  export type ShipmentLabelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Nomenclature$contractorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ShipmentLabel
+     * Select specific fields to fetch from the Contractor
      */
-    select?: ShipmentLabelSelect<ExtArgs> | null
+    select?: ContractorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ShipmentLabel
+     * Omit specific fields from the Contractor
      */
-    omit?: ShipmentLabelOmit<ExtArgs> | null
+    omit?: ContractorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ShipmentLabelInclude<ExtArgs> | null
+    include?: ContractorInclude<ExtArgs> | null
+    where?: ContractorWhereInput
+  }
+
+  /**
+   * Nomenclature without action
+   */
+  export type NomenclatureDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Nomenclature
+     */
+    select?: NomenclatureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Nomenclature
+     */
+    omit?: NomenclatureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NomenclatureInclude<ExtArgs> | null
   }
 
 
@@ -8216,14 +8966,32 @@ export namespace Prisma {
 
   export const ReportsScalarFieldEnum: {
     id: 'id',
-    startDate: 'startDate',
-    endDate: 'endDate',
-    gtin: 'gtin',
-    manufactureDate: 'manufactureDate',
-    bbd: 'bbd',
+    agent: 'agent',
     batch: 'batch',
     name: 'name',
     description: 'description',
+    fullName: 'fullName',
+    productBarcode: 'productBarcode',
+    volume: 'volume',
+    contractorEgaisId: 'contractorEgaisId',
+    expirationDate: 'expirationDate',
+    alcoholPercent: 'alcoholPercent',
+    labelBox: 'labelBox',
+    labelPallet: 'labelPallet',
+    dateManufacture: 'dateManufacture',
+    productionPlan: 'productionPlan',
+    orderNumber: 'orderNumber',
+    qualityCertificate: 'qualityCertificate',
+    piecesPerPackage: 'piecesPerPackage',
+    packagingPerPallet: 'packagingPerPallet',
+    labelsPerBox: 'labelsPerBox',
+    labelsPerPallet: 'labelsPerPallet',
+    nl: 'nl',
+    adInfo1: 'adInfo1',
+    adInfo2: 'adInfo2',
+    operatingHours: 'operatingHours',
+    db: 'db',
+    docId: 'docId',
     status: 'status',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -8235,65 +9003,90 @@ export namespace Prisma {
   export const CodesScalarFieldEnum: {
     id: 'id',
     code: 'code',
-    gtin: 'gtin',
+    akciz: 'akciz',
     boxNumber: 'boxNumber',
     boxLabel: 'boxLabel',
     palletNumber: 'palletNumber',
     palletLabel: 'palletLabel',
     status: 'status',
-    reportId: 'reportId'
+    reportId: 'reportId',
+    boxId: 'boxId'
   };
 
   export type CodesScalarFieldEnum = (typeof CodesScalarFieldEnum)[keyof typeof CodesScalarFieldEnum]
 
 
-  export const ShipmentTaskScalarFieldEnum: {
+  export const PalletScalarFieldEnum: {
     id: 'id',
-    group: 'group',
-    shippingDoc: 'shippingDoc',
-    nomerTn: 'nomerTn',
-    country: 'country',
-    agent: 'agent',
-    contract: 'contract',
-    count: 'count',
-    operationDate: 'operationDate',
+    palletNumber: 'palletNumber',
+    palletLabel: 'palletLabel',
+    status: 'status',
+    reportId: 'reportId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
-  export type ShipmentTaskScalarFieldEnum = (typeof ShipmentTaskScalarFieldEnum)[keyof typeof ShipmentTaskScalarFieldEnum]
+  export type PalletScalarFieldEnum = (typeof PalletScalarFieldEnum)[keyof typeof PalletScalarFieldEnum]
 
 
-  export const ShipmentProductScalarFieldEnum: {
+  export const BoxScalarFieldEnum: {
     id: 'id',
-    gtin: 'gtin',
-    cost: 'cost',
-    tax: 'tax',
-    currency: 'currency',
-    shipmentId: 'shipmentId'
+    boxNumber: 'boxNumber',
+    boxLabel: 'boxLabel',
+    status: 'status',
+    reportId: 'reportId',
+    palletId: 'palletId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
-  export type ShipmentProductScalarFieldEnum = (typeof ShipmentProductScalarFieldEnum)[keyof typeof ShipmentProductScalarFieldEnum]
+  export type BoxScalarFieldEnum = (typeof BoxScalarFieldEnum)[keyof typeof BoxScalarFieldEnum]
 
 
-  export const CertificateScalarFieldEnum: {
-    id: 'id',
-    type: 'type',
-    number: 'number',
-    certificateDate: 'certificateDate',
-    productId: 'productId'
-  };
-
-  export type CertificateScalarFieldEnum = (typeof CertificateScalarFieldEnum)[keyof typeof CertificateScalarFieldEnum]
-
-
-  export const ShipmentLabelScalarFieldEnum: {
+  export const ContractorScalarFieldEnum: {
     id: 'id',
     code: 'code',
-    shipmentId: 'shipmentId'
+    name: 'name',
+    exportFormat: 'exportFormat',
+    barcodeType: 'barcodeType',
+    fileNameFormat: 'fileNameFormat',
+    lineNumber: 'lineNumber',
+    contractorEgaisId: 'contractorEgaisId',
+    shipperEgaisId: 'shipperEgaisId',
+    shipperName: 'shipperName',
+    recipientEgaisId: 'recipientEgaisId',
+    recipientName: 'recipientName',
+    ssccExtension: 'ssccExtension',
+    gs1Code: 'gs1Code',
+    additionalInfo: 'additionalInfo',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
-  export type ShipmentLabelScalarFieldEnum = (typeof ShipmentLabelScalarFieldEnum)[keyof typeof ShipmentLabelScalarFieldEnum]
+  export type ContractorScalarFieldEnum = (typeof ContractorScalarFieldEnum)[keyof typeof ContractorScalarFieldEnum]
+
+
+  export const NomenclatureScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    displayName: 'displayName',
+    productBarcode: 'productBarcode',
+    volume: 'volume',
+    egaisCode: 'egaisCode',
+    expirationDate: 'expirationDate',
+    alcoholPercent: 'alcoholPercent',
+    contractorId: 'contractorId',
+    labelBox: 'labelBox',
+    labelPallet: 'labelPallet',
+    externalCode: 'externalCode',
+    adInfo1: 'adInfo1',
+    adInfo2: 'adInfo2',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type NomenclatureScalarFieldEnum = (typeof NomenclatureScalarFieldEnum)[keyof typeof NomenclatureScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -8340,20 +9133,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'DateTime'
-   */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-  /**
-   * Reference to a field of type 'DateTime[]'
-   */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
    * Reference to a field of type 'ReportStatus'
    */
   export type EnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus'>
@@ -8364,6 +9143,20 @@ export namespace Prisma {
    * Reference to a field of type 'ReportStatus[]'
    */
   export type ListEnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime'
+   */
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -8396,6 +9189,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PalletStatus'
+   */
+  export type EnumPalletStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PalletStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PalletStatus[]'
+   */
+  export type ListEnumPalletStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PalletStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'BoxStatus'
+   */
+  export type EnumBoxStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BoxStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'BoxStatus[]'
+   */
+  export type ListEnumBoxStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BoxStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -8417,34 +9238,74 @@ export namespace Prisma {
     OR?: ReportsWhereInput[]
     NOT?: ReportsWhereInput | ReportsWhereInput[]
     id?: StringFilter<"Reports"> | string
-    startDate?: DateTimeFilter<"Reports"> | Date | string
-    endDate?: DateTimeFilter<"Reports"> | Date | string
-    gtin?: StringFilter<"Reports"> | string
-    manufactureDate?: StringFilter<"Reports"> | string
-    bbd?: StringFilter<"Reports"> | string
-    batch?: StringFilter<"Reports"> | string
-    name?: StringFilter<"Reports"> | string
-    description?: StringFilter<"Reports"> | string
+    agent?: StringNullableFilter<"Reports"> | string | null
+    batch?: StringNullableFilter<"Reports"> | string | null
+    name?: StringNullableFilter<"Reports"> | string | null
+    description?: StringNullableFilter<"Reports"> | string | null
+    fullName?: StringNullableFilter<"Reports"> | string | null
+    productBarcode?: StringNullableFilter<"Reports"> | string | null
+    volume?: StringNullableFilter<"Reports"> | string | null
+    contractorEgaisId?: StringNullableFilter<"Reports"> | string | null
+    expirationDate?: StringNullableFilter<"Reports"> | string | null
+    alcoholPercent?: StringNullableFilter<"Reports"> | string | null
+    labelBox?: StringNullableFilter<"Reports"> | string | null
+    labelPallet?: StringNullableFilter<"Reports"> | string | null
+    dateManufacture?: StringNullableFilter<"Reports"> | string | null
+    productionPlan?: StringNullableFilter<"Reports"> | string | null
+    orderNumber?: StringNullableFilter<"Reports"> | string | null
+    qualityCertificate?: StringNullableFilter<"Reports"> | string | null
+    piecesPerPackage?: StringNullableFilter<"Reports"> | string | null
+    packagingPerPallet?: StringNullableFilter<"Reports"> | string | null
+    labelsPerBox?: StringNullableFilter<"Reports"> | string | null
+    labelsPerPallet?: StringNullableFilter<"Reports"> | string | null
+    nl?: StringNullableFilter<"Reports"> | string | null
+    adInfo1?: StringNullableFilter<"Reports"> | string | null
+    adInfo2?: StringNullableFilter<"Reports"> | string | null
+    operatingHours?: StringNullableFilter<"Reports"> | string | null
+    db?: StringNullableFilter<"Reports"> | string | null
+    docId?: StringNullableFilter<"Reports"> | string | null
     status?: EnumReportStatusFilter<"Reports"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"Reports"> | Date | string
     updatedAt?: DateTimeFilter<"Reports"> | Date | string
     codes?: CodesListRelationFilter
+    pallets?: PalletListRelationFilter
+    boxes?: BoxListRelationFilter
   }
 
   export type ReportsOrderByWithRelationInput = {
     id?: SortOrder
-    startDate?: SortOrder
-    endDate?: SortOrder
-    gtin?: SortOrder
-    manufactureDate?: SortOrder
-    bbd?: SortOrder
-    batch?: SortOrder
-    name?: SortOrder
-    description?: SortOrder
+    agent?: SortOrderInput | SortOrder
+    batch?: SortOrderInput | SortOrder
+    name?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    fullName?: SortOrderInput | SortOrder
+    productBarcode?: SortOrderInput | SortOrder
+    volume?: SortOrderInput | SortOrder
+    contractorEgaisId?: SortOrderInput | SortOrder
+    expirationDate?: SortOrderInput | SortOrder
+    alcoholPercent?: SortOrderInput | SortOrder
+    labelBox?: SortOrderInput | SortOrder
+    labelPallet?: SortOrderInput | SortOrder
+    dateManufacture?: SortOrderInput | SortOrder
+    productionPlan?: SortOrderInput | SortOrder
+    orderNumber?: SortOrderInput | SortOrder
+    qualityCertificate?: SortOrderInput | SortOrder
+    piecesPerPackage?: SortOrderInput | SortOrder
+    packagingPerPallet?: SortOrderInput | SortOrder
+    labelsPerBox?: SortOrderInput | SortOrder
+    labelsPerPallet?: SortOrderInput | SortOrder
+    nl?: SortOrderInput | SortOrder
+    adInfo1?: SortOrderInput | SortOrder
+    adInfo2?: SortOrderInput | SortOrder
+    operatingHours?: SortOrderInput | SortOrder
+    db?: SortOrderInput | SortOrder
+    docId?: SortOrderInput | SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     codes?: CodesOrderByRelationAggregateInput
+    pallets?: PalletOrderByRelationAggregateInput
+    boxes?: BoxOrderByRelationAggregateInput
   }
 
   export type ReportsWhereUniqueInput = Prisma.AtLeast<{
@@ -8452,30 +9313,68 @@ export namespace Prisma {
     AND?: ReportsWhereInput | ReportsWhereInput[]
     OR?: ReportsWhereInput[]
     NOT?: ReportsWhereInput | ReportsWhereInput[]
-    startDate?: DateTimeFilter<"Reports"> | Date | string
-    endDate?: DateTimeFilter<"Reports"> | Date | string
-    gtin?: StringFilter<"Reports"> | string
-    manufactureDate?: StringFilter<"Reports"> | string
-    bbd?: StringFilter<"Reports"> | string
-    batch?: StringFilter<"Reports"> | string
-    name?: StringFilter<"Reports"> | string
-    description?: StringFilter<"Reports"> | string
+    agent?: StringNullableFilter<"Reports"> | string | null
+    batch?: StringNullableFilter<"Reports"> | string | null
+    name?: StringNullableFilter<"Reports"> | string | null
+    description?: StringNullableFilter<"Reports"> | string | null
+    fullName?: StringNullableFilter<"Reports"> | string | null
+    productBarcode?: StringNullableFilter<"Reports"> | string | null
+    volume?: StringNullableFilter<"Reports"> | string | null
+    contractorEgaisId?: StringNullableFilter<"Reports"> | string | null
+    expirationDate?: StringNullableFilter<"Reports"> | string | null
+    alcoholPercent?: StringNullableFilter<"Reports"> | string | null
+    labelBox?: StringNullableFilter<"Reports"> | string | null
+    labelPallet?: StringNullableFilter<"Reports"> | string | null
+    dateManufacture?: StringNullableFilter<"Reports"> | string | null
+    productionPlan?: StringNullableFilter<"Reports"> | string | null
+    orderNumber?: StringNullableFilter<"Reports"> | string | null
+    qualityCertificate?: StringNullableFilter<"Reports"> | string | null
+    piecesPerPackage?: StringNullableFilter<"Reports"> | string | null
+    packagingPerPallet?: StringNullableFilter<"Reports"> | string | null
+    labelsPerBox?: StringNullableFilter<"Reports"> | string | null
+    labelsPerPallet?: StringNullableFilter<"Reports"> | string | null
+    nl?: StringNullableFilter<"Reports"> | string | null
+    adInfo1?: StringNullableFilter<"Reports"> | string | null
+    adInfo2?: StringNullableFilter<"Reports"> | string | null
+    operatingHours?: StringNullableFilter<"Reports"> | string | null
+    db?: StringNullableFilter<"Reports"> | string | null
+    docId?: StringNullableFilter<"Reports"> | string | null
     status?: EnumReportStatusFilter<"Reports"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"Reports"> | Date | string
     updatedAt?: DateTimeFilter<"Reports"> | Date | string
     codes?: CodesListRelationFilter
+    pallets?: PalletListRelationFilter
+    boxes?: BoxListRelationFilter
   }, "id">
 
   export type ReportsOrderByWithAggregationInput = {
     id?: SortOrder
-    startDate?: SortOrder
-    endDate?: SortOrder
-    gtin?: SortOrder
-    manufactureDate?: SortOrder
-    bbd?: SortOrder
-    batch?: SortOrder
-    name?: SortOrder
-    description?: SortOrder
+    agent?: SortOrderInput | SortOrder
+    batch?: SortOrderInput | SortOrder
+    name?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    fullName?: SortOrderInput | SortOrder
+    productBarcode?: SortOrderInput | SortOrder
+    volume?: SortOrderInput | SortOrder
+    contractorEgaisId?: SortOrderInput | SortOrder
+    expirationDate?: SortOrderInput | SortOrder
+    alcoholPercent?: SortOrderInput | SortOrder
+    labelBox?: SortOrderInput | SortOrder
+    labelPallet?: SortOrderInput | SortOrder
+    dateManufacture?: SortOrderInput | SortOrder
+    productionPlan?: SortOrderInput | SortOrder
+    orderNumber?: SortOrderInput | SortOrder
+    qualityCertificate?: SortOrderInput | SortOrder
+    piecesPerPackage?: SortOrderInput | SortOrder
+    packagingPerPallet?: SortOrderInput | SortOrder
+    labelsPerBox?: SortOrderInput | SortOrder
+    labelsPerPallet?: SortOrderInput | SortOrder
+    nl?: SortOrderInput | SortOrder
+    adInfo1?: SortOrderInput | SortOrder
+    adInfo2?: SortOrderInput | SortOrder
+    operatingHours?: SortOrderInput | SortOrder
+    db?: SortOrderInput | SortOrder
+    docId?: SortOrderInput | SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -8489,14 +9388,32 @@ export namespace Prisma {
     OR?: ReportsScalarWhereWithAggregatesInput[]
     NOT?: ReportsScalarWhereWithAggregatesInput | ReportsScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Reports"> | string
-    startDate?: DateTimeWithAggregatesFilter<"Reports"> | Date | string
-    endDate?: DateTimeWithAggregatesFilter<"Reports"> | Date | string
-    gtin?: StringWithAggregatesFilter<"Reports"> | string
-    manufactureDate?: StringWithAggregatesFilter<"Reports"> | string
-    bbd?: StringWithAggregatesFilter<"Reports"> | string
-    batch?: StringWithAggregatesFilter<"Reports"> | string
-    name?: StringWithAggregatesFilter<"Reports"> | string
-    description?: StringWithAggregatesFilter<"Reports"> | string
+    agent?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    batch?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    name?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    description?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    fullName?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    productBarcode?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    volume?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    contractorEgaisId?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    expirationDate?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    alcoholPercent?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    labelBox?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    labelPallet?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    dateManufacture?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    productionPlan?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    orderNumber?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    qualityCertificate?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    piecesPerPackage?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    packagingPerPallet?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    labelsPerBox?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    labelsPerPallet?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    nl?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    adInfo1?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    adInfo2?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    operatingHours?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    db?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    docId?: StringNullableWithAggregatesFilter<"Reports"> | string | null
     status?: EnumReportStatusWithAggregatesFilter<"Reports"> | $Enums.ReportStatus
     createdAt?: DateTimeWithAggregatesFilter<"Reports"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Reports"> | Date | string
@@ -8508,55 +9425,62 @@ export namespace Prisma {
     NOT?: CodesWhereInput | CodesWhereInput[]
     id?: StringFilter<"Codes"> | string
     code?: StringFilter<"Codes"> | string
-    gtin?: StringFilter<"Codes"> | string
+    akciz?: StringFilter<"Codes"> | string
     boxNumber?: IntNullableFilter<"Codes"> | number | null
     boxLabel?: StringNullableFilter<"Codes"> | string | null
     palletNumber?: IntNullableFilter<"Codes"> | number | null
     palletLabel?: StringNullableFilter<"Codes"> | string | null
     status?: EnumCodeStatusFilter<"Codes"> | $Enums.CodeStatus
     reportId?: StringFilter<"Codes"> | string
+    boxId?: StringNullableFilter<"Codes"> | string | null
     report?: XOR<ReportsScalarRelationFilter, ReportsWhereInput>
+    box?: XOR<BoxNullableScalarRelationFilter, BoxWhereInput> | null
   }
 
   export type CodesOrderByWithRelationInput = {
     id?: SortOrder
     code?: SortOrder
-    gtin?: SortOrder
+    akciz?: SortOrder
     boxNumber?: SortOrderInput | SortOrder
     boxLabel?: SortOrderInput | SortOrder
     palletNumber?: SortOrderInput | SortOrder
     palletLabel?: SortOrderInput | SortOrder
     status?: SortOrder
     reportId?: SortOrder
+    boxId?: SortOrderInput | SortOrder
     report?: ReportsOrderByWithRelationInput
+    box?: BoxOrderByWithRelationInput
   }
 
   export type CodesWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    code?: string
     AND?: CodesWhereInput | CodesWhereInput[]
     OR?: CodesWhereInput[]
     NOT?: CodesWhereInput | CodesWhereInput[]
-    gtin?: StringFilter<"Codes"> | string
+    code?: StringFilter<"Codes"> | string
+    akciz?: StringFilter<"Codes"> | string
     boxNumber?: IntNullableFilter<"Codes"> | number | null
     boxLabel?: StringNullableFilter<"Codes"> | string | null
     palletNumber?: IntNullableFilter<"Codes"> | number | null
     palletLabel?: StringNullableFilter<"Codes"> | string | null
     status?: EnumCodeStatusFilter<"Codes"> | $Enums.CodeStatus
     reportId?: StringFilter<"Codes"> | string
+    boxId?: StringNullableFilter<"Codes"> | string | null
     report?: XOR<ReportsScalarRelationFilter, ReportsWhereInput>
-  }, "id" | "code">
+    box?: XOR<BoxNullableScalarRelationFilter, BoxWhereInput> | null
+  }, "id">
 
   export type CodesOrderByWithAggregationInput = {
     id?: SortOrder
     code?: SortOrder
-    gtin?: SortOrder
+    akciz?: SortOrder
     boxNumber?: SortOrderInput | SortOrder
     boxLabel?: SortOrderInput | SortOrder
     palletNumber?: SortOrderInput | SortOrder
     palletLabel?: SortOrderInput | SortOrder
     status?: SortOrder
     reportId?: SortOrder
+    boxId?: SortOrderInput | SortOrder
     _count?: CodesCountOrderByAggregateInput
     _avg?: CodesAvgOrderByAggregateInput
     _max?: CodesMaxOrderByAggregateInput
@@ -8570,344 +9494,566 @@ export namespace Prisma {
     NOT?: CodesScalarWhereWithAggregatesInput | CodesScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Codes"> | string
     code?: StringWithAggregatesFilter<"Codes"> | string
-    gtin?: StringWithAggregatesFilter<"Codes"> | string
+    akciz?: StringWithAggregatesFilter<"Codes"> | string
     boxNumber?: IntNullableWithAggregatesFilter<"Codes"> | number | null
     boxLabel?: StringNullableWithAggregatesFilter<"Codes"> | string | null
     palletNumber?: IntNullableWithAggregatesFilter<"Codes"> | number | null
     palletLabel?: StringNullableWithAggregatesFilter<"Codes"> | string | null
     status?: EnumCodeStatusWithAggregatesFilter<"Codes"> | $Enums.CodeStatus
     reportId?: StringWithAggregatesFilter<"Codes"> | string
+    boxId?: StringNullableWithAggregatesFilter<"Codes"> | string | null
   }
 
-  export type ShipmentTaskWhereInput = {
-    AND?: ShipmentTaskWhereInput | ShipmentTaskWhereInput[]
-    OR?: ShipmentTaskWhereInput[]
-    NOT?: ShipmentTaskWhereInput | ShipmentTaskWhereInput[]
-    id?: StringFilter<"ShipmentTask"> | string
-    group?: StringFilter<"ShipmentTask"> | string
-    shippingDoc?: StringFilter<"ShipmentTask"> | string
-    nomerTn?: StringNullableFilter<"ShipmentTask"> | string | null
-    country?: StringFilter<"ShipmentTask"> | string
-    agent?: IntFilter<"ShipmentTask"> | number
-    contract?: StringNullableFilter<"ShipmentTask"> | string | null
-    count?: IntFilter<"ShipmentTask"> | number
-    operationDate?: DateTimeFilter<"ShipmentTask"> | Date | string
-    createdAt?: DateTimeFilter<"ShipmentTask"> | Date | string
-    updatedAt?: DateTimeFilter<"ShipmentTask"> | Date | string
-    products?: ShipmentProductListRelationFilter
-    labels?: ShipmentLabelListRelationFilter
+  export type PalletWhereInput = {
+    AND?: PalletWhereInput | PalletWhereInput[]
+    OR?: PalletWhereInput[]
+    NOT?: PalletWhereInput | PalletWhereInput[]
+    id?: StringFilter<"Pallet"> | string
+    palletNumber?: IntNullableFilter<"Pallet"> | number | null
+    palletLabel?: StringNullableFilter<"Pallet"> | string | null
+    status?: EnumPalletStatusFilter<"Pallet"> | $Enums.PalletStatus
+    reportId?: StringFilter<"Pallet"> | string
+    createdAt?: DateTimeFilter<"Pallet"> | Date | string
+    updatedAt?: DateTimeFilter<"Pallet"> | Date | string
+    report?: XOR<ReportsScalarRelationFilter, ReportsWhereInput>
+    boxes?: BoxListRelationFilter
   }
 
-  export type ShipmentTaskOrderByWithRelationInput = {
+  export type PalletOrderByWithRelationInput = {
     id?: SortOrder
-    group?: SortOrder
-    shippingDoc?: SortOrder
-    nomerTn?: SortOrderInput | SortOrder
-    country?: SortOrder
-    agent?: SortOrder
-    contract?: SortOrderInput | SortOrder
-    count?: SortOrder
-    operationDate?: SortOrder
+    palletNumber?: SortOrderInput | SortOrder
+    palletLabel?: SortOrderInput | SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    products?: ShipmentProductOrderByRelationAggregateInput
-    labels?: ShipmentLabelOrderByRelationAggregateInput
+    report?: ReportsOrderByWithRelationInput
+    boxes?: BoxOrderByRelationAggregateInput
   }
 
-  export type ShipmentTaskWhereUniqueInput = Prisma.AtLeast<{
+  export type PalletWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: ShipmentTaskWhereInput | ShipmentTaskWhereInput[]
-    OR?: ShipmentTaskWhereInput[]
-    NOT?: ShipmentTaskWhereInput | ShipmentTaskWhereInput[]
-    group?: StringFilter<"ShipmentTask"> | string
-    shippingDoc?: StringFilter<"ShipmentTask"> | string
-    nomerTn?: StringNullableFilter<"ShipmentTask"> | string | null
-    country?: StringFilter<"ShipmentTask"> | string
-    agent?: IntFilter<"ShipmentTask"> | number
-    contract?: StringNullableFilter<"ShipmentTask"> | string | null
-    count?: IntFilter<"ShipmentTask"> | number
-    operationDate?: DateTimeFilter<"ShipmentTask"> | Date | string
-    createdAt?: DateTimeFilter<"ShipmentTask"> | Date | string
-    updatedAt?: DateTimeFilter<"ShipmentTask"> | Date | string
-    products?: ShipmentProductListRelationFilter
-    labels?: ShipmentLabelListRelationFilter
+    AND?: PalletWhereInput | PalletWhereInput[]
+    OR?: PalletWhereInput[]
+    NOT?: PalletWhereInput | PalletWhereInput[]
+    palletNumber?: IntNullableFilter<"Pallet"> | number | null
+    palletLabel?: StringNullableFilter<"Pallet"> | string | null
+    status?: EnumPalletStatusFilter<"Pallet"> | $Enums.PalletStatus
+    reportId?: StringFilter<"Pallet"> | string
+    createdAt?: DateTimeFilter<"Pallet"> | Date | string
+    updatedAt?: DateTimeFilter<"Pallet"> | Date | string
+    report?: XOR<ReportsScalarRelationFilter, ReportsWhereInput>
+    boxes?: BoxListRelationFilter
   }, "id">
 
-  export type ShipmentTaskOrderByWithAggregationInput = {
+  export type PalletOrderByWithAggregationInput = {
     id?: SortOrder
-    group?: SortOrder
-    shippingDoc?: SortOrder
-    nomerTn?: SortOrderInput | SortOrder
-    country?: SortOrder
-    agent?: SortOrder
-    contract?: SortOrderInput | SortOrder
-    count?: SortOrder
-    operationDate?: SortOrder
+    palletNumber?: SortOrderInput | SortOrder
+    palletLabel?: SortOrderInput | SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    _count?: ShipmentTaskCountOrderByAggregateInput
-    _avg?: ShipmentTaskAvgOrderByAggregateInput
-    _max?: ShipmentTaskMaxOrderByAggregateInput
-    _min?: ShipmentTaskMinOrderByAggregateInput
-    _sum?: ShipmentTaskSumOrderByAggregateInput
+    _count?: PalletCountOrderByAggregateInput
+    _avg?: PalletAvgOrderByAggregateInput
+    _max?: PalletMaxOrderByAggregateInput
+    _min?: PalletMinOrderByAggregateInput
+    _sum?: PalletSumOrderByAggregateInput
   }
 
-  export type ShipmentTaskScalarWhereWithAggregatesInput = {
-    AND?: ShipmentTaskScalarWhereWithAggregatesInput | ShipmentTaskScalarWhereWithAggregatesInput[]
-    OR?: ShipmentTaskScalarWhereWithAggregatesInput[]
-    NOT?: ShipmentTaskScalarWhereWithAggregatesInput | ShipmentTaskScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"ShipmentTask"> | string
-    group?: StringWithAggregatesFilter<"ShipmentTask"> | string
-    shippingDoc?: StringWithAggregatesFilter<"ShipmentTask"> | string
-    nomerTn?: StringNullableWithAggregatesFilter<"ShipmentTask"> | string | null
-    country?: StringWithAggregatesFilter<"ShipmentTask"> | string
-    agent?: IntWithAggregatesFilter<"ShipmentTask"> | number
-    contract?: StringNullableWithAggregatesFilter<"ShipmentTask"> | string | null
-    count?: IntWithAggregatesFilter<"ShipmentTask"> | number
-    operationDate?: DateTimeWithAggregatesFilter<"ShipmentTask"> | Date | string
-    createdAt?: DateTimeWithAggregatesFilter<"ShipmentTask"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"ShipmentTask"> | Date | string
+  export type PalletScalarWhereWithAggregatesInput = {
+    AND?: PalletScalarWhereWithAggregatesInput | PalletScalarWhereWithAggregatesInput[]
+    OR?: PalletScalarWhereWithAggregatesInput[]
+    NOT?: PalletScalarWhereWithAggregatesInput | PalletScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Pallet"> | string
+    palletNumber?: IntNullableWithAggregatesFilter<"Pallet"> | number | null
+    palletLabel?: StringNullableWithAggregatesFilter<"Pallet"> | string | null
+    status?: EnumPalletStatusWithAggregatesFilter<"Pallet"> | $Enums.PalletStatus
+    reportId?: StringWithAggregatesFilter<"Pallet"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Pallet"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Pallet"> | Date | string
   }
 
-  export type ShipmentProductWhereInput = {
-    AND?: ShipmentProductWhereInput | ShipmentProductWhereInput[]
-    OR?: ShipmentProductWhereInput[]
-    NOT?: ShipmentProductWhereInput | ShipmentProductWhereInput[]
-    id?: StringFilter<"ShipmentProduct"> | string
-    gtin?: StringFilter<"ShipmentProduct"> | string
-    cost?: FloatFilter<"ShipmentProduct"> | number
-    tax?: FloatFilter<"ShipmentProduct"> | number
-    currency?: StringFilter<"ShipmentProduct"> | string
-    shipmentId?: StringFilter<"ShipmentProduct"> | string
-    certificates?: CertificateListRelationFilter
-    shipment?: XOR<ShipmentTaskScalarRelationFilter, ShipmentTaskWhereInput>
+  export type BoxWhereInput = {
+    AND?: BoxWhereInput | BoxWhereInput[]
+    OR?: BoxWhereInput[]
+    NOT?: BoxWhereInput | BoxWhereInput[]
+    id?: StringFilter<"Box"> | string
+    boxNumber?: IntNullableFilter<"Box"> | number | null
+    boxLabel?: StringNullableFilter<"Box"> | string | null
+    status?: EnumBoxStatusFilter<"Box"> | $Enums.BoxStatus
+    reportId?: StringFilter<"Box"> | string
+    palletId?: StringNullableFilter<"Box"> | string | null
+    createdAt?: DateTimeFilter<"Box"> | Date | string
+    updatedAt?: DateTimeFilter<"Box"> | Date | string
+    report?: XOR<ReportsScalarRelationFilter, ReportsWhereInput>
+    pallet?: XOR<PalletNullableScalarRelationFilter, PalletWhereInput> | null
+    codes?: CodesListRelationFilter
   }
 
-  export type ShipmentProductOrderByWithRelationInput = {
+  export type BoxOrderByWithRelationInput = {
     id?: SortOrder
-    gtin?: SortOrder
-    cost?: SortOrder
-    tax?: SortOrder
-    currency?: SortOrder
-    shipmentId?: SortOrder
-    certificates?: CertificateOrderByRelationAggregateInput
-    shipment?: ShipmentTaskOrderByWithRelationInput
+    boxNumber?: SortOrderInput | SortOrder
+    boxLabel?: SortOrderInput | SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
+    palletId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    report?: ReportsOrderByWithRelationInput
+    pallet?: PalletOrderByWithRelationInput
+    codes?: CodesOrderByRelationAggregateInput
   }
 
-  export type ShipmentProductWhereUniqueInput = Prisma.AtLeast<{
+  export type BoxWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: ShipmentProductWhereInput | ShipmentProductWhereInput[]
-    OR?: ShipmentProductWhereInput[]
-    NOT?: ShipmentProductWhereInput | ShipmentProductWhereInput[]
-    gtin?: StringFilter<"ShipmentProduct"> | string
-    cost?: FloatFilter<"ShipmentProduct"> | number
-    tax?: FloatFilter<"ShipmentProduct"> | number
-    currency?: StringFilter<"ShipmentProduct"> | string
-    shipmentId?: StringFilter<"ShipmentProduct"> | string
-    certificates?: CertificateListRelationFilter
-    shipment?: XOR<ShipmentTaskScalarRelationFilter, ShipmentTaskWhereInput>
+    AND?: BoxWhereInput | BoxWhereInput[]
+    OR?: BoxWhereInput[]
+    NOT?: BoxWhereInput | BoxWhereInput[]
+    boxNumber?: IntNullableFilter<"Box"> | number | null
+    boxLabel?: StringNullableFilter<"Box"> | string | null
+    status?: EnumBoxStatusFilter<"Box"> | $Enums.BoxStatus
+    reportId?: StringFilter<"Box"> | string
+    palletId?: StringNullableFilter<"Box"> | string | null
+    createdAt?: DateTimeFilter<"Box"> | Date | string
+    updatedAt?: DateTimeFilter<"Box"> | Date | string
+    report?: XOR<ReportsScalarRelationFilter, ReportsWhereInput>
+    pallet?: XOR<PalletNullableScalarRelationFilter, PalletWhereInput> | null
+    codes?: CodesListRelationFilter
   }, "id">
 
-  export type ShipmentProductOrderByWithAggregationInput = {
+  export type BoxOrderByWithAggregationInput = {
     id?: SortOrder
-    gtin?: SortOrder
-    cost?: SortOrder
-    tax?: SortOrder
-    currency?: SortOrder
-    shipmentId?: SortOrder
-    _count?: ShipmentProductCountOrderByAggregateInput
-    _avg?: ShipmentProductAvgOrderByAggregateInput
-    _max?: ShipmentProductMaxOrderByAggregateInput
-    _min?: ShipmentProductMinOrderByAggregateInput
-    _sum?: ShipmentProductSumOrderByAggregateInput
+    boxNumber?: SortOrderInput | SortOrder
+    boxLabel?: SortOrderInput | SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
+    palletId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: BoxCountOrderByAggregateInput
+    _avg?: BoxAvgOrderByAggregateInput
+    _max?: BoxMaxOrderByAggregateInput
+    _min?: BoxMinOrderByAggregateInput
+    _sum?: BoxSumOrderByAggregateInput
   }
 
-  export type ShipmentProductScalarWhereWithAggregatesInput = {
-    AND?: ShipmentProductScalarWhereWithAggregatesInput | ShipmentProductScalarWhereWithAggregatesInput[]
-    OR?: ShipmentProductScalarWhereWithAggregatesInput[]
-    NOT?: ShipmentProductScalarWhereWithAggregatesInput | ShipmentProductScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"ShipmentProduct"> | string
-    gtin?: StringWithAggregatesFilter<"ShipmentProduct"> | string
-    cost?: FloatWithAggregatesFilter<"ShipmentProduct"> | number
-    tax?: FloatWithAggregatesFilter<"ShipmentProduct"> | number
-    currency?: StringWithAggregatesFilter<"ShipmentProduct"> | string
-    shipmentId?: StringWithAggregatesFilter<"ShipmentProduct"> | string
+  export type BoxScalarWhereWithAggregatesInput = {
+    AND?: BoxScalarWhereWithAggregatesInput | BoxScalarWhereWithAggregatesInput[]
+    OR?: BoxScalarWhereWithAggregatesInput[]
+    NOT?: BoxScalarWhereWithAggregatesInput | BoxScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Box"> | string
+    boxNumber?: IntNullableWithAggregatesFilter<"Box"> | number | null
+    boxLabel?: StringNullableWithAggregatesFilter<"Box"> | string | null
+    status?: EnumBoxStatusWithAggregatesFilter<"Box"> | $Enums.BoxStatus
+    reportId?: StringWithAggregatesFilter<"Box"> | string
+    palletId?: StringNullableWithAggregatesFilter<"Box"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Box"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Box"> | Date | string
   }
 
-  export type CertificateWhereInput = {
-    AND?: CertificateWhereInput | CertificateWhereInput[]
-    OR?: CertificateWhereInput[]
-    NOT?: CertificateWhereInput | CertificateWhereInput[]
-    id?: StringFilter<"Certificate"> | string
-    type?: StringFilter<"Certificate"> | string
-    number?: StringFilter<"Certificate"> | string
-    certificateDate?: DateTimeFilter<"Certificate"> | Date | string
-    productId?: StringFilter<"Certificate"> | string
-    product?: XOR<ShipmentProductScalarRelationFilter, ShipmentProductWhereInput>
+  export type ContractorWhereInput = {
+    AND?: ContractorWhereInput | ContractorWhereInput[]
+    OR?: ContractorWhereInput[]
+    NOT?: ContractorWhereInput | ContractorWhereInput[]
+    id?: StringFilter<"Contractor"> | string
+    code?: StringNullableFilter<"Contractor"> | string | null
+    name?: StringNullableFilter<"Contractor"> | string | null
+    exportFormat?: StringNullableFilter<"Contractor"> | string | null
+    barcodeType?: StringNullableFilter<"Contractor"> | string | null
+    fileNameFormat?: StringNullableFilter<"Contractor"> | string | null
+    lineNumber?: StringNullableFilter<"Contractor"> | string | null
+    contractorEgaisId?: StringNullableFilter<"Contractor"> | string | null
+    shipperEgaisId?: StringNullableFilter<"Contractor"> | string | null
+    shipperName?: StringNullableFilter<"Contractor"> | string | null
+    recipientEgaisId?: StringNullableFilter<"Contractor"> | string | null
+    recipientName?: StringNullableFilter<"Contractor"> | string | null
+    ssccExtension?: StringNullableFilter<"Contractor"> | string | null
+    gs1Code?: StringNullableFilter<"Contractor"> | string | null
+    additionalInfo?: StringNullableFilter<"Contractor"> | string | null
+    createdAt?: DateTimeFilter<"Contractor"> | Date | string
+    updatedAt?: DateTimeFilter<"Contractor"> | Date | string
+    nomenclatures?: NomenclatureListRelationFilter
   }
 
-  export type CertificateOrderByWithRelationInput = {
+  export type ContractorOrderByWithRelationInput = {
     id?: SortOrder
-    type?: SortOrder
-    number?: SortOrder
-    certificateDate?: SortOrder
-    productId?: SortOrder
-    product?: ShipmentProductOrderByWithRelationInput
+    code?: SortOrderInput | SortOrder
+    name?: SortOrderInput | SortOrder
+    exportFormat?: SortOrderInput | SortOrder
+    barcodeType?: SortOrderInput | SortOrder
+    fileNameFormat?: SortOrderInput | SortOrder
+    lineNumber?: SortOrderInput | SortOrder
+    contractorEgaisId?: SortOrderInput | SortOrder
+    shipperEgaisId?: SortOrderInput | SortOrder
+    shipperName?: SortOrderInput | SortOrder
+    recipientEgaisId?: SortOrderInput | SortOrder
+    recipientName?: SortOrderInput | SortOrder
+    ssccExtension?: SortOrderInput | SortOrder
+    gs1Code?: SortOrderInput | SortOrder
+    additionalInfo?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    nomenclatures?: NomenclatureOrderByRelationAggregateInput
   }
 
-  export type CertificateWhereUniqueInput = Prisma.AtLeast<{
+  export type ContractorWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: CertificateWhereInput | CertificateWhereInput[]
-    OR?: CertificateWhereInput[]
-    NOT?: CertificateWhereInput | CertificateWhereInput[]
-    type?: StringFilter<"Certificate"> | string
-    number?: StringFilter<"Certificate"> | string
-    certificateDate?: DateTimeFilter<"Certificate"> | Date | string
-    productId?: StringFilter<"Certificate"> | string
-    product?: XOR<ShipmentProductScalarRelationFilter, ShipmentProductWhereInput>
+    AND?: ContractorWhereInput | ContractorWhereInput[]
+    OR?: ContractorWhereInput[]
+    NOT?: ContractorWhereInput | ContractorWhereInput[]
+    code?: StringNullableFilter<"Contractor"> | string | null
+    name?: StringNullableFilter<"Contractor"> | string | null
+    exportFormat?: StringNullableFilter<"Contractor"> | string | null
+    barcodeType?: StringNullableFilter<"Contractor"> | string | null
+    fileNameFormat?: StringNullableFilter<"Contractor"> | string | null
+    lineNumber?: StringNullableFilter<"Contractor"> | string | null
+    contractorEgaisId?: StringNullableFilter<"Contractor"> | string | null
+    shipperEgaisId?: StringNullableFilter<"Contractor"> | string | null
+    shipperName?: StringNullableFilter<"Contractor"> | string | null
+    recipientEgaisId?: StringNullableFilter<"Contractor"> | string | null
+    recipientName?: StringNullableFilter<"Contractor"> | string | null
+    ssccExtension?: StringNullableFilter<"Contractor"> | string | null
+    gs1Code?: StringNullableFilter<"Contractor"> | string | null
+    additionalInfo?: StringNullableFilter<"Contractor"> | string | null
+    createdAt?: DateTimeFilter<"Contractor"> | Date | string
+    updatedAt?: DateTimeFilter<"Contractor"> | Date | string
+    nomenclatures?: NomenclatureListRelationFilter
   }, "id">
 
-  export type CertificateOrderByWithAggregationInput = {
+  export type ContractorOrderByWithAggregationInput = {
     id?: SortOrder
-    type?: SortOrder
-    number?: SortOrder
-    certificateDate?: SortOrder
-    productId?: SortOrder
-    _count?: CertificateCountOrderByAggregateInput
-    _max?: CertificateMaxOrderByAggregateInput
-    _min?: CertificateMinOrderByAggregateInput
+    code?: SortOrderInput | SortOrder
+    name?: SortOrderInput | SortOrder
+    exportFormat?: SortOrderInput | SortOrder
+    barcodeType?: SortOrderInput | SortOrder
+    fileNameFormat?: SortOrderInput | SortOrder
+    lineNumber?: SortOrderInput | SortOrder
+    contractorEgaisId?: SortOrderInput | SortOrder
+    shipperEgaisId?: SortOrderInput | SortOrder
+    shipperName?: SortOrderInput | SortOrder
+    recipientEgaisId?: SortOrderInput | SortOrder
+    recipientName?: SortOrderInput | SortOrder
+    ssccExtension?: SortOrderInput | SortOrder
+    gs1Code?: SortOrderInput | SortOrder
+    additionalInfo?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ContractorCountOrderByAggregateInput
+    _max?: ContractorMaxOrderByAggregateInput
+    _min?: ContractorMinOrderByAggregateInput
   }
 
-  export type CertificateScalarWhereWithAggregatesInput = {
-    AND?: CertificateScalarWhereWithAggregatesInput | CertificateScalarWhereWithAggregatesInput[]
-    OR?: CertificateScalarWhereWithAggregatesInput[]
-    NOT?: CertificateScalarWhereWithAggregatesInput | CertificateScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Certificate"> | string
-    type?: StringWithAggregatesFilter<"Certificate"> | string
-    number?: StringWithAggregatesFilter<"Certificate"> | string
-    certificateDate?: DateTimeWithAggregatesFilter<"Certificate"> | Date | string
-    productId?: StringWithAggregatesFilter<"Certificate"> | string
+  export type ContractorScalarWhereWithAggregatesInput = {
+    AND?: ContractorScalarWhereWithAggregatesInput | ContractorScalarWhereWithAggregatesInput[]
+    OR?: ContractorScalarWhereWithAggregatesInput[]
+    NOT?: ContractorScalarWhereWithAggregatesInput | ContractorScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Contractor"> | string
+    code?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    name?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    exportFormat?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    barcodeType?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    fileNameFormat?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    lineNumber?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    contractorEgaisId?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    shipperEgaisId?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    shipperName?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    recipientEgaisId?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    recipientName?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    ssccExtension?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    gs1Code?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    additionalInfo?: StringNullableWithAggregatesFilter<"Contractor"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Contractor"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Contractor"> | Date | string
   }
 
-  export type ShipmentLabelWhereInput = {
-    AND?: ShipmentLabelWhereInput | ShipmentLabelWhereInput[]
-    OR?: ShipmentLabelWhereInput[]
-    NOT?: ShipmentLabelWhereInput | ShipmentLabelWhereInput[]
-    id?: StringFilter<"ShipmentLabel"> | string
-    code?: StringFilter<"ShipmentLabel"> | string
-    shipmentId?: StringFilter<"ShipmentLabel"> | string
-    shipment?: XOR<ShipmentTaskScalarRelationFilter, ShipmentTaskWhereInput>
+  export type NomenclatureWhereInput = {
+    AND?: NomenclatureWhereInput | NomenclatureWhereInput[]
+    OR?: NomenclatureWhereInput[]
+    NOT?: NomenclatureWhereInput | NomenclatureWhereInput[]
+    id?: StringFilter<"Nomenclature"> | string
+    code?: StringNullableFilter<"Nomenclature"> | string | null
+    name?: StringNullableFilter<"Nomenclature"> | string | null
+    displayName?: StringNullableFilter<"Nomenclature"> | string | null
+    productBarcode?: StringNullableFilter<"Nomenclature"> | string | null
+    volume?: StringNullableFilter<"Nomenclature"> | string | null
+    egaisCode?: StringNullableFilter<"Nomenclature"> | string | null
+    expirationDate?: StringNullableFilter<"Nomenclature"> | string | null
+    alcoholPercent?: StringNullableFilter<"Nomenclature"> | string | null
+    contractorId?: StringNullableFilter<"Nomenclature"> | string | null
+    labelBox?: StringNullableFilter<"Nomenclature"> | string | null
+    labelPallet?: StringNullableFilter<"Nomenclature"> | string | null
+    externalCode?: StringNullableFilter<"Nomenclature"> | string | null
+    adInfo1?: StringNullableFilter<"Nomenclature"> | string | null
+    adInfo2?: StringNullableFilter<"Nomenclature"> | string | null
+    createdAt?: DateTimeFilter<"Nomenclature"> | Date | string
+    updatedAt?: DateTimeFilter<"Nomenclature"> | Date | string
+    contractor?: XOR<ContractorNullableScalarRelationFilter, ContractorWhereInput> | null
   }
 
-  export type ShipmentLabelOrderByWithRelationInput = {
+  export type NomenclatureOrderByWithRelationInput = {
     id?: SortOrder
-    code?: SortOrder
-    shipmentId?: SortOrder
-    shipment?: ShipmentTaskOrderByWithRelationInput
+    code?: SortOrderInput | SortOrder
+    name?: SortOrderInput | SortOrder
+    displayName?: SortOrderInput | SortOrder
+    productBarcode?: SortOrderInput | SortOrder
+    volume?: SortOrderInput | SortOrder
+    egaisCode?: SortOrderInput | SortOrder
+    expirationDate?: SortOrderInput | SortOrder
+    alcoholPercent?: SortOrderInput | SortOrder
+    contractorId?: SortOrderInput | SortOrder
+    labelBox?: SortOrderInput | SortOrder
+    labelPallet?: SortOrderInput | SortOrder
+    externalCode?: SortOrderInput | SortOrder
+    adInfo1?: SortOrderInput | SortOrder
+    adInfo2?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    contractor?: ContractorOrderByWithRelationInput
   }
 
-  export type ShipmentLabelWhereUniqueInput = Prisma.AtLeast<{
+  export type NomenclatureWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: ShipmentLabelWhereInput | ShipmentLabelWhereInput[]
-    OR?: ShipmentLabelWhereInput[]
-    NOT?: ShipmentLabelWhereInput | ShipmentLabelWhereInput[]
-    code?: StringFilter<"ShipmentLabel"> | string
-    shipmentId?: StringFilter<"ShipmentLabel"> | string
-    shipment?: XOR<ShipmentTaskScalarRelationFilter, ShipmentTaskWhereInput>
+    AND?: NomenclatureWhereInput | NomenclatureWhereInput[]
+    OR?: NomenclatureWhereInput[]
+    NOT?: NomenclatureWhereInput | NomenclatureWhereInput[]
+    code?: StringNullableFilter<"Nomenclature"> | string | null
+    name?: StringNullableFilter<"Nomenclature"> | string | null
+    displayName?: StringNullableFilter<"Nomenclature"> | string | null
+    productBarcode?: StringNullableFilter<"Nomenclature"> | string | null
+    volume?: StringNullableFilter<"Nomenclature"> | string | null
+    egaisCode?: StringNullableFilter<"Nomenclature"> | string | null
+    expirationDate?: StringNullableFilter<"Nomenclature"> | string | null
+    alcoholPercent?: StringNullableFilter<"Nomenclature"> | string | null
+    contractorId?: StringNullableFilter<"Nomenclature"> | string | null
+    labelBox?: StringNullableFilter<"Nomenclature"> | string | null
+    labelPallet?: StringNullableFilter<"Nomenclature"> | string | null
+    externalCode?: StringNullableFilter<"Nomenclature"> | string | null
+    adInfo1?: StringNullableFilter<"Nomenclature"> | string | null
+    adInfo2?: StringNullableFilter<"Nomenclature"> | string | null
+    createdAt?: DateTimeFilter<"Nomenclature"> | Date | string
+    updatedAt?: DateTimeFilter<"Nomenclature"> | Date | string
+    contractor?: XOR<ContractorNullableScalarRelationFilter, ContractorWhereInput> | null
   }, "id">
 
-  export type ShipmentLabelOrderByWithAggregationInput = {
+  export type NomenclatureOrderByWithAggregationInput = {
     id?: SortOrder
-    code?: SortOrder
-    shipmentId?: SortOrder
-    _count?: ShipmentLabelCountOrderByAggregateInput
-    _max?: ShipmentLabelMaxOrderByAggregateInput
-    _min?: ShipmentLabelMinOrderByAggregateInput
+    code?: SortOrderInput | SortOrder
+    name?: SortOrderInput | SortOrder
+    displayName?: SortOrderInput | SortOrder
+    productBarcode?: SortOrderInput | SortOrder
+    volume?: SortOrderInput | SortOrder
+    egaisCode?: SortOrderInput | SortOrder
+    expirationDate?: SortOrderInput | SortOrder
+    alcoholPercent?: SortOrderInput | SortOrder
+    contractorId?: SortOrderInput | SortOrder
+    labelBox?: SortOrderInput | SortOrder
+    labelPallet?: SortOrderInput | SortOrder
+    externalCode?: SortOrderInput | SortOrder
+    adInfo1?: SortOrderInput | SortOrder
+    adInfo2?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: NomenclatureCountOrderByAggregateInput
+    _max?: NomenclatureMaxOrderByAggregateInput
+    _min?: NomenclatureMinOrderByAggregateInput
   }
 
-  export type ShipmentLabelScalarWhereWithAggregatesInput = {
-    AND?: ShipmentLabelScalarWhereWithAggregatesInput | ShipmentLabelScalarWhereWithAggregatesInput[]
-    OR?: ShipmentLabelScalarWhereWithAggregatesInput[]
-    NOT?: ShipmentLabelScalarWhereWithAggregatesInput | ShipmentLabelScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"ShipmentLabel"> | string
-    code?: StringWithAggregatesFilter<"ShipmentLabel"> | string
-    shipmentId?: StringWithAggregatesFilter<"ShipmentLabel"> | string
+  export type NomenclatureScalarWhereWithAggregatesInput = {
+    AND?: NomenclatureScalarWhereWithAggregatesInput | NomenclatureScalarWhereWithAggregatesInput[]
+    OR?: NomenclatureScalarWhereWithAggregatesInput[]
+    NOT?: NomenclatureScalarWhereWithAggregatesInput | NomenclatureScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Nomenclature"> | string
+    code?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    name?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    displayName?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    productBarcode?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    volume?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    egaisCode?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    expirationDate?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    alcoholPercent?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    contractorId?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    labelBox?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    labelPallet?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    externalCode?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    adInfo1?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    adInfo2?: StringNullableWithAggregatesFilter<"Nomenclature"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Nomenclature"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Nomenclature"> | Date | string
   }
 
   export type ReportsCreateInput = {
     id?: string
-    startDate: Date | string
-    endDate: Date | string
-    gtin: string
-    manufactureDate: string
-    bbd: string
-    batch: string
-    name: string
-    description: string
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
     status?: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     codes?: CodesCreateNestedManyWithoutReportInput
+    pallets?: PalletCreateNestedManyWithoutReportInput
+    boxes?: BoxCreateNestedManyWithoutReportInput
   }
 
   export type ReportsUncheckedCreateInput = {
     id?: string
-    startDate: Date | string
-    endDate: Date | string
-    gtin: string
-    manufactureDate: string
-    bbd: string
-    batch: string
-    name: string
-    description: string
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
     status?: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     codes?: CodesUncheckedCreateNestedManyWithoutReportInput
+    pallets?: PalletUncheckedCreateNestedManyWithoutReportInput
+    boxes?: BoxUncheckedCreateNestedManyWithoutReportInput
   }
 
   export type ReportsUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    manufactureDate?: StringFieldUpdateOperationsInput | string
-    bbd?: StringFieldUpdateOperationsInput | string
-    batch?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     codes?: CodesUpdateManyWithoutReportNestedInput
+    pallets?: PalletUpdateManyWithoutReportNestedInput
+    boxes?: BoxUpdateManyWithoutReportNestedInput
   }
 
   export type ReportsUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    manufactureDate?: StringFieldUpdateOperationsInput | string
-    bbd?: StringFieldUpdateOperationsInput | string
-    batch?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     codes?: CodesUncheckedUpdateManyWithoutReportNestedInput
+    pallets?: PalletUncheckedUpdateManyWithoutReportNestedInput
+    boxes?: BoxUncheckedUpdateManyWithoutReportNestedInput
   }
 
   export type ReportsCreateManyInput = {
     id?: string
-    startDate: Date | string
-    endDate: Date | string
-    gtin: string
-    manufactureDate: string
-    bbd: string
-    batch: string
-    name: string
-    description: string
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
     status?: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -8915,14 +10061,32 @@ export namespace Prisma {
 
   export type ReportsUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    manufactureDate?: StringFieldUpdateOperationsInput | string
-    bbd?: StringFieldUpdateOperationsInput | string
-    batch?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -8930,14 +10094,32 @@ export namespace Prisma {
 
   export type ReportsUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    manufactureDate?: StringFieldUpdateOperationsInput | string
-    bbd?: StringFieldUpdateOperationsInput | string
-    batch?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -8946,67 +10128,72 @@ export namespace Prisma {
   export type CodesCreateInput = {
     id?: string
     code: string
-    gtin: string
+    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
     palletLabel?: string | null
     status?: $Enums.CodeStatus
     report: ReportsCreateNestedOneWithoutCodesInput
+    box?: BoxCreateNestedOneWithoutCodesInput
   }
 
   export type CodesUncheckedCreateInput = {
     id?: string
     code: string
-    gtin: string
+    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
     palletLabel?: string | null
     status?: $Enums.CodeStatus
     reportId: string
+    boxId?: string | null
   }
 
   export type CodesUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
     palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
     report?: ReportsUpdateOneRequiredWithoutCodesNestedInput
+    box?: BoxUpdateOneWithoutCodesNestedInput
   }
 
   export type CodesUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
     palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
     reportId?: StringFieldUpdateOperationsInput | string
+    boxId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type CodesCreateManyInput = {
     id?: string
     code: string
-    gtin: string
+    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
     palletLabel?: string | null
     status?: $Enums.CodeStatus
     reportId: string
+    boxId?: string | null
   }
 
   export type CodesUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9017,281 +10204,449 @@ export namespace Prisma {
   export type CodesUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
     palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
     reportId?: StringFieldUpdateOperationsInput | string
+    boxId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type ShipmentTaskCreateInput = {
+  export type PalletCreateInput = {
     id?: string
-    group: string
-    shippingDoc: string
-    nomerTn?: string | null
-    country: string
-    agent: number
-    contract?: string | null
-    count: number
-    operationDate: Date | string
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.PalletStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    products?: ShipmentProductCreateNestedManyWithoutShipmentInput
-    labels?: ShipmentLabelCreateNestedManyWithoutShipmentInput
+    report: ReportsCreateNestedOneWithoutPalletsInput
+    boxes?: BoxCreateNestedManyWithoutPalletInput
   }
 
-  export type ShipmentTaskUncheckedCreateInput = {
+  export type PalletUncheckedCreateInput = {
     id?: string
-    group: string
-    shippingDoc: string
-    nomerTn?: string | null
-    country: string
-    agent: number
-    contract?: string | null
-    count: number
-    operationDate: Date | string
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.PalletStatus
+    reportId: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    products?: ShipmentProductUncheckedCreateNestedManyWithoutShipmentInput
-    labels?: ShipmentLabelUncheckedCreateNestedManyWithoutShipmentInput
+    boxes?: BoxUncheckedCreateNestedManyWithoutPalletInput
   }
 
-  export type ShipmentTaskUpdateInput = {
+  export type PalletUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    group?: StringFieldUpdateOperationsInput | string
-    shippingDoc?: StringFieldUpdateOperationsInput | string
-    nomerTn?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: StringFieldUpdateOperationsInput | string
-    agent?: IntFieldUpdateOperationsInput | number
-    contract?: NullableStringFieldUpdateOperationsInput | string | null
-    count?: IntFieldUpdateOperationsInput | number
-    operationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    products?: ShipmentProductUpdateManyWithoutShipmentNestedInput
-    labels?: ShipmentLabelUpdateManyWithoutShipmentNestedInput
+    report?: ReportsUpdateOneRequiredWithoutPalletsNestedInput
+    boxes?: BoxUpdateManyWithoutPalletNestedInput
   }
 
-  export type ShipmentTaskUncheckedUpdateInput = {
+  export type PalletUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    group?: StringFieldUpdateOperationsInput | string
-    shippingDoc?: StringFieldUpdateOperationsInput | string
-    nomerTn?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: StringFieldUpdateOperationsInput | string
-    agent?: IntFieldUpdateOperationsInput | number
-    contract?: NullableStringFieldUpdateOperationsInput | string | null
-    count?: IntFieldUpdateOperationsInput | number
-    operationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
+    reportId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    products?: ShipmentProductUncheckedUpdateManyWithoutShipmentNestedInput
-    labels?: ShipmentLabelUncheckedUpdateManyWithoutShipmentNestedInput
+    boxes?: BoxUncheckedUpdateManyWithoutPalletNestedInput
   }
 
-  export type ShipmentTaskCreateManyInput = {
+  export type PalletCreateManyInput = {
     id?: string
-    group: string
-    shippingDoc: string
-    nomerTn?: string | null
-    country: string
-    agent: number
-    contract?: string | null
-    count: number
-    operationDate: Date | string
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.PalletStatus
+    reportId: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type ShipmentTaskUpdateManyMutationInput = {
+  export type PalletUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    group?: StringFieldUpdateOperationsInput | string
-    shippingDoc?: StringFieldUpdateOperationsInput | string
-    nomerTn?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: StringFieldUpdateOperationsInput | string
-    agent?: IntFieldUpdateOperationsInput | number
-    contract?: NullableStringFieldUpdateOperationsInput | string | null
-    count?: IntFieldUpdateOperationsInput | number
-    operationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ShipmentTaskUncheckedUpdateManyInput = {
+  export type PalletUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    group?: StringFieldUpdateOperationsInput | string
-    shippingDoc?: StringFieldUpdateOperationsInput | string
-    nomerTn?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: StringFieldUpdateOperationsInput | string
-    agent?: IntFieldUpdateOperationsInput | number
-    contract?: NullableStringFieldUpdateOperationsInput | string | null
-    count?: IntFieldUpdateOperationsInput | number
-    operationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
+    reportId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ShipmentProductCreateInput = {
+  export type BoxCreateInput = {
     id?: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
-    certificates?: CertificateCreateNestedManyWithoutProductInput
-    shipment: ShipmentTaskCreateNestedOneWithoutProductsInput
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    report: ReportsCreateNestedOneWithoutBoxesInput
+    pallet?: PalletCreateNestedOneWithoutBoxesInput
+    codes?: CodesCreateNestedManyWithoutBoxInput
   }
 
-  export type ShipmentProductUncheckedCreateInput = {
+  export type BoxUncheckedCreateInput = {
     id?: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
-    shipmentId: string
-    certificates?: CertificateUncheckedCreateNestedManyWithoutProductInput
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    reportId: string
+    palletId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: CodesUncheckedCreateNestedManyWithoutBoxInput
   }
 
-  export type ShipmentProductUpdateInput = {
+  export type BoxUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    certificates?: CertificateUpdateManyWithoutProductNestedInput
-    shipment?: ShipmentTaskUpdateOneRequiredWithoutProductsNestedInput
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: ReportsUpdateOneRequiredWithoutBoxesNestedInput
+    pallet?: PalletUpdateOneWithoutBoxesNestedInput
+    codes?: CodesUpdateManyWithoutBoxNestedInput
   }
 
-  export type ShipmentProductUncheckedUpdateInput = {
+  export type BoxUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    shipmentId?: StringFieldUpdateOperationsInput | string
-    certificates?: CertificateUncheckedUpdateManyWithoutProductNestedInput
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    reportId?: StringFieldUpdateOperationsInput | string
+    palletId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: CodesUncheckedUpdateManyWithoutBoxNestedInput
   }
 
-  export type ShipmentProductCreateManyInput = {
+  export type BoxCreateManyInput = {
     id?: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
-    shipmentId: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    reportId: string
+    palletId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type ShipmentProductUpdateManyMutationInput = {
+  export type BoxUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ShipmentProductUncheckedUpdateManyInput = {
+  export type BoxUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    shipmentId?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    reportId?: StringFieldUpdateOperationsInput | string
+    palletId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CertificateCreateInput = {
+  export type ContractorCreateInput = {
     id?: string
-    type: string
-    number: string
-    certificateDate: Date | string
-    product: ShipmentProductCreateNestedOneWithoutCertificatesInput
+    code?: string | null
+    name?: string | null
+    exportFormat?: string | null
+    barcodeType?: string | null
+    fileNameFormat?: string | null
+    lineNumber?: string | null
+    contractorEgaisId?: string | null
+    shipperEgaisId?: string | null
+    shipperName?: string | null
+    recipientEgaisId?: string | null
+    recipientName?: string | null
+    ssccExtension?: string | null
+    gs1Code?: string | null
+    additionalInfo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    nomenclatures?: NomenclatureCreateNestedManyWithoutContractorInput
   }
 
-  export type CertificateUncheckedCreateInput = {
+  export type ContractorUncheckedCreateInput = {
     id?: string
-    type: string
-    number: string
-    certificateDate: Date | string
-    productId: string
+    code?: string | null
+    name?: string | null
+    exportFormat?: string | null
+    barcodeType?: string | null
+    fileNameFormat?: string | null
+    lineNumber?: string | null
+    contractorEgaisId?: string | null
+    shipperEgaisId?: string | null
+    shipperName?: string | null
+    recipientEgaisId?: string | null
+    recipientName?: string | null
+    ssccExtension?: string | null
+    gs1Code?: string | null
+    additionalInfo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    nomenclatures?: NomenclatureUncheckedCreateNestedManyWithoutContractorInput
   }
 
-  export type CertificateUpdateInput = {
+  export type ContractorUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    number?: StringFieldUpdateOperationsInput | string
-    certificateDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    product?: ShipmentProductUpdateOneRequiredWithoutCertificatesNestedInput
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    exportFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    barcodeType?: NullableStringFieldUpdateOperationsInput | string | null
+    fileNameFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    lineNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    ssccExtension?: NullableStringFieldUpdateOperationsInput | string | null
+    gs1Code?: NullableStringFieldUpdateOperationsInput | string | null
+    additionalInfo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomenclatures?: NomenclatureUpdateManyWithoutContractorNestedInput
   }
 
-  export type CertificateUncheckedUpdateInput = {
+  export type ContractorUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    number?: StringFieldUpdateOperationsInput | string
-    certificateDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    productId?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    exportFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    barcodeType?: NullableStringFieldUpdateOperationsInput | string | null
+    fileNameFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    lineNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    ssccExtension?: NullableStringFieldUpdateOperationsInput | string | null
+    gs1Code?: NullableStringFieldUpdateOperationsInput | string | null
+    additionalInfo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomenclatures?: NomenclatureUncheckedUpdateManyWithoutContractorNestedInput
   }
 
-  export type CertificateCreateManyInput = {
+  export type ContractorCreateManyInput = {
     id?: string
-    type: string
-    number: string
-    certificateDate: Date | string
-    productId: string
+    code?: string | null
+    name?: string | null
+    exportFormat?: string | null
+    barcodeType?: string | null
+    fileNameFormat?: string | null
+    lineNumber?: string | null
+    contractorEgaisId?: string | null
+    shipperEgaisId?: string | null
+    shipperName?: string | null
+    recipientEgaisId?: string | null
+    recipientName?: string | null
+    ssccExtension?: string | null
+    gs1Code?: string | null
+    additionalInfo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type CertificateUpdateManyMutationInput = {
+  export type ContractorUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    number?: StringFieldUpdateOperationsInput | string
-    certificateDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    exportFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    barcodeType?: NullableStringFieldUpdateOperationsInput | string | null
+    fileNameFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    lineNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    ssccExtension?: NullableStringFieldUpdateOperationsInput | string | null
+    gs1Code?: NullableStringFieldUpdateOperationsInput | string | null
+    additionalInfo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CertificateUncheckedUpdateManyInput = {
+  export type ContractorUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    number?: StringFieldUpdateOperationsInput | string
-    certificateDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    productId?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    exportFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    barcodeType?: NullableStringFieldUpdateOperationsInput | string | null
+    fileNameFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    lineNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    ssccExtension?: NullableStringFieldUpdateOperationsInput | string | null
+    gs1Code?: NullableStringFieldUpdateOperationsInput | string | null
+    additionalInfo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ShipmentLabelCreateInput = {
+  export type NomenclatureCreateInput = {
     id?: string
-    code: string
-    shipment: ShipmentTaskCreateNestedOneWithoutLabelsInput
+    code?: string | null
+    name?: string | null
+    displayName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    egaisCode?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    externalCode?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    contractor?: ContractorCreateNestedOneWithoutNomenclaturesInput
   }
 
-  export type ShipmentLabelUncheckedCreateInput = {
+  export type NomenclatureUncheckedCreateInput = {
     id?: string
-    code: string
-    shipmentId: string
+    code?: string | null
+    name?: string | null
+    displayName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    egaisCode?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    contractorId?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    externalCode?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type ShipmentLabelUpdateInput = {
+  export type NomenclatureUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
-    shipment?: ShipmentTaskUpdateOneRequiredWithoutLabelsNestedInput
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    egaisCode?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    externalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    contractor?: ContractorUpdateOneWithoutNomenclaturesNestedInput
   }
 
-  export type ShipmentLabelUncheckedUpdateInput = {
+  export type NomenclatureUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
-    shipmentId?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    egaisCode?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorId?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    externalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ShipmentLabelCreateManyInput = {
+  export type NomenclatureCreateManyInput = {
     id?: string
-    code: string
-    shipmentId: string
+    code?: string | null
+    name?: string | null
+    displayName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    egaisCode?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    contractorId?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    externalCode?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type ShipmentLabelUpdateManyMutationInput = {
+  export type NomenclatureUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    egaisCode?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    externalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ShipmentLabelUncheckedUpdateManyInput = {
+  export type NomenclatureUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
-    shipmentId?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    egaisCode?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorId?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    externalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -9309,6 +10664,28 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type EnumReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -9320,33 +10697,69 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type EnumReportStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
-  }
-
   export type CodesListRelationFilter = {
     every?: CodesWhereInput
     some?: CodesWhereInput
     none?: CodesWhereInput
   }
 
+  export type PalletListRelationFilter = {
+    every?: PalletWhereInput
+    some?: PalletWhereInput
+    none?: PalletWhereInput
+  }
+
+  export type BoxListRelationFilter = {
+    every?: BoxWhereInput
+    some?: BoxWhereInput
+    none?: BoxWhereInput
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
   export type CodesOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PalletOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BoxOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type ReportsCountOrderByAggregateInput = {
     id?: SortOrder
-    startDate?: SortOrder
-    endDate?: SortOrder
-    gtin?: SortOrder
-    manufactureDate?: SortOrder
-    bbd?: SortOrder
+    agent?: SortOrder
     batch?: SortOrder
     name?: SortOrder
     description?: SortOrder
+    fullName?: SortOrder
+    productBarcode?: SortOrder
+    volume?: SortOrder
+    contractorEgaisId?: SortOrder
+    expirationDate?: SortOrder
+    alcoholPercent?: SortOrder
+    labelBox?: SortOrder
+    labelPallet?: SortOrder
+    dateManufacture?: SortOrder
+    productionPlan?: SortOrder
+    orderNumber?: SortOrder
+    qualityCertificate?: SortOrder
+    piecesPerPackage?: SortOrder
+    packagingPerPallet?: SortOrder
+    labelsPerBox?: SortOrder
+    labelsPerPallet?: SortOrder
+    nl?: SortOrder
+    adInfo1?: SortOrder
+    adInfo2?: SortOrder
+    operatingHours?: SortOrder
+    db?: SortOrder
+    docId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -9354,14 +10767,32 @@ export namespace Prisma {
 
   export type ReportsMaxOrderByAggregateInput = {
     id?: SortOrder
-    startDate?: SortOrder
-    endDate?: SortOrder
-    gtin?: SortOrder
-    manufactureDate?: SortOrder
-    bbd?: SortOrder
+    agent?: SortOrder
     batch?: SortOrder
     name?: SortOrder
     description?: SortOrder
+    fullName?: SortOrder
+    productBarcode?: SortOrder
+    volume?: SortOrder
+    contractorEgaisId?: SortOrder
+    expirationDate?: SortOrder
+    alcoholPercent?: SortOrder
+    labelBox?: SortOrder
+    labelPallet?: SortOrder
+    dateManufacture?: SortOrder
+    productionPlan?: SortOrder
+    orderNumber?: SortOrder
+    qualityCertificate?: SortOrder
+    piecesPerPackage?: SortOrder
+    packagingPerPallet?: SortOrder
+    labelsPerBox?: SortOrder
+    labelsPerPallet?: SortOrder
+    nl?: SortOrder
+    adInfo1?: SortOrder
+    adInfo2?: SortOrder
+    operatingHours?: SortOrder
+    db?: SortOrder
+    docId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -9369,14 +10800,32 @@ export namespace Prisma {
 
   export type ReportsMinOrderByAggregateInput = {
     id?: SortOrder
-    startDate?: SortOrder
-    endDate?: SortOrder
-    gtin?: SortOrder
-    manufactureDate?: SortOrder
-    bbd?: SortOrder
+    agent?: SortOrder
     batch?: SortOrder
     name?: SortOrder
     description?: SortOrder
+    fullName?: SortOrder
+    productBarcode?: SortOrder
+    volume?: SortOrder
+    contractorEgaisId?: SortOrder
+    expirationDate?: SortOrder
+    alcoholPercent?: SortOrder
+    labelBox?: SortOrder
+    labelPallet?: SortOrder
+    dateManufacture?: SortOrder
+    productionPlan?: SortOrder
+    orderNumber?: SortOrder
+    qualityCertificate?: SortOrder
+    piecesPerPackage?: SortOrder
+    packagingPerPallet?: SortOrder
+    labelsPerBox?: SortOrder
+    labelsPerPallet?: SortOrder
+    nl?: SortOrder
+    adInfo1?: SortOrder
+    adInfo2?: SortOrder
+    operatingHours?: SortOrder
+    db?: SortOrder
+    docId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -9400,6 +10849,34 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type EnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -9414,16 +10891,6 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type EnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumReportStatusFilter<$PrismaModel>
-    _max?: NestedEnumReportStatusFilter<$PrismaModel>
-  }
-
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -9433,21 +10900,6 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type EnumCodeStatusFilter<$PrismaModel = never> = {
@@ -9462,21 +10914,22 @@ export namespace Prisma {
     isNot?: ReportsWhereInput
   }
 
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
+  export type BoxNullableScalarRelationFilter = {
+    is?: BoxWhereInput | null
+    isNot?: BoxWhereInput | null
   }
 
   export type CodesCountOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    gtin?: SortOrder
+    akciz?: SortOrder
     boxNumber?: SortOrder
     boxLabel?: SortOrder
     palletNumber?: SortOrder
     palletLabel?: SortOrder
     status?: SortOrder
     reportId?: SortOrder
+    boxId?: SortOrder
   }
 
   export type CodesAvgOrderByAggregateInput = {
@@ -9487,25 +10940,27 @@ export namespace Prisma {
   export type CodesMaxOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    gtin?: SortOrder
+    akciz?: SortOrder
     boxNumber?: SortOrder
     boxLabel?: SortOrder
     palletNumber?: SortOrder
     palletLabel?: SortOrder
     status?: SortOrder
     reportId?: SortOrder
+    boxId?: SortOrder
   }
 
   export type CodesMinOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    gtin?: SortOrder
+    akciz?: SortOrder
     boxNumber?: SortOrder
     boxLabel?: SortOrder
     palletNumber?: SortOrder
     palletLabel?: SortOrder
     status?: SortOrder
     reportId?: SortOrder
+    boxId?: SortOrder
   }
 
   export type CodesSumOrderByAggregateInput = {
@@ -9529,24 +10984,6 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
   export type EnumCodeStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.CodeStatus | EnumCodeStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CodeStatus[] | ListEnumCodeStatusFieldRefInput<$PrismaModel>
@@ -9557,229 +10994,257 @@ export namespace Prisma {
     _max?: NestedEnumCodeStatusFilter<$PrismaModel>
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+  export type EnumPalletStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PalletStatus | EnumPalletStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PalletStatus[] | ListEnumPalletStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PalletStatus[] | ListEnumPalletStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPalletStatusFilter<$PrismaModel> | $Enums.PalletStatus
   }
 
-  export type ShipmentProductListRelationFilter = {
-    every?: ShipmentProductWhereInput
-    some?: ShipmentProductWhereInput
-    none?: ShipmentProductWhereInput
-  }
-
-  export type ShipmentLabelListRelationFilter = {
-    every?: ShipmentLabelWhereInput
-    some?: ShipmentLabelWhereInput
-    none?: ShipmentLabelWhereInput
-  }
-
-  export type ShipmentProductOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type ShipmentLabelOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type ShipmentTaskCountOrderByAggregateInput = {
+  export type PalletCountOrderByAggregateInput = {
     id?: SortOrder
-    group?: SortOrder
-    shippingDoc?: SortOrder
-    nomerTn?: SortOrder
-    country?: SortOrder
-    agent?: SortOrder
-    contract?: SortOrder
-    count?: SortOrder
-    operationDate?: SortOrder
+    palletNumber?: SortOrder
+    palletLabel?: SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type ShipmentTaskAvgOrderByAggregateInput = {
-    agent?: SortOrder
-    count?: SortOrder
+  export type PalletAvgOrderByAggregateInput = {
+    palletNumber?: SortOrder
   }
 
-  export type ShipmentTaskMaxOrderByAggregateInput = {
+  export type PalletMaxOrderByAggregateInput = {
     id?: SortOrder
-    group?: SortOrder
-    shippingDoc?: SortOrder
-    nomerTn?: SortOrder
-    country?: SortOrder
-    agent?: SortOrder
-    contract?: SortOrder
-    count?: SortOrder
-    operationDate?: SortOrder
+    palletNumber?: SortOrder
+    palletLabel?: SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type ShipmentTaskMinOrderByAggregateInput = {
+  export type PalletMinOrderByAggregateInput = {
     id?: SortOrder
-    group?: SortOrder
-    shippingDoc?: SortOrder
-    nomerTn?: SortOrder
-    country?: SortOrder
-    agent?: SortOrder
-    contract?: SortOrder
-    count?: SortOrder
-    operationDate?: SortOrder
+    palletNumber?: SortOrder
+    palletLabel?: SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type ShipmentTaskSumOrderByAggregateInput = {
-    agent?: SortOrder
-    count?: SortOrder
+  export type PalletSumOrderByAggregateInput = {
+    palletNumber?: SortOrder
   }
 
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+  export type EnumPalletStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PalletStatus | EnumPalletStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PalletStatus[] | ListEnumPalletStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PalletStatus[] | ListEnumPalletStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPalletStatusWithAggregatesFilter<$PrismaModel> | $Enums.PalletStatus
     _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPalletStatusFilter<$PrismaModel>
+    _max?: NestedEnumPalletStatusFilter<$PrismaModel>
   }
 
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
+  export type EnumBoxStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.BoxStatus | EnumBoxStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BoxStatus[] | ListEnumBoxStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BoxStatus[] | ListEnumBoxStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBoxStatusFilter<$PrismaModel> | $Enums.BoxStatus
   }
 
-  export type CertificateListRelationFilter = {
-    every?: CertificateWhereInput
-    some?: CertificateWhereInput
-    none?: CertificateWhereInput
+  export type PalletNullableScalarRelationFilter = {
+    is?: PalletWhereInput | null
+    isNot?: PalletWhereInput | null
   }
 
-  export type ShipmentTaskScalarRelationFilter = {
-    is?: ShipmentTaskWhereInput
-    isNot?: ShipmentTaskWhereInput
+  export type BoxCountOrderByAggregateInput = {
+    id?: SortOrder
+    boxNumber?: SortOrder
+    boxLabel?: SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
+    palletId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
-  export type CertificateOrderByRelationAggregateInput = {
+  export type BoxAvgOrderByAggregateInput = {
+    boxNumber?: SortOrder
+  }
+
+  export type BoxMaxOrderByAggregateInput = {
+    id?: SortOrder
+    boxNumber?: SortOrder
+    boxLabel?: SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
+    palletId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BoxMinOrderByAggregateInput = {
+    id?: SortOrder
+    boxNumber?: SortOrder
+    boxLabel?: SortOrder
+    status?: SortOrder
+    reportId?: SortOrder
+    palletId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BoxSumOrderByAggregateInput = {
+    boxNumber?: SortOrder
+  }
+
+  export type EnumBoxStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BoxStatus | EnumBoxStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BoxStatus[] | ListEnumBoxStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BoxStatus[] | ListEnumBoxStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBoxStatusWithAggregatesFilter<$PrismaModel> | $Enums.BoxStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBoxStatusFilter<$PrismaModel>
+    _max?: NestedEnumBoxStatusFilter<$PrismaModel>
+  }
+
+  export type NomenclatureListRelationFilter = {
+    every?: NomenclatureWhereInput
+    some?: NomenclatureWhereInput
+    none?: NomenclatureWhereInput
+  }
+
+  export type NomenclatureOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type ShipmentProductCountOrderByAggregateInput = {
-    id?: SortOrder
-    gtin?: SortOrder
-    cost?: SortOrder
-    tax?: SortOrder
-    currency?: SortOrder
-    shipmentId?: SortOrder
-  }
-
-  export type ShipmentProductAvgOrderByAggregateInput = {
-    cost?: SortOrder
-    tax?: SortOrder
-  }
-
-  export type ShipmentProductMaxOrderByAggregateInput = {
-    id?: SortOrder
-    gtin?: SortOrder
-    cost?: SortOrder
-    tax?: SortOrder
-    currency?: SortOrder
-    shipmentId?: SortOrder
-  }
-
-  export type ShipmentProductMinOrderByAggregateInput = {
-    id?: SortOrder
-    gtin?: SortOrder
-    cost?: SortOrder
-    tax?: SortOrder
-    currency?: SortOrder
-    shipmentId?: SortOrder
-  }
-
-  export type ShipmentProductSumOrderByAggregateInput = {
-    cost?: SortOrder
-    tax?: SortOrder
-  }
-
-  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type ShipmentProductScalarRelationFilter = {
-    is?: ShipmentProductWhereInput
-    isNot?: ShipmentProductWhereInput
-  }
-
-  export type CertificateCountOrderByAggregateInput = {
-    id?: SortOrder
-    type?: SortOrder
-    number?: SortOrder
-    certificateDate?: SortOrder
-    productId?: SortOrder
-  }
-
-  export type CertificateMaxOrderByAggregateInput = {
-    id?: SortOrder
-    type?: SortOrder
-    number?: SortOrder
-    certificateDate?: SortOrder
-    productId?: SortOrder
-  }
-
-  export type CertificateMinOrderByAggregateInput = {
-    id?: SortOrder
-    type?: SortOrder
-    number?: SortOrder
-    certificateDate?: SortOrder
-    productId?: SortOrder
-  }
-
-  export type ShipmentLabelCountOrderByAggregateInput = {
+  export type ContractorCountOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    shipmentId?: SortOrder
+    name?: SortOrder
+    exportFormat?: SortOrder
+    barcodeType?: SortOrder
+    fileNameFormat?: SortOrder
+    lineNumber?: SortOrder
+    contractorEgaisId?: SortOrder
+    shipperEgaisId?: SortOrder
+    shipperName?: SortOrder
+    recipientEgaisId?: SortOrder
+    recipientName?: SortOrder
+    ssccExtension?: SortOrder
+    gs1Code?: SortOrder
+    additionalInfo?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
-  export type ShipmentLabelMaxOrderByAggregateInput = {
+  export type ContractorMaxOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    shipmentId?: SortOrder
+    name?: SortOrder
+    exportFormat?: SortOrder
+    barcodeType?: SortOrder
+    fileNameFormat?: SortOrder
+    lineNumber?: SortOrder
+    contractorEgaisId?: SortOrder
+    shipperEgaisId?: SortOrder
+    shipperName?: SortOrder
+    recipientEgaisId?: SortOrder
+    recipientName?: SortOrder
+    ssccExtension?: SortOrder
+    gs1Code?: SortOrder
+    additionalInfo?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
-  export type ShipmentLabelMinOrderByAggregateInput = {
+  export type ContractorMinOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    shipmentId?: SortOrder
+    name?: SortOrder
+    exportFormat?: SortOrder
+    barcodeType?: SortOrder
+    fileNameFormat?: SortOrder
+    lineNumber?: SortOrder
+    contractorEgaisId?: SortOrder
+    shipperEgaisId?: SortOrder
+    shipperName?: SortOrder
+    recipientEgaisId?: SortOrder
+    recipientName?: SortOrder
+    ssccExtension?: SortOrder
+    gs1Code?: SortOrder
+    additionalInfo?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ContractorNullableScalarRelationFilter = {
+    is?: ContractorWhereInput | null
+    isNot?: ContractorWhereInput | null
+  }
+
+  export type NomenclatureCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    displayName?: SortOrder
+    productBarcode?: SortOrder
+    volume?: SortOrder
+    egaisCode?: SortOrder
+    expirationDate?: SortOrder
+    alcoholPercent?: SortOrder
+    contractorId?: SortOrder
+    labelBox?: SortOrder
+    labelPallet?: SortOrder
+    externalCode?: SortOrder
+    adInfo1?: SortOrder
+    adInfo2?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type NomenclatureMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    displayName?: SortOrder
+    productBarcode?: SortOrder
+    volume?: SortOrder
+    egaisCode?: SortOrder
+    expirationDate?: SortOrder
+    alcoholPercent?: SortOrder
+    contractorId?: SortOrder
+    labelBox?: SortOrder
+    labelPallet?: SortOrder
+    externalCode?: SortOrder
+    adInfo1?: SortOrder
+    adInfo2?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type NomenclatureMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    displayName?: SortOrder
+    productBarcode?: SortOrder
+    volume?: SortOrder
+    egaisCode?: SortOrder
+    expirationDate?: SortOrder
+    alcoholPercent?: SortOrder
+    contractorId?: SortOrder
+    labelBox?: SortOrder
+    labelPallet?: SortOrder
+    externalCode?: SortOrder
+    adInfo1?: SortOrder
+    adInfo2?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type CodesCreateNestedManyWithoutReportInput = {
@@ -9789,6 +11254,20 @@ export namespace Prisma {
     connect?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
   }
 
+  export type PalletCreateNestedManyWithoutReportInput = {
+    create?: XOR<PalletCreateWithoutReportInput, PalletUncheckedCreateWithoutReportInput> | PalletCreateWithoutReportInput[] | PalletUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: PalletCreateOrConnectWithoutReportInput | PalletCreateOrConnectWithoutReportInput[]
+    createMany?: PalletCreateManyReportInputEnvelope
+    connect?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+  }
+
+  export type BoxCreateNestedManyWithoutReportInput = {
+    create?: XOR<BoxCreateWithoutReportInput, BoxUncheckedCreateWithoutReportInput> | BoxCreateWithoutReportInput[] | BoxUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: BoxCreateOrConnectWithoutReportInput | BoxCreateOrConnectWithoutReportInput[]
+    createMany?: BoxCreateManyReportInputEnvelope
+    connect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+  }
+
   export type CodesUncheckedCreateNestedManyWithoutReportInput = {
     create?: XOR<CodesCreateWithoutReportInput, CodesUncheckedCreateWithoutReportInput> | CodesCreateWithoutReportInput[] | CodesUncheckedCreateWithoutReportInput[]
     connectOrCreate?: CodesCreateOrConnectWithoutReportInput | CodesCreateOrConnectWithoutReportInput[]
@@ -9796,16 +11275,34 @@ export namespace Prisma {
     connect?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
   }
 
+  export type PalletUncheckedCreateNestedManyWithoutReportInput = {
+    create?: XOR<PalletCreateWithoutReportInput, PalletUncheckedCreateWithoutReportInput> | PalletCreateWithoutReportInput[] | PalletUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: PalletCreateOrConnectWithoutReportInput | PalletCreateOrConnectWithoutReportInput[]
+    createMany?: PalletCreateManyReportInputEnvelope
+    connect?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+  }
+
+  export type BoxUncheckedCreateNestedManyWithoutReportInput = {
+    create?: XOR<BoxCreateWithoutReportInput, BoxUncheckedCreateWithoutReportInput> | BoxCreateWithoutReportInput[] | BoxUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: BoxCreateOrConnectWithoutReportInput | BoxCreateOrConnectWithoutReportInput[]
+    createMany?: BoxCreateManyReportInputEnvelope
+    connect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
 
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
   }
 
   export type EnumReportStatusFieldUpdateOperationsInput = {
     set?: $Enums.ReportStatus
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
   }
 
   export type CodesUpdateManyWithoutReportNestedInput = {
@@ -9822,6 +11319,34 @@ export namespace Prisma {
     deleteMany?: CodesScalarWhereInput | CodesScalarWhereInput[]
   }
 
+  export type PalletUpdateManyWithoutReportNestedInput = {
+    create?: XOR<PalletCreateWithoutReportInput, PalletUncheckedCreateWithoutReportInput> | PalletCreateWithoutReportInput[] | PalletUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: PalletCreateOrConnectWithoutReportInput | PalletCreateOrConnectWithoutReportInput[]
+    upsert?: PalletUpsertWithWhereUniqueWithoutReportInput | PalletUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: PalletCreateManyReportInputEnvelope
+    set?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+    disconnect?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+    delete?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+    connect?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+    update?: PalletUpdateWithWhereUniqueWithoutReportInput | PalletUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: PalletUpdateManyWithWhereWithoutReportInput | PalletUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: PalletScalarWhereInput | PalletScalarWhereInput[]
+  }
+
+  export type BoxUpdateManyWithoutReportNestedInput = {
+    create?: XOR<BoxCreateWithoutReportInput, BoxUncheckedCreateWithoutReportInput> | BoxCreateWithoutReportInput[] | BoxUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: BoxCreateOrConnectWithoutReportInput | BoxCreateOrConnectWithoutReportInput[]
+    upsert?: BoxUpsertWithWhereUniqueWithoutReportInput | BoxUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: BoxCreateManyReportInputEnvelope
+    set?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    disconnect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    delete?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    connect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    update?: BoxUpdateWithWhereUniqueWithoutReportInput | BoxUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: BoxUpdateManyWithWhereWithoutReportInput | BoxUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: BoxScalarWhereInput | BoxScalarWhereInput[]
+  }
+
   export type CodesUncheckedUpdateManyWithoutReportNestedInput = {
     create?: XOR<CodesCreateWithoutReportInput, CodesUncheckedCreateWithoutReportInput> | CodesCreateWithoutReportInput[] | CodesUncheckedCreateWithoutReportInput[]
     connectOrCreate?: CodesCreateOrConnectWithoutReportInput | CodesCreateOrConnectWithoutReportInput[]
@@ -9836,10 +11361,44 @@ export namespace Prisma {
     deleteMany?: CodesScalarWhereInput | CodesScalarWhereInput[]
   }
 
+  export type PalletUncheckedUpdateManyWithoutReportNestedInput = {
+    create?: XOR<PalletCreateWithoutReportInput, PalletUncheckedCreateWithoutReportInput> | PalletCreateWithoutReportInput[] | PalletUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: PalletCreateOrConnectWithoutReportInput | PalletCreateOrConnectWithoutReportInput[]
+    upsert?: PalletUpsertWithWhereUniqueWithoutReportInput | PalletUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: PalletCreateManyReportInputEnvelope
+    set?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+    disconnect?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+    delete?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+    connect?: PalletWhereUniqueInput | PalletWhereUniqueInput[]
+    update?: PalletUpdateWithWhereUniqueWithoutReportInput | PalletUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: PalletUpdateManyWithWhereWithoutReportInput | PalletUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: PalletScalarWhereInput | PalletScalarWhereInput[]
+  }
+
+  export type BoxUncheckedUpdateManyWithoutReportNestedInput = {
+    create?: XOR<BoxCreateWithoutReportInput, BoxUncheckedCreateWithoutReportInput> | BoxCreateWithoutReportInput[] | BoxUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: BoxCreateOrConnectWithoutReportInput | BoxCreateOrConnectWithoutReportInput[]
+    upsert?: BoxUpsertWithWhereUniqueWithoutReportInput | BoxUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: BoxCreateManyReportInputEnvelope
+    set?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    disconnect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    delete?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    connect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    update?: BoxUpdateWithWhereUniqueWithoutReportInput | BoxUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: BoxUpdateManyWithWhereWithoutReportInput | BoxUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: BoxScalarWhereInput | BoxScalarWhereInput[]
+  }
+
   export type ReportsCreateNestedOneWithoutCodesInput = {
     create?: XOR<ReportsCreateWithoutCodesInput, ReportsUncheckedCreateWithoutCodesInput>
     connectOrCreate?: ReportsCreateOrConnectWithoutCodesInput
     connect?: ReportsWhereUniqueInput
+  }
+
+  export type BoxCreateNestedOneWithoutCodesInput = {
+    create?: XOR<BoxCreateWithoutCodesInput, BoxUncheckedCreateWithoutCodesInput>
+    connectOrCreate?: BoxCreateOrConnectWithoutCodesInput
+    connect?: BoxWhereUniqueInput
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -9848,10 +11407,6 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
-  }
-
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
   }
 
   export type EnumCodeStatusFieldUpdateOperationsInput = {
@@ -9866,188 +11421,208 @@ export namespace Prisma {
     update?: XOR<XOR<ReportsUpdateToOneWithWhereWithoutCodesInput, ReportsUpdateWithoutCodesInput>, ReportsUncheckedUpdateWithoutCodesInput>
   }
 
-  export type ShipmentProductCreateNestedManyWithoutShipmentInput = {
-    create?: XOR<ShipmentProductCreateWithoutShipmentInput, ShipmentProductUncheckedCreateWithoutShipmentInput> | ShipmentProductCreateWithoutShipmentInput[] | ShipmentProductUncheckedCreateWithoutShipmentInput[]
-    connectOrCreate?: ShipmentProductCreateOrConnectWithoutShipmentInput | ShipmentProductCreateOrConnectWithoutShipmentInput[]
-    createMany?: ShipmentProductCreateManyShipmentInputEnvelope
-    connect?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
+  export type BoxUpdateOneWithoutCodesNestedInput = {
+    create?: XOR<BoxCreateWithoutCodesInput, BoxUncheckedCreateWithoutCodesInput>
+    connectOrCreate?: BoxCreateOrConnectWithoutCodesInput
+    upsert?: BoxUpsertWithoutCodesInput
+    disconnect?: BoxWhereInput | boolean
+    delete?: BoxWhereInput | boolean
+    connect?: BoxWhereUniqueInput
+    update?: XOR<XOR<BoxUpdateToOneWithWhereWithoutCodesInput, BoxUpdateWithoutCodesInput>, BoxUncheckedUpdateWithoutCodesInput>
   }
 
-  export type ShipmentLabelCreateNestedManyWithoutShipmentInput = {
-    create?: XOR<ShipmentLabelCreateWithoutShipmentInput, ShipmentLabelUncheckedCreateWithoutShipmentInput> | ShipmentLabelCreateWithoutShipmentInput[] | ShipmentLabelUncheckedCreateWithoutShipmentInput[]
-    connectOrCreate?: ShipmentLabelCreateOrConnectWithoutShipmentInput | ShipmentLabelCreateOrConnectWithoutShipmentInput[]
-    createMany?: ShipmentLabelCreateManyShipmentInputEnvelope
-    connect?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
+  export type ReportsCreateNestedOneWithoutPalletsInput = {
+    create?: XOR<ReportsCreateWithoutPalletsInput, ReportsUncheckedCreateWithoutPalletsInput>
+    connectOrCreate?: ReportsCreateOrConnectWithoutPalletsInput
+    connect?: ReportsWhereUniqueInput
   }
 
-  export type ShipmentProductUncheckedCreateNestedManyWithoutShipmentInput = {
-    create?: XOR<ShipmentProductCreateWithoutShipmentInput, ShipmentProductUncheckedCreateWithoutShipmentInput> | ShipmentProductCreateWithoutShipmentInput[] | ShipmentProductUncheckedCreateWithoutShipmentInput[]
-    connectOrCreate?: ShipmentProductCreateOrConnectWithoutShipmentInput | ShipmentProductCreateOrConnectWithoutShipmentInput[]
-    createMany?: ShipmentProductCreateManyShipmentInputEnvelope
-    connect?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
+  export type BoxCreateNestedManyWithoutPalletInput = {
+    create?: XOR<BoxCreateWithoutPalletInput, BoxUncheckedCreateWithoutPalletInput> | BoxCreateWithoutPalletInput[] | BoxUncheckedCreateWithoutPalletInput[]
+    connectOrCreate?: BoxCreateOrConnectWithoutPalletInput | BoxCreateOrConnectWithoutPalletInput[]
+    createMany?: BoxCreateManyPalletInputEnvelope
+    connect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
   }
 
-  export type ShipmentLabelUncheckedCreateNestedManyWithoutShipmentInput = {
-    create?: XOR<ShipmentLabelCreateWithoutShipmentInput, ShipmentLabelUncheckedCreateWithoutShipmentInput> | ShipmentLabelCreateWithoutShipmentInput[] | ShipmentLabelUncheckedCreateWithoutShipmentInput[]
-    connectOrCreate?: ShipmentLabelCreateOrConnectWithoutShipmentInput | ShipmentLabelCreateOrConnectWithoutShipmentInput[]
-    createMany?: ShipmentLabelCreateManyShipmentInputEnvelope
-    connect?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
+  export type BoxUncheckedCreateNestedManyWithoutPalletInput = {
+    create?: XOR<BoxCreateWithoutPalletInput, BoxUncheckedCreateWithoutPalletInput> | BoxCreateWithoutPalletInput[] | BoxUncheckedCreateWithoutPalletInput[]
+    connectOrCreate?: BoxCreateOrConnectWithoutPalletInput | BoxCreateOrConnectWithoutPalletInput[]
+    createMany?: BoxCreateManyPalletInputEnvelope
+    connect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type EnumPalletStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PalletStatus
   }
 
-  export type ShipmentProductUpdateManyWithoutShipmentNestedInput = {
-    create?: XOR<ShipmentProductCreateWithoutShipmentInput, ShipmentProductUncheckedCreateWithoutShipmentInput> | ShipmentProductCreateWithoutShipmentInput[] | ShipmentProductUncheckedCreateWithoutShipmentInput[]
-    connectOrCreate?: ShipmentProductCreateOrConnectWithoutShipmentInput | ShipmentProductCreateOrConnectWithoutShipmentInput[]
-    upsert?: ShipmentProductUpsertWithWhereUniqueWithoutShipmentInput | ShipmentProductUpsertWithWhereUniqueWithoutShipmentInput[]
-    createMany?: ShipmentProductCreateManyShipmentInputEnvelope
-    set?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
-    disconnect?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
-    delete?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
-    connect?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
-    update?: ShipmentProductUpdateWithWhereUniqueWithoutShipmentInput | ShipmentProductUpdateWithWhereUniqueWithoutShipmentInput[]
-    updateMany?: ShipmentProductUpdateManyWithWhereWithoutShipmentInput | ShipmentProductUpdateManyWithWhereWithoutShipmentInput[]
-    deleteMany?: ShipmentProductScalarWhereInput | ShipmentProductScalarWhereInput[]
+  export type ReportsUpdateOneRequiredWithoutPalletsNestedInput = {
+    create?: XOR<ReportsCreateWithoutPalletsInput, ReportsUncheckedCreateWithoutPalletsInput>
+    connectOrCreate?: ReportsCreateOrConnectWithoutPalletsInput
+    upsert?: ReportsUpsertWithoutPalletsInput
+    connect?: ReportsWhereUniqueInput
+    update?: XOR<XOR<ReportsUpdateToOneWithWhereWithoutPalletsInput, ReportsUpdateWithoutPalletsInput>, ReportsUncheckedUpdateWithoutPalletsInput>
   }
 
-  export type ShipmentLabelUpdateManyWithoutShipmentNestedInput = {
-    create?: XOR<ShipmentLabelCreateWithoutShipmentInput, ShipmentLabelUncheckedCreateWithoutShipmentInput> | ShipmentLabelCreateWithoutShipmentInput[] | ShipmentLabelUncheckedCreateWithoutShipmentInput[]
-    connectOrCreate?: ShipmentLabelCreateOrConnectWithoutShipmentInput | ShipmentLabelCreateOrConnectWithoutShipmentInput[]
-    upsert?: ShipmentLabelUpsertWithWhereUniqueWithoutShipmentInput | ShipmentLabelUpsertWithWhereUniqueWithoutShipmentInput[]
-    createMany?: ShipmentLabelCreateManyShipmentInputEnvelope
-    set?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
-    disconnect?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
-    delete?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
-    connect?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
-    update?: ShipmentLabelUpdateWithWhereUniqueWithoutShipmentInput | ShipmentLabelUpdateWithWhereUniqueWithoutShipmentInput[]
-    updateMany?: ShipmentLabelUpdateManyWithWhereWithoutShipmentInput | ShipmentLabelUpdateManyWithWhereWithoutShipmentInput[]
-    deleteMany?: ShipmentLabelScalarWhereInput | ShipmentLabelScalarWhereInput[]
+  export type BoxUpdateManyWithoutPalletNestedInput = {
+    create?: XOR<BoxCreateWithoutPalletInput, BoxUncheckedCreateWithoutPalletInput> | BoxCreateWithoutPalletInput[] | BoxUncheckedCreateWithoutPalletInput[]
+    connectOrCreate?: BoxCreateOrConnectWithoutPalletInput | BoxCreateOrConnectWithoutPalletInput[]
+    upsert?: BoxUpsertWithWhereUniqueWithoutPalletInput | BoxUpsertWithWhereUniqueWithoutPalletInput[]
+    createMany?: BoxCreateManyPalletInputEnvelope
+    set?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    disconnect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    delete?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    connect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    update?: BoxUpdateWithWhereUniqueWithoutPalletInput | BoxUpdateWithWhereUniqueWithoutPalletInput[]
+    updateMany?: BoxUpdateManyWithWhereWithoutPalletInput | BoxUpdateManyWithWhereWithoutPalletInput[]
+    deleteMany?: BoxScalarWhereInput | BoxScalarWhereInput[]
   }
 
-  export type ShipmentProductUncheckedUpdateManyWithoutShipmentNestedInput = {
-    create?: XOR<ShipmentProductCreateWithoutShipmentInput, ShipmentProductUncheckedCreateWithoutShipmentInput> | ShipmentProductCreateWithoutShipmentInput[] | ShipmentProductUncheckedCreateWithoutShipmentInput[]
-    connectOrCreate?: ShipmentProductCreateOrConnectWithoutShipmentInput | ShipmentProductCreateOrConnectWithoutShipmentInput[]
-    upsert?: ShipmentProductUpsertWithWhereUniqueWithoutShipmentInput | ShipmentProductUpsertWithWhereUniqueWithoutShipmentInput[]
-    createMany?: ShipmentProductCreateManyShipmentInputEnvelope
-    set?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
-    disconnect?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
-    delete?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
-    connect?: ShipmentProductWhereUniqueInput | ShipmentProductWhereUniqueInput[]
-    update?: ShipmentProductUpdateWithWhereUniqueWithoutShipmentInput | ShipmentProductUpdateWithWhereUniqueWithoutShipmentInput[]
-    updateMany?: ShipmentProductUpdateManyWithWhereWithoutShipmentInput | ShipmentProductUpdateManyWithWhereWithoutShipmentInput[]
-    deleteMany?: ShipmentProductScalarWhereInput | ShipmentProductScalarWhereInput[]
+  export type BoxUncheckedUpdateManyWithoutPalletNestedInput = {
+    create?: XOR<BoxCreateWithoutPalletInput, BoxUncheckedCreateWithoutPalletInput> | BoxCreateWithoutPalletInput[] | BoxUncheckedCreateWithoutPalletInput[]
+    connectOrCreate?: BoxCreateOrConnectWithoutPalletInput | BoxCreateOrConnectWithoutPalletInput[]
+    upsert?: BoxUpsertWithWhereUniqueWithoutPalletInput | BoxUpsertWithWhereUniqueWithoutPalletInput[]
+    createMany?: BoxCreateManyPalletInputEnvelope
+    set?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    disconnect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    delete?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    connect?: BoxWhereUniqueInput | BoxWhereUniqueInput[]
+    update?: BoxUpdateWithWhereUniqueWithoutPalletInput | BoxUpdateWithWhereUniqueWithoutPalletInput[]
+    updateMany?: BoxUpdateManyWithWhereWithoutPalletInput | BoxUpdateManyWithWhereWithoutPalletInput[]
+    deleteMany?: BoxScalarWhereInput | BoxScalarWhereInput[]
   }
 
-  export type ShipmentLabelUncheckedUpdateManyWithoutShipmentNestedInput = {
-    create?: XOR<ShipmentLabelCreateWithoutShipmentInput, ShipmentLabelUncheckedCreateWithoutShipmentInput> | ShipmentLabelCreateWithoutShipmentInput[] | ShipmentLabelUncheckedCreateWithoutShipmentInput[]
-    connectOrCreate?: ShipmentLabelCreateOrConnectWithoutShipmentInput | ShipmentLabelCreateOrConnectWithoutShipmentInput[]
-    upsert?: ShipmentLabelUpsertWithWhereUniqueWithoutShipmentInput | ShipmentLabelUpsertWithWhereUniqueWithoutShipmentInput[]
-    createMany?: ShipmentLabelCreateManyShipmentInputEnvelope
-    set?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
-    disconnect?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
-    delete?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
-    connect?: ShipmentLabelWhereUniqueInput | ShipmentLabelWhereUniqueInput[]
-    update?: ShipmentLabelUpdateWithWhereUniqueWithoutShipmentInput | ShipmentLabelUpdateWithWhereUniqueWithoutShipmentInput[]
-    updateMany?: ShipmentLabelUpdateManyWithWhereWithoutShipmentInput | ShipmentLabelUpdateManyWithWhereWithoutShipmentInput[]
-    deleteMany?: ShipmentLabelScalarWhereInput | ShipmentLabelScalarWhereInput[]
+  export type ReportsCreateNestedOneWithoutBoxesInput = {
+    create?: XOR<ReportsCreateWithoutBoxesInput, ReportsUncheckedCreateWithoutBoxesInput>
+    connectOrCreate?: ReportsCreateOrConnectWithoutBoxesInput
+    connect?: ReportsWhereUniqueInput
   }
 
-  export type CertificateCreateNestedManyWithoutProductInput = {
-    create?: XOR<CertificateCreateWithoutProductInput, CertificateUncheckedCreateWithoutProductInput> | CertificateCreateWithoutProductInput[] | CertificateUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: CertificateCreateOrConnectWithoutProductInput | CertificateCreateOrConnectWithoutProductInput[]
-    createMany?: CertificateCreateManyProductInputEnvelope
-    connect?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
+  export type PalletCreateNestedOneWithoutBoxesInput = {
+    create?: XOR<PalletCreateWithoutBoxesInput, PalletUncheckedCreateWithoutBoxesInput>
+    connectOrCreate?: PalletCreateOrConnectWithoutBoxesInput
+    connect?: PalletWhereUniqueInput
   }
 
-  export type ShipmentTaskCreateNestedOneWithoutProductsInput = {
-    create?: XOR<ShipmentTaskCreateWithoutProductsInput, ShipmentTaskUncheckedCreateWithoutProductsInput>
-    connectOrCreate?: ShipmentTaskCreateOrConnectWithoutProductsInput
-    connect?: ShipmentTaskWhereUniqueInput
+  export type CodesCreateNestedManyWithoutBoxInput = {
+    create?: XOR<CodesCreateWithoutBoxInput, CodesUncheckedCreateWithoutBoxInput> | CodesCreateWithoutBoxInput[] | CodesUncheckedCreateWithoutBoxInput[]
+    connectOrCreate?: CodesCreateOrConnectWithoutBoxInput | CodesCreateOrConnectWithoutBoxInput[]
+    createMany?: CodesCreateManyBoxInputEnvelope
+    connect?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
   }
 
-  export type CertificateUncheckedCreateNestedManyWithoutProductInput = {
-    create?: XOR<CertificateCreateWithoutProductInput, CertificateUncheckedCreateWithoutProductInput> | CertificateCreateWithoutProductInput[] | CertificateUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: CertificateCreateOrConnectWithoutProductInput | CertificateCreateOrConnectWithoutProductInput[]
-    createMany?: CertificateCreateManyProductInputEnvelope
-    connect?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
+  export type CodesUncheckedCreateNestedManyWithoutBoxInput = {
+    create?: XOR<CodesCreateWithoutBoxInput, CodesUncheckedCreateWithoutBoxInput> | CodesCreateWithoutBoxInput[] | CodesUncheckedCreateWithoutBoxInput[]
+    connectOrCreate?: CodesCreateOrConnectWithoutBoxInput | CodesCreateOrConnectWithoutBoxInput[]
+    createMany?: CodesCreateManyBoxInputEnvelope
+    connect?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
   }
 
-  export type FloatFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type EnumBoxStatusFieldUpdateOperationsInput = {
+    set?: $Enums.BoxStatus
   }
 
-  export type CertificateUpdateManyWithoutProductNestedInput = {
-    create?: XOR<CertificateCreateWithoutProductInput, CertificateUncheckedCreateWithoutProductInput> | CertificateCreateWithoutProductInput[] | CertificateUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: CertificateCreateOrConnectWithoutProductInput | CertificateCreateOrConnectWithoutProductInput[]
-    upsert?: CertificateUpsertWithWhereUniqueWithoutProductInput | CertificateUpsertWithWhereUniqueWithoutProductInput[]
-    createMany?: CertificateCreateManyProductInputEnvelope
-    set?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
-    disconnect?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
-    delete?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
-    connect?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
-    update?: CertificateUpdateWithWhereUniqueWithoutProductInput | CertificateUpdateWithWhereUniqueWithoutProductInput[]
-    updateMany?: CertificateUpdateManyWithWhereWithoutProductInput | CertificateUpdateManyWithWhereWithoutProductInput[]
-    deleteMany?: CertificateScalarWhereInput | CertificateScalarWhereInput[]
+  export type ReportsUpdateOneRequiredWithoutBoxesNestedInput = {
+    create?: XOR<ReportsCreateWithoutBoxesInput, ReportsUncheckedCreateWithoutBoxesInput>
+    connectOrCreate?: ReportsCreateOrConnectWithoutBoxesInput
+    upsert?: ReportsUpsertWithoutBoxesInput
+    connect?: ReportsWhereUniqueInput
+    update?: XOR<XOR<ReportsUpdateToOneWithWhereWithoutBoxesInput, ReportsUpdateWithoutBoxesInput>, ReportsUncheckedUpdateWithoutBoxesInput>
   }
 
-  export type ShipmentTaskUpdateOneRequiredWithoutProductsNestedInput = {
-    create?: XOR<ShipmentTaskCreateWithoutProductsInput, ShipmentTaskUncheckedCreateWithoutProductsInput>
-    connectOrCreate?: ShipmentTaskCreateOrConnectWithoutProductsInput
-    upsert?: ShipmentTaskUpsertWithoutProductsInput
-    connect?: ShipmentTaskWhereUniqueInput
-    update?: XOR<XOR<ShipmentTaskUpdateToOneWithWhereWithoutProductsInput, ShipmentTaskUpdateWithoutProductsInput>, ShipmentTaskUncheckedUpdateWithoutProductsInput>
+  export type PalletUpdateOneWithoutBoxesNestedInput = {
+    create?: XOR<PalletCreateWithoutBoxesInput, PalletUncheckedCreateWithoutBoxesInput>
+    connectOrCreate?: PalletCreateOrConnectWithoutBoxesInput
+    upsert?: PalletUpsertWithoutBoxesInput
+    disconnect?: PalletWhereInput | boolean
+    delete?: PalletWhereInput | boolean
+    connect?: PalletWhereUniqueInput
+    update?: XOR<XOR<PalletUpdateToOneWithWhereWithoutBoxesInput, PalletUpdateWithoutBoxesInput>, PalletUncheckedUpdateWithoutBoxesInput>
   }
 
-  export type CertificateUncheckedUpdateManyWithoutProductNestedInput = {
-    create?: XOR<CertificateCreateWithoutProductInput, CertificateUncheckedCreateWithoutProductInput> | CertificateCreateWithoutProductInput[] | CertificateUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: CertificateCreateOrConnectWithoutProductInput | CertificateCreateOrConnectWithoutProductInput[]
-    upsert?: CertificateUpsertWithWhereUniqueWithoutProductInput | CertificateUpsertWithWhereUniqueWithoutProductInput[]
-    createMany?: CertificateCreateManyProductInputEnvelope
-    set?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
-    disconnect?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
-    delete?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
-    connect?: CertificateWhereUniqueInput | CertificateWhereUniqueInput[]
-    update?: CertificateUpdateWithWhereUniqueWithoutProductInput | CertificateUpdateWithWhereUniqueWithoutProductInput[]
-    updateMany?: CertificateUpdateManyWithWhereWithoutProductInput | CertificateUpdateManyWithWhereWithoutProductInput[]
-    deleteMany?: CertificateScalarWhereInput | CertificateScalarWhereInput[]
+  export type CodesUpdateManyWithoutBoxNestedInput = {
+    create?: XOR<CodesCreateWithoutBoxInput, CodesUncheckedCreateWithoutBoxInput> | CodesCreateWithoutBoxInput[] | CodesUncheckedCreateWithoutBoxInput[]
+    connectOrCreate?: CodesCreateOrConnectWithoutBoxInput | CodesCreateOrConnectWithoutBoxInput[]
+    upsert?: CodesUpsertWithWhereUniqueWithoutBoxInput | CodesUpsertWithWhereUniqueWithoutBoxInput[]
+    createMany?: CodesCreateManyBoxInputEnvelope
+    set?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
+    disconnect?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
+    delete?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
+    connect?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
+    update?: CodesUpdateWithWhereUniqueWithoutBoxInput | CodesUpdateWithWhereUniqueWithoutBoxInput[]
+    updateMany?: CodesUpdateManyWithWhereWithoutBoxInput | CodesUpdateManyWithWhereWithoutBoxInput[]
+    deleteMany?: CodesScalarWhereInput | CodesScalarWhereInput[]
   }
 
-  export type ShipmentProductCreateNestedOneWithoutCertificatesInput = {
-    create?: XOR<ShipmentProductCreateWithoutCertificatesInput, ShipmentProductUncheckedCreateWithoutCertificatesInput>
-    connectOrCreate?: ShipmentProductCreateOrConnectWithoutCertificatesInput
-    connect?: ShipmentProductWhereUniqueInput
+  export type CodesUncheckedUpdateManyWithoutBoxNestedInput = {
+    create?: XOR<CodesCreateWithoutBoxInput, CodesUncheckedCreateWithoutBoxInput> | CodesCreateWithoutBoxInput[] | CodesUncheckedCreateWithoutBoxInput[]
+    connectOrCreate?: CodesCreateOrConnectWithoutBoxInput | CodesCreateOrConnectWithoutBoxInput[]
+    upsert?: CodesUpsertWithWhereUniqueWithoutBoxInput | CodesUpsertWithWhereUniqueWithoutBoxInput[]
+    createMany?: CodesCreateManyBoxInputEnvelope
+    set?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
+    disconnect?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
+    delete?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
+    connect?: CodesWhereUniqueInput | CodesWhereUniqueInput[]
+    update?: CodesUpdateWithWhereUniqueWithoutBoxInput | CodesUpdateWithWhereUniqueWithoutBoxInput[]
+    updateMany?: CodesUpdateManyWithWhereWithoutBoxInput | CodesUpdateManyWithWhereWithoutBoxInput[]
+    deleteMany?: CodesScalarWhereInput | CodesScalarWhereInput[]
   }
 
-  export type ShipmentProductUpdateOneRequiredWithoutCertificatesNestedInput = {
-    create?: XOR<ShipmentProductCreateWithoutCertificatesInput, ShipmentProductUncheckedCreateWithoutCertificatesInput>
-    connectOrCreate?: ShipmentProductCreateOrConnectWithoutCertificatesInput
-    upsert?: ShipmentProductUpsertWithoutCertificatesInput
-    connect?: ShipmentProductWhereUniqueInput
-    update?: XOR<XOR<ShipmentProductUpdateToOneWithWhereWithoutCertificatesInput, ShipmentProductUpdateWithoutCertificatesInput>, ShipmentProductUncheckedUpdateWithoutCertificatesInput>
+  export type NomenclatureCreateNestedManyWithoutContractorInput = {
+    create?: XOR<NomenclatureCreateWithoutContractorInput, NomenclatureUncheckedCreateWithoutContractorInput> | NomenclatureCreateWithoutContractorInput[] | NomenclatureUncheckedCreateWithoutContractorInput[]
+    connectOrCreate?: NomenclatureCreateOrConnectWithoutContractorInput | NomenclatureCreateOrConnectWithoutContractorInput[]
+    createMany?: NomenclatureCreateManyContractorInputEnvelope
+    connect?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
   }
 
-  export type ShipmentTaskCreateNestedOneWithoutLabelsInput = {
-    create?: XOR<ShipmentTaskCreateWithoutLabelsInput, ShipmentTaskUncheckedCreateWithoutLabelsInput>
-    connectOrCreate?: ShipmentTaskCreateOrConnectWithoutLabelsInput
-    connect?: ShipmentTaskWhereUniqueInput
+  export type NomenclatureUncheckedCreateNestedManyWithoutContractorInput = {
+    create?: XOR<NomenclatureCreateWithoutContractorInput, NomenclatureUncheckedCreateWithoutContractorInput> | NomenclatureCreateWithoutContractorInput[] | NomenclatureUncheckedCreateWithoutContractorInput[]
+    connectOrCreate?: NomenclatureCreateOrConnectWithoutContractorInput | NomenclatureCreateOrConnectWithoutContractorInput[]
+    createMany?: NomenclatureCreateManyContractorInputEnvelope
+    connect?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
   }
 
-  export type ShipmentTaskUpdateOneRequiredWithoutLabelsNestedInput = {
-    create?: XOR<ShipmentTaskCreateWithoutLabelsInput, ShipmentTaskUncheckedCreateWithoutLabelsInput>
-    connectOrCreate?: ShipmentTaskCreateOrConnectWithoutLabelsInput
-    upsert?: ShipmentTaskUpsertWithoutLabelsInput
-    connect?: ShipmentTaskWhereUniqueInput
-    update?: XOR<XOR<ShipmentTaskUpdateToOneWithWhereWithoutLabelsInput, ShipmentTaskUpdateWithoutLabelsInput>, ShipmentTaskUncheckedUpdateWithoutLabelsInput>
+  export type NomenclatureUpdateManyWithoutContractorNestedInput = {
+    create?: XOR<NomenclatureCreateWithoutContractorInput, NomenclatureUncheckedCreateWithoutContractorInput> | NomenclatureCreateWithoutContractorInput[] | NomenclatureUncheckedCreateWithoutContractorInput[]
+    connectOrCreate?: NomenclatureCreateOrConnectWithoutContractorInput | NomenclatureCreateOrConnectWithoutContractorInput[]
+    upsert?: NomenclatureUpsertWithWhereUniqueWithoutContractorInput | NomenclatureUpsertWithWhereUniqueWithoutContractorInput[]
+    createMany?: NomenclatureCreateManyContractorInputEnvelope
+    set?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
+    disconnect?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
+    delete?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
+    connect?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
+    update?: NomenclatureUpdateWithWhereUniqueWithoutContractorInput | NomenclatureUpdateWithWhereUniqueWithoutContractorInput[]
+    updateMany?: NomenclatureUpdateManyWithWhereWithoutContractorInput | NomenclatureUpdateManyWithWhereWithoutContractorInput[]
+    deleteMany?: NomenclatureScalarWhereInput | NomenclatureScalarWhereInput[]
+  }
+
+  export type NomenclatureUncheckedUpdateManyWithoutContractorNestedInput = {
+    create?: XOR<NomenclatureCreateWithoutContractorInput, NomenclatureUncheckedCreateWithoutContractorInput> | NomenclatureCreateWithoutContractorInput[] | NomenclatureUncheckedCreateWithoutContractorInput[]
+    connectOrCreate?: NomenclatureCreateOrConnectWithoutContractorInput | NomenclatureCreateOrConnectWithoutContractorInput[]
+    upsert?: NomenclatureUpsertWithWhereUniqueWithoutContractorInput | NomenclatureUpsertWithWhereUniqueWithoutContractorInput[]
+    createMany?: NomenclatureCreateManyContractorInputEnvelope
+    set?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
+    disconnect?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
+    delete?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
+    connect?: NomenclatureWhereUniqueInput | NomenclatureWhereUniqueInput[]
+    update?: NomenclatureUpdateWithWhereUniqueWithoutContractorInput | NomenclatureUpdateWithWhereUniqueWithoutContractorInput[]
+    updateMany?: NomenclatureUpdateManyWithWhereWithoutContractorInput | NomenclatureUpdateManyWithWhereWithoutContractorInput[]
+    deleteMany?: NomenclatureScalarWhereInput | NomenclatureScalarWhereInput[]
+  }
+
+  export type ContractorCreateNestedOneWithoutNomenclaturesInput = {
+    create?: XOR<ContractorCreateWithoutNomenclaturesInput, ContractorUncheckedCreateWithoutNomenclaturesInput>
+    connectOrCreate?: ContractorCreateOrConnectWithoutNomenclaturesInput
+    connect?: ContractorWhereUniqueInput
+  }
+
+  export type ContractorUpdateOneWithoutNomenclaturesNestedInput = {
+    create?: XOR<ContractorCreateWithoutNomenclaturesInput, ContractorUncheckedCreateWithoutNomenclaturesInput>
+    connectOrCreate?: ContractorCreateOrConnectWithoutNomenclaturesInput
+    upsert?: ContractorUpsertWithoutNomenclaturesInput
+    disconnect?: ContractorWhereInput | boolean
+    delete?: ContractorWhereInput | boolean
+    connect?: ContractorWhereUniqueInput
+    update?: XOR<XOR<ContractorUpdateToOneWithWhereWithoutNomenclaturesInput, ContractorUpdateWithoutNomenclaturesInput>, ContractorUncheckedUpdateWithoutNomenclaturesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -10064,6 +11639,27 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedEnumReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -10073,13 +11669,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
-  }
-
-  export type NestedEnumReportStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -10110,28 +11699,21 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type NestedEnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumReportStatusFilter<$PrismaModel>
-    _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type NestedIntNullableFilter<$PrismaModel = never> = {
@@ -10145,18 +11727,28 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  export type NestedEnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type NestedEnumCodeStatusFilter<$PrismaModel = never> = {
@@ -10193,23 +11785,6 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
   export type NestedEnumCodeStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.CodeStatus | EnumCodeStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CodeStatus[] | ListEnumCodeStatusFieldRefInput<$PrismaModel>
@@ -10220,69 +11795,62 @@ export namespace Prisma {
     _max?: NestedEnumCodeStatusFilter<$PrismaModel>
   }
 
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
+  export type NestedEnumPalletStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PalletStatus | EnumPalletStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PalletStatus[] | ListEnumPalletStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PalletStatus[] | ListEnumPalletStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPalletStatusFilter<$PrismaModel> | $Enums.PalletStatus
   }
 
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
+  export type NestedEnumPalletStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PalletStatus | EnumPalletStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PalletStatus[] | ListEnumPalletStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PalletStatus[] | ListEnumPalletStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPalletStatusWithAggregatesFilter<$PrismaModel> | $Enums.PalletStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPalletStatusFilter<$PrismaModel>
+    _max?: NestedEnumPalletStatusFilter<$PrismaModel>
   }
 
-  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+  export type NestedEnumBoxStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.BoxStatus | EnumBoxStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BoxStatus[] | ListEnumBoxStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BoxStatus[] | ListEnumBoxStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBoxStatusFilter<$PrismaModel> | $Enums.BoxStatus
+  }
+
+  export type NestedEnumBoxStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BoxStatus | EnumBoxStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BoxStatus[] | ListEnumBoxStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BoxStatus[] | ListEnumBoxStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBoxStatusWithAggregatesFilter<$PrismaModel> | $Enums.BoxStatus
     _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedEnumBoxStatusFilter<$PrismaModel>
+    _max?: NestedEnumBoxStatusFilter<$PrismaModel>
   }
 
   export type CodesCreateWithoutReportInput = {
     id?: string
     code: string
-    gtin: string
+    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
     palletLabel?: string | null
     status?: $Enums.CodeStatus
+    box?: BoxCreateNestedOneWithoutCodesInput
   }
 
   export type CodesUncheckedCreateWithoutReportInput = {
     id?: string
     code: string
-    gtin: string
+    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
     palletLabel?: string | null
     status?: $Enums.CodeStatus
+    boxId?: string | null
   }
 
   export type CodesCreateOrConnectWithoutReportInput = {
@@ -10292,6 +11860,68 @@ export namespace Prisma {
 
   export type CodesCreateManyReportInputEnvelope = {
     data: CodesCreateManyReportInput | CodesCreateManyReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PalletCreateWithoutReportInput = {
+    id?: string
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.PalletStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    boxes?: BoxCreateNestedManyWithoutPalletInput
+  }
+
+  export type PalletUncheckedCreateWithoutReportInput = {
+    id?: string
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.PalletStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    boxes?: BoxUncheckedCreateNestedManyWithoutPalletInput
+  }
+
+  export type PalletCreateOrConnectWithoutReportInput = {
+    where: PalletWhereUniqueInput
+    create: XOR<PalletCreateWithoutReportInput, PalletUncheckedCreateWithoutReportInput>
+  }
+
+  export type PalletCreateManyReportInputEnvelope = {
+    data: PalletCreateManyReportInput | PalletCreateManyReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BoxCreateWithoutReportInput = {
+    id?: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pallet?: PalletCreateNestedOneWithoutBoxesInput
+    codes?: CodesCreateNestedManyWithoutBoxInput
+  }
+
+  export type BoxUncheckedCreateWithoutReportInput = {
+    id?: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    palletId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: CodesUncheckedCreateNestedManyWithoutBoxInput
+  }
+
+  export type BoxCreateOrConnectWithoutReportInput = {
+    where: BoxWhereUniqueInput
+    create: XOR<BoxCreateWithoutReportInput, BoxUncheckedCreateWithoutReportInput>
+  }
+
+  export type BoxCreateManyReportInputEnvelope = {
+    data: BoxCreateManyReportInput | BoxCreateManyReportInput[]
     skipDuplicates?: boolean
   }
 
@@ -10317,48 +11947,175 @@ export namespace Prisma {
     NOT?: CodesScalarWhereInput | CodesScalarWhereInput[]
     id?: StringFilter<"Codes"> | string
     code?: StringFilter<"Codes"> | string
-    gtin?: StringFilter<"Codes"> | string
+    akciz?: StringFilter<"Codes"> | string
     boxNumber?: IntNullableFilter<"Codes"> | number | null
     boxLabel?: StringNullableFilter<"Codes"> | string | null
     palletNumber?: IntNullableFilter<"Codes"> | number | null
     palletLabel?: StringNullableFilter<"Codes"> | string | null
     status?: EnumCodeStatusFilter<"Codes"> | $Enums.CodeStatus
     reportId?: StringFilter<"Codes"> | string
+    boxId?: StringNullableFilter<"Codes"> | string | null
+  }
+
+  export type PalletUpsertWithWhereUniqueWithoutReportInput = {
+    where: PalletWhereUniqueInput
+    update: XOR<PalletUpdateWithoutReportInput, PalletUncheckedUpdateWithoutReportInput>
+    create: XOR<PalletCreateWithoutReportInput, PalletUncheckedCreateWithoutReportInput>
+  }
+
+  export type PalletUpdateWithWhereUniqueWithoutReportInput = {
+    where: PalletWhereUniqueInput
+    data: XOR<PalletUpdateWithoutReportInput, PalletUncheckedUpdateWithoutReportInput>
+  }
+
+  export type PalletUpdateManyWithWhereWithoutReportInput = {
+    where: PalletScalarWhereInput
+    data: XOR<PalletUpdateManyMutationInput, PalletUncheckedUpdateManyWithoutReportInput>
+  }
+
+  export type PalletScalarWhereInput = {
+    AND?: PalletScalarWhereInput | PalletScalarWhereInput[]
+    OR?: PalletScalarWhereInput[]
+    NOT?: PalletScalarWhereInput | PalletScalarWhereInput[]
+    id?: StringFilter<"Pallet"> | string
+    palletNumber?: IntNullableFilter<"Pallet"> | number | null
+    palletLabel?: StringNullableFilter<"Pallet"> | string | null
+    status?: EnumPalletStatusFilter<"Pallet"> | $Enums.PalletStatus
+    reportId?: StringFilter<"Pallet"> | string
+    createdAt?: DateTimeFilter<"Pallet"> | Date | string
+    updatedAt?: DateTimeFilter<"Pallet"> | Date | string
+  }
+
+  export type BoxUpsertWithWhereUniqueWithoutReportInput = {
+    where: BoxWhereUniqueInput
+    update: XOR<BoxUpdateWithoutReportInput, BoxUncheckedUpdateWithoutReportInput>
+    create: XOR<BoxCreateWithoutReportInput, BoxUncheckedCreateWithoutReportInput>
+  }
+
+  export type BoxUpdateWithWhereUniqueWithoutReportInput = {
+    where: BoxWhereUniqueInput
+    data: XOR<BoxUpdateWithoutReportInput, BoxUncheckedUpdateWithoutReportInput>
+  }
+
+  export type BoxUpdateManyWithWhereWithoutReportInput = {
+    where: BoxScalarWhereInput
+    data: XOR<BoxUpdateManyMutationInput, BoxUncheckedUpdateManyWithoutReportInput>
+  }
+
+  export type BoxScalarWhereInput = {
+    AND?: BoxScalarWhereInput | BoxScalarWhereInput[]
+    OR?: BoxScalarWhereInput[]
+    NOT?: BoxScalarWhereInput | BoxScalarWhereInput[]
+    id?: StringFilter<"Box"> | string
+    boxNumber?: IntNullableFilter<"Box"> | number | null
+    boxLabel?: StringNullableFilter<"Box"> | string | null
+    status?: EnumBoxStatusFilter<"Box"> | $Enums.BoxStatus
+    reportId?: StringFilter<"Box"> | string
+    palletId?: StringNullableFilter<"Box"> | string | null
+    createdAt?: DateTimeFilter<"Box"> | Date | string
+    updatedAt?: DateTimeFilter<"Box"> | Date | string
   }
 
   export type ReportsCreateWithoutCodesInput = {
     id?: string
-    startDate: Date | string
-    endDate: Date | string
-    gtin: string
-    manufactureDate: string
-    bbd: string
-    batch: string
-    name: string
-    description: string
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
     status?: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    pallets?: PalletCreateNestedManyWithoutReportInput
+    boxes?: BoxCreateNestedManyWithoutReportInput
   }
 
   export type ReportsUncheckedCreateWithoutCodesInput = {
     id?: string
-    startDate: Date | string
-    endDate: Date | string
-    gtin: string
-    manufactureDate: string
-    bbd: string
-    batch: string
-    name: string
-    description: string
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
     status?: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    pallets?: PalletUncheckedCreateNestedManyWithoutReportInput
+    boxes?: BoxUncheckedCreateNestedManyWithoutReportInput
   }
 
   export type ReportsCreateOrConnectWithoutCodesInput = {
     where: ReportsWhereUniqueInput
     create: XOR<ReportsCreateWithoutCodesInput, ReportsUncheckedCreateWithoutCodesInput>
+  }
+
+  export type BoxCreateWithoutCodesInput = {
+    id?: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    report: ReportsCreateNestedOneWithoutBoxesInput
+    pallet?: PalletCreateNestedOneWithoutBoxesInput
+  }
+
+  export type BoxUncheckedCreateWithoutCodesInput = {
+    id?: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    reportId: string
+    palletId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BoxCreateOrConnectWithoutCodesInput = {
+    where: BoxWhereUniqueInput
+    create: XOR<BoxCreateWithoutCodesInput, BoxUncheckedCreateWithoutCodesInput>
   }
 
   export type ReportsUpsertWithoutCodesInput = {
@@ -10374,514 +12131,1048 @@ export namespace Prisma {
 
   export type ReportsUpdateWithoutCodesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    manufactureDate?: StringFieldUpdateOperationsInput | string
-    bbd?: StringFieldUpdateOperationsInput | string
-    batch?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pallets?: PalletUpdateManyWithoutReportNestedInput
+    boxes?: BoxUpdateManyWithoutReportNestedInput
   }
 
   export type ReportsUncheckedUpdateWithoutCodesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    manufactureDate?: StringFieldUpdateOperationsInput | string
-    bbd?: StringFieldUpdateOperationsInput | string
-    batch?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pallets?: PalletUncheckedUpdateManyWithoutReportNestedInput
+    boxes?: BoxUncheckedUpdateManyWithoutReportNestedInput
   }
 
-  export type ShipmentProductCreateWithoutShipmentInput = {
+  export type BoxUpsertWithoutCodesInput = {
+    update: XOR<BoxUpdateWithoutCodesInput, BoxUncheckedUpdateWithoutCodesInput>
+    create: XOR<BoxCreateWithoutCodesInput, BoxUncheckedCreateWithoutCodesInput>
+    where?: BoxWhereInput
+  }
+
+  export type BoxUpdateToOneWithWhereWithoutCodesInput = {
+    where?: BoxWhereInput
+    data: XOR<BoxUpdateWithoutCodesInput, BoxUncheckedUpdateWithoutCodesInput>
+  }
+
+  export type BoxUpdateWithoutCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: ReportsUpdateOneRequiredWithoutBoxesNestedInput
+    pallet?: PalletUpdateOneWithoutBoxesNestedInput
+  }
+
+  export type BoxUncheckedUpdateWithoutCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    reportId?: StringFieldUpdateOperationsInput | string
+    palletId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportsCreateWithoutPalletsInput = {
     id?: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
-    certificates?: CertificateCreateNestedManyWithoutProductInput
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
+    status?: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: CodesCreateNestedManyWithoutReportInput
+    boxes?: BoxCreateNestedManyWithoutReportInput
   }
 
-  export type ShipmentProductUncheckedCreateWithoutShipmentInput = {
+  export type ReportsUncheckedCreateWithoutPalletsInput = {
     id?: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
-    certificates?: CertificateUncheckedCreateNestedManyWithoutProductInput
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
+    status?: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: CodesUncheckedCreateNestedManyWithoutReportInput
+    boxes?: BoxUncheckedCreateNestedManyWithoutReportInput
   }
 
-  export type ShipmentProductCreateOrConnectWithoutShipmentInput = {
-    where: ShipmentProductWhereUniqueInput
-    create: XOR<ShipmentProductCreateWithoutShipmentInput, ShipmentProductUncheckedCreateWithoutShipmentInput>
+  export type ReportsCreateOrConnectWithoutPalletsInput = {
+    where: ReportsWhereUniqueInput
+    create: XOR<ReportsCreateWithoutPalletsInput, ReportsUncheckedCreateWithoutPalletsInput>
   }
 
-  export type ShipmentProductCreateManyShipmentInputEnvelope = {
-    data: ShipmentProductCreateManyShipmentInput | ShipmentProductCreateManyShipmentInput[]
+  export type BoxCreateWithoutPalletInput = {
+    id?: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    report: ReportsCreateNestedOneWithoutBoxesInput
+    codes?: CodesCreateNestedManyWithoutBoxInput
+  }
+
+  export type BoxUncheckedCreateWithoutPalletInput = {
+    id?: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    reportId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: CodesUncheckedCreateNestedManyWithoutBoxInput
+  }
+
+  export type BoxCreateOrConnectWithoutPalletInput = {
+    where: BoxWhereUniqueInput
+    create: XOR<BoxCreateWithoutPalletInput, BoxUncheckedCreateWithoutPalletInput>
+  }
+
+  export type BoxCreateManyPalletInputEnvelope = {
+    data: BoxCreateManyPalletInput | BoxCreateManyPalletInput[]
     skipDuplicates?: boolean
   }
 
-  export type ShipmentLabelCreateWithoutShipmentInput = {
+  export type ReportsUpsertWithoutPalletsInput = {
+    update: XOR<ReportsUpdateWithoutPalletsInput, ReportsUncheckedUpdateWithoutPalletsInput>
+    create: XOR<ReportsCreateWithoutPalletsInput, ReportsUncheckedCreateWithoutPalletsInput>
+    where?: ReportsWhereInput
+  }
+
+  export type ReportsUpdateToOneWithWhereWithoutPalletsInput = {
+    where?: ReportsWhereInput
+    data: XOR<ReportsUpdateWithoutPalletsInput, ReportsUncheckedUpdateWithoutPalletsInput>
+  }
+
+  export type ReportsUpdateWithoutPalletsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: CodesUpdateManyWithoutReportNestedInput
+    boxes?: BoxUpdateManyWithoutReportNestedInput
+  }
+
+  export type ReportsUncheckedUpdateWithoutPalletsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: CodesUncheckedUpdateManyWithoutReportNestedInput
+    boxes?: BoxUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type BoxUpsertWithWhereUniqueWithoutPalletInput = {
+    where: BoxWhereUniqueInput
+    update: XOR<BoxUpdateWithoutPalletInput, BoxUncheckedUpdateWithoutPalletInput>
+    create: XOR<BoxCreateWithoutPalletInput, BoxUncheckedCreateWithoutPalletInput>
+  }
+
+  export type BoxUpdateWithWhereUniqueWithoutPalletInput = {
+    where: BoxWhereUniqueInput
+    data: XOR<BoxUpdateWithoutPalletInput, BoxUncheckedUpdateWithoutPalletInput>
+  }
+
+  export type BoxUpdateManyWithWhereWithoutPalletInput = {
+    where: BoxScalarWhereInput
+    data: XOR<BoxUpdateManyMutationInput, BoxUncheckedUpdateManyWithoutPalletInput>
+  }
+
+  export type ReportsCreateWithoutBoxesInput = {
+    id?: string
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
+    status?: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: CodesCreateNestedManyWithoutReportInput
+    pallets?: PalletCreateNestedManyWithoutReportInput
+  }
+
+  export type ReportsUncheckedCreateWithoutBoxesInput = {
+    id?: string
+    agent?: string | null
+    batch?: string | null
+    name?: string | null
+    description?: string | null
+    fullName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    contractorEgaisId?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    dateManufacture?: string | null
+    productionPlan?: string | null
+    orderNumber?: string | null
+    qualityCertificate?: string | null
+    piecesPerPackage?: string | null
+    packagingPerPallet?: string | null
+    labelsPerBox?: string | null
+    labelsPerPallet?: string | null
+    nl?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    operatingHours?: string | null
+    db?: string | null
+    docId?: string | null
+    status?: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: CodesUncheckedCreateNestedManyWithoutReportInput
+    pallets?: PalletUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type ReportsCreateOrConnectWithoutBoxesInput = {
+    where: ReportsWhereUniqueInput
+    create: XOR<ReportsCreateWithoutBoxesInput, ReportsUncheckedCreateWithoutBoxesInput>
+  }
+
+  export type PalletCreateWithoutBoxesInput = {
+    id?: string
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.PalletStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    report: ReportsCreateNestedOneWithoutPalletsInput
+  }
+
+  export type PalletUncheckedCreateWithoutBoxesInput = {
+    id?: string
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.PalletStatus
+    reportId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PalletCreateOrConnectWithoutBoxesInput = {
+    where: PalletWhereUniqueInput
+    create: XOR<PalletCreateWithoutBoxesInput, PalletUncheckedCreateWithoutBoxesInput>
+  }
+
+  export type CodesCreateWithoutBoxInput = {
     id?: string
     code: string
-  }
-
-  export type ShipmentLabelUncheckedCreateWithoutShipmentInput = {
-    id?: string
-    code: string
-  }
-
-  export type ShipmentLabelCreateOrConnectWithoutShipmentInput = {
-    where: ShipmentLabelWhereUniqueInput
-    create: XOR<ShipmentLabelCreateWithoutShipmentInput, ShipmentLabelUncheckedCreateWithoutShipmentInput>
-  }
-
-  export type ShipmentLabelCreateManyShipmentInputEnvelope = {
-    data: ShipmentLabelCreateManyShipmentInput | ShipmentLabelCreateManyShipmentInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type ShipmentProductUpsertWithWhereUniqueWithoutShipmentInput = {
-    where: ShipmentProductWhereUniqueInput
-    update: XOR<ShipmentProductUpdateWithoutShipmentInput, ShipmentProductUncheckedUpdateWithoutShipmentInput>
-    create: XOR<ShipmentProductCreateWithoutShipmentInput, ShipmentProductUncheckedCreateWithoutShipmentInput>
-  }
-
-  export type ShipmentProductUpdateWithWhereUniqueWithoutShipmentInput = {
-    where: ShipmentProductWhereUniqueInput
-    data: XOR<ShipmentProductUpdateWithoutShipmentInput, ShipmentProductUncheckedUpdateWithoutShipmentInput>
-  }
-
-  export type ShipmentProductUpdateManyWithWhereWithoutShipmentInput = {
-    where: ShipmentProductScalarWhereInput
-    data: XOR<ShipmentProductUpdateManyMutationInput, ShipmentProductUncheckedUpdateManyWithoutShipmentInput>
-  }
-
-  export type ShipmentProductScalarWhereInput = {
-    AND?: ShipmentProductScalarWhereInput | ShipmentProductScalarWhereInput[]
-    OR?: ShipmentProductScalarWhereInput[]
-    NOT?: ShipmentProductScalarWhereInput | ShipmentProductScalarWhereInput[]
-    id?: StringFilter<"ShipmentProduct"> | string
-    gtin?: StringFilter<"ShipmentProduct"> | string
-    cost?: FloatFilter<"ShipmentProduct"> | number
-    tax?: FloatFilter<"ShipmentProduct"> | number
-    currency?: StringFilter<"ShipmentProduct"> | string
-    shipmentId?: StringFilter<"ShipmentProduct"> | string
-  }
-
-  export type ShipmentLabelUpsertWithWhereUniqueWithoutShipmentInput = {
-    where: ShipmentLabelWhereUniqueInput
-    update: XOR<ShipmentLabelUpdateWithoutShipmentInput, ShipmentLabelUncheckedUpdateWithoutShipmentInput>
-    create: XOR<ShipmentLabelCreateWithoutShipmentInput, ShipmentLabelUncheckedCreateWithoutShipmentInput>
-  }
-
-  export type ShipmentLabelUpdateWithWhereUniqueWithoutShipmentInput = {
-    where: ShipmentLabelWhereUniqueInput
-    data: XOR<ShipmentLabelUpdateWithoutShipmentInput, ShipmentLabelUncheckedUpdateWithoutShipmentInput>
-  }
-
-  export type ShipmentLabelUpdateManyWithWhereWithoutShipmentInput = {
-    where: ShipmentLabelScalarWhereInput
-    data: XOR<ShipmentLabelUpdateManyMutationInput, ShipmentLabelUncheckedUpdateManyWithoutShipmentInput>
-  }
-
-  export type ShipmentLabelScalarWhereInput = {
-    AND?: ShipmentLabelScalarWhereInput | ShipmentLabelScalarWhereInput[]
-    OR?: ShipmentLabelScalarWhereInput[]
-    NOT?: ShipmentLabelScalarWhereInput | ShipmentLabelScalarWhereInput[]
-    id?: StringFilter<"ShipmentLabel"> | string
-    code?: StringFilter<"ShipmentLabel"> | string
-    shipmentId?: StringFilter<"ShipmentLabel"> | string
-  }
-
-  export type CertificateCreateWithoutProductInput = {
-    id?: string
-    type: string
-    number: string
-    certificateDate: Date | string
-  }
-
-  export type CertificateUncheckedCreateWithoutProductInput = {
-    id?: string
-    type: string
-    number: string
-    certificateDate: Date | string
-  }
-
-  export type CertificateCreateOrConnectWithoutProductInput = {
-    where: CertificateWhereUniqueInput
-    create: XOR<CertificateCreateWithoutProductInput, CertificateUncheckedCreateWithoutProductInput>
-  }
-
-  export type CertificateCreateManyProductInputEnvelope = {
-    data: CertificateCreateManyProductInput | CertificateCreateManyProductInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type ShipmentTaskCreateWithoutProductsInput = {
-    id?: string
-    group: string
-    shippingDoc: string
-    nomerTn?: string | null
-    country: string
-    agent: number
-    contract?: string | null
-    count: number
-    operationDate: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    labels?: ShipmentLabelCreateNestedManyWithoutShipmentInput
-  }
-
-  export type ShipmentTaskUncheckedCreateWithoutProductsInput = {
-    id?: string
-    group: string
-    shippingDoc: string
-    nomerTn?: string | null
-    country: string
-    agent: number
-    contract?: string | null
-    count: number
-    operationDate: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    labels?: ShipmentLabelUncheckedCreateNestedManyWithoutShipmentInput
-  }
-
-  export type ShipmentTaskCreateOrConnectWithoutProductsInput = {
-    where: ShipmentTaskWhereUniqueInput
-    create: XOR<ShipmentTaskCreateWithoutProductsInput, ShipmentTaskUncheckedCreateWithoutProductsInput>
-  }
-
-  export type CertificateUpsertWithWhereUniqueWithoutProductInput = {
-    where: CertificateWhereUniqueInput
-    update: XOR<CertificateUpdateWithoutProductInput, CertificateUncheckedUpdateWithoutProductInput>
-    create: XOR<CertificateCreateWithoutProductInput, CertificateUncheckedCreateWithoutProductInput>
-  }
-
-  export type CertificateUpdateWithWhereUniqueWithoutProductInput = {
-    where: CertificateWhereUniqueInput
-    data: XOR<CertificateUpdateWithoutProductInput, CertificateUncheckedUpdateWithoutProductInput>
-  }
-
-  export type CertificateUpdateManyWithWhereWithoutProductInput = {
-    where: CertificateScalarWhereInput
-    data: XOR<CertificateUpdateManyMutationInput, CertificateUncheckedUpdateManyWithoutProductInput>
-  }
-
-  export type CertificateScalarWhereInput = {
-    AND?: CertificateScalarWhereInput | CertificateScalarWhereInput[]
-    OR?: CertificateScalarWhereInput[]
-    NOT?: CertificateScalarWhereInput | CertificateScalarWhereInput[]
-    id?: StringFilter<"Certificate"> | string
-    type?: StringFilter<"Certificate"> | string
-    number?: StringFilter<"Certificate"> | string
-    certificateDate?: DateTimeFilter<"Certificate"> | Date | string
-    productId?: StringFilter<"Certificate"> | string
-  }
-
-  export type ShipmentTaskUpsertWithoutProductsInput = {
-    update: XOR<ShipmentTaskUpdateWithoutProductsInput, ShipmentTaskUncheckedUpdateWithoutProductsInput>
-    create: XOR<ShipmentTaskCreateWithoutProductsInput, ShipmentTaskUncheckedCreateWithoutProductsInput>
-    where?: ShipmentTaskWhereInput
-  }
-
-  export type ShipmentTaskUpdateToOneWithWhereWithoutProductsInput = {
-    where?: ShipmentTaskWhereInput
-    data: XOR<ShipmentTaskUpdateWithoutProductsInput, ShipmentTaskUncheckedUpdateWithoutProductsInput>
-  }
-
-  export type ShipmentTaskUpdateWithoutProductsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    group?: StringFieldUpdateOperationsInput | string
-    shippingDoc?: StringFieldUpdateOperationsInput | string
-    nomerTn?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: StringFieldUpdateOperationsInput | string
-    agent?: IntFieldUpdateOperationsInput | number
-    contract?: NullableStringFieldUpdateOperationsInput | string | null
-    count?: IntFieldUpdateOperationsInput | number
-    operationDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    labels?: ShipmentLabelUpdateManyWithoutShipmentNestedInput
-  }
-
-  export type ShipmentTaskUncheckedUpdateWithoutProductsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    group?: StringFieldUpdateOperationsInput | string
-    shippingDoc?: StringFieldUpdateOperationsInput | string
-    nomerTn?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: StringFieldUpdateOperationsInput | string
-    agent?: IntFieldUpdateOperationsInput | number
-    contract?: NullableStringFieldUpdateOperationsInput | string | null
-    count?: IntFieldUpdateOperationsInput | number
-    operationDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    labels?: ShipmentLabelUncheckedUpdateManyWithoutShipmentNestedInput
-  }
-
-  export type ShipmentProductCreateWithoutCertificatesInput = {
-    id?: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
-    shipment: ShipmentTaskCreateNestedOneWithoutProductsInput
-  }
-
-  export type ShipmentProductUncheckedCreateWithoutCertificatesInput = {
-    id?: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
-    shipmentId: string
-  }
-
-  export type ShipmentProductCreateOrConnectWithoutCertificatesInput = {
-    where: ShipmentProductWhereUniqueInput
-    create: XOR<ShipmentProductCreateWithoutCertificatesInput, ShipmentProductUncheckedCreateWithoutCertificatesInput>
-  }
-
-  export type ShipmentProductUpsertWithoutCertificatesInput = {
-    update: XOR<ShipmentProductUpdateWithoutCertificatesInput, ShipmentProductUncheckedUpdateWithoutCertificatesInput>
-    create: XOR<ShipmentProductCreateWithoutCertificatesInput, ShipmentProductUncheckedCreateWithoutCertificatesInput>
-    where?: ShipmentProductWhereInput
-  }
-
-  export type ShipmentProductUpdateToOneWithWhereWithoutCertificatesInput = {
-    where?: ShipmentProductWhereInput
-    data: XOR<ShipmentProductUpdateWithoutCertificatesInput, ShipmentProductUncheckedUpdateWithoutCertificatesInput>
-  }
-
-  export type ShipmentProductUpdateWithoutCertificatesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    shipment?: ShipmentTaskUpdateOneRequiredWithoutProductsNestedInput
-  }
-
-  export type ShipmentProductUncheckedUpdateWithoutCertificatesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    shipmentId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type ShipmentTaskCreateWithoutLabelsInput = {
-    id?: string
-    group: string
-    shippingDoc: string
-    nomerTn?: string | null
-    country: string
-    agent: number
-    contract?: string | null
-    count: number
-    operationDate: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    products?: ShipmentProductCreateNestedManyWithoutShipmentInput
-  }
-
-  export type ShipmentTaskUncheckedCreateWithoutLabelsInput = {
-    id?: string
-    group: string
-    shippingDoc: string
-    nomerTn?: string | null
-    country: string
-    agent: number
-    contract?: string | null
-    count: number
-    operationDate: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    products?: ShipmentProductUncheckedCreateNestedManyWithoutShipmentInput
-  }
-
-  export type ShipmentTaskCreateOrConnectWithoutLabelsInput = {
-    where: ShipmentTaskWhereUniqueInput
-    create: XOR<ShipmentTaskCreateWithoutLabelsInput, ShipmentTaskUncheckedCreateWithoutLabelsInput>
-  }
-
-  export type ShipmentTaskUpsertWithoutLabelsInput = {
-    update: XOR<ShipmentTaskUpdateWithoutLabelsInput, ShipmentTaskUncheckedUpdateWithoutLabelsInput>
-    create: XOR<ShipmentTaskCreateWithoutLabelsInput, ShipmentTaskUncheckedCreateWithoutLabelsInput>
-    where?: ShipmentTaskWhereInput
-  }
-
-  export type ShipmentTaskUpdateToOneWithWhereWithoutLabelsInput = {
-    where?: ShipmentTaskWhereInput
-    data: XOR<ShipmentTaskUpdateWithoutLabelsInput, ShipmentTaskUncheckedUpdateWithoutLabelsInput>
-  }
-
-  export type ShipmentTaskUpdateWithoutLabelsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    group?: StringFieldUpdateOperationsInput | string
-    shippingDoc?: StringFieldUpdateOperationsInput | string
-    nomerTn?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: StringFieldUpdateOperationsInput | string
-    agent?: IntFieldUpdateOperationsInput | number
-    contract?: NullableStringFieldUpdateOperationsInput | string | null
-    count?: IntFieldUpdateOperationsInput | number
-    operationDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    products?: ShipmentProductUpdateManyWithoutShipmentNestedInput
-  }
-
-  export type ShipmentTaskUncheckedUpdateWithoutLabelsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    group?: StringFieldUpdateOperationsInput | string
-    shippingDoc?: StringFieldUpdateOperationsInput | string
-    nomerTn?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: StringFieldUpdateOperationsInput | string
-    agent?: IntFieldUpdateOperationsInput | number
-    contract?: NullableStringFieldUpdateOperationsInput | string | null
-    count?: IntFieldUpdateOperationsInput | number
-    operationDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    products?: ShipmentProductUncheckedUpdateManyWithoutShipmentNestedInput
-  }
-
-  export type CodesCreateManyReportInput = {
-    id?: string
-    code: string
-    gtin: string
+    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
     palletLabel?: string | null
     status?: $Enums.CodeStatus
+    report: ReportsCreateNestedOneWithoutCodesInput
+  }
+
+  export type CodesUncheckedCreateWithoutBoxInput = {
+    id?: string
+    code: string
+    akciz: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.CodeStatus
+    reportId: string
+  }
+
+  export type CodesCreateOrConnectWithoutBoxInput = {
+    where: CodesWhereUniqueInput
+    create: XOR<CodesCreateWithoutBoxInput, CodesUncheckedCreateWithoutBoxInput>
+  }
+
+  export type CodesCreateManyBoxInputEnvelope = {
+    data: CodesCreateManyBoxInput | CodesCreateManyBoxInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReportsUpsertWithoutBoxesInput = {
+    update: XOR<ReportsUpdateWithoutBoxesInput, ReportsUncheckedUpdateWithoutBoxesInput>
+    create: XOR<ReportsCreateWithoutBoxesInput, ReportsUncheckedCreateWithoutBoxesInput>
+    where?: ReportsWhereInput
+  }
+
+  export type ReportsUpdateToOneWithWhereWithoutBoxesInput = {
+    where?: ReportsWhereInput
+    data: XOR<ReportsUpdateWithoutBoxesInput, ReportsUncheckedUpdateWithoutBoxesInput>
+  }
+
+  export type ReportsUpdateWithoutBoxesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: CodesUpdateManyWithoutReportNestedInput
+    pallets?: PalletUpdateManyWithoutReportNestedInput
+  }
+
+  export type ReportsUncheckedUpdateWithoutBoxesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent?: NullableStringFieldUpdateOperationsInput | string | null
+    batch?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    dateManufacture?: NullableStringFieldUpdateOperationsInput | string | null
+    productionPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    orderNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityCertificate?: NullableStringFieldUpdateOperationsInput | string | null
+    piecesPerPackage?: NullableStringFieldUpdateOperationsInput | string | null
+    packagingPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelsPerPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    nl?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    operatingHours?: NullableStringFieldUpdateOperationsInput | string | null
+    db?: NullableStringFieldUpdateOperationsInput | string | null
+    docId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: CodesUncheckedUpdateManyWithoutReportNestedInput
+    pallets?: PalletUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type PalletUpsertWithoutBoxesInput = {
+    update: XOR<PalletUpdateWithoutBoxesInput, PalletUncheckedUpdateWithoutBoxesInput>
+    create: XOR<PalletCreateWithoutBoxesInput, PalletUncheckedCreateWithoutBoxesInput>
+    where?: PalletWhereInput
+  }
+
+  export type PalletUpdateToOneWithWhereWithoutBoxesInput = {
+    where?: PalletWhereInput
+    data: XOR<PalletUpdateWithoutBoxesInput, PalletUncheckedUpdateWithoutBoxesInput>
+  }
+
+  export type PalletUpdateWithoutBoxesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: ReportsUpdateOneRequiredWithoutPalletsNestedInput
+  }
+
+  export type PalletUncheckedUpdateWithoutBoxesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
+    reportId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CodesUpsertWithWhereUniqueWithoutBoxInput = {
+    where: CodesWhereUniqueInput
+    update: XOR<CodesUpdateWithoutBoxInput, CodesUncheckedUpdateWithoutBoxInput>
+    create: XOR<CodesCreateWithoutBoxInput, CodesUncheckedCreateWithoutBoxInput>
+  }
+
+  export type CodesUpdateWithWhereUniqueWithoutBoxInput = {
+    where: CodesWhereUniqueInput
+    data: XOR<CodesUpdateWithoutBoxInput, CodesUncheckedUpdateWithoutBoxInput>
+  }
+
+  export type CodesUpdateManyWithWhereWithoutBoxInput = {
+    where: CodesScalarWhereInput
+    data: XOR<CodesUpdateManyMutationInput, CodesUncheckedUpdateManyWithoutBoxInput>
+  }
+
+  export type NomenclatureCreateWithoutContractorInput = {
+    id?: string
+    code?: string | null
+    name?: string | null
+    displayName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    egaisCode?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    externalCode?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type NomenclatureUncheckedCreateWithoutContractorInput = {
+    id?: string
+    code?: string | null
+    name?: string | null
+    displayName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    egaisCode?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    externalCode?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type NomenclatureCreateOrConnectWithoutContractorInput = {
+    where: NomenclatureWhereUniqueInput
+    create: XOR<NomenclatureCreateWithoutContractorInput, NomenclatureUncheckedCreateWithoutContractorInput>
+  }
+
+  export type NomenclatureCreateManyContractorInputEnvelope = {
+    data: NomenclatureCreateManyContractorInput | NomenclatureCreateManyContractorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NomenclatureUpsertWithWhereUniqueWithoutContractorInput = {
+    where: NomenclatureWhereUniqueInput
+    update: XOR<NomenclatureUpdateWithoutContractorInput, NomenclatureUncheckedUpdateWithoutContractorInput>
+    create: XOR<NomenclatureCreateWithoutContractorInput, NomenclatureUncheckedCreateWithoutContractorInput>
+  }
+
+  export type NomenclatureUpdateWithWhereUniqueWithoutContractorInput = {
+    where: NomenclatureWhereUniqueInput
+    data: XOR<NomenclatureUpdateWithoutContractorInput, NomenclatureUncheckedUpdateWithoutContractorInput>
+  }
+
+  export type NomenclatureUpdateManyWithWhereWithoutContractorInput = {
+    where: NomenclatureScalarWhereInput
+    data: XOR<NomenclatureUpdateManyMutationInput, NomenclatureUncheckedUpdateManyWithoutContractorInput>
+  }
+
+  export type NomenclatureScalarWhereInput = {
+    AND?: NomenclatureScalarWhereInput | NomenclatureScalarWhereInput[]
+    OR?: NomenclatureScalarWhereInput[]
+    NOT?: NomenclatureScalarWhereInput | NomenclatureScalarWhereInput[]
+    id?: StringFilter<"Nomenclature"> | string
+    code?: StringNullableFilter<"Nomenclature"> | string | null
+    name?: StringNullableFilter<"Nomenclature"> | string | null
+    displayName?: StringNullableFilter<"Nomenclature"> | string | null
+    productBarcode?: StringNullableFilter<"Nomenclature"> | string | null
+    volume?: StringNullableFilter<"Nomenclature"> | string | null
+    egaisCode?: StringNullableFilter<"Nomenclature"> | string | null
+    expirationDate?: StringNullableFilter<"Nomenclature"> | string | null
+    alcoholPercent?: StringNullableFilter<"Nomenclature"> | string | null
+    contractorId?: StringNullableFilter<"Nomenclature"> | string | null
+    labelBox?: StringNullableFilter<"Nomenclature"> | string | null
+    labelPallet?: StringNullableFilter<"Nomenclature"> | string | null
+    externalCode?: StringNullableFilter<"Nomenclature"> | string | null
+    adInfo1?: StringNullableFilter<"Nomenclature"> | string | null
+    adInfo2?: StringNullableFilter<"Nomenclature"> | string | null
+    createdAt?: DateTimeFilter<"Nomenclature"> | Date | string
+    updatedAt?: DateTimeFilter<"Nomenclature"> | Date | string
+  }
+
+  export type ContractorCreateWithoutNomenclaturesInput = {
+    id?: string
+    code?: string | null
+    name?: string | null
+    exportFormat?: string | null
+    barcodeType?: string | null
+    fileNameFormat?: string | null
+    lineNumber?: string | null
+    contractorEgaisId?: string | null
+    shipperEgaisId?: string | null
+    shipperName?: string | null
+    recipientEgaisId?: string | null
+    recipientName?: string | null
+    ssccExtension?: string | null
+    gs1Code?: string | null
+    additionalInfo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ContractorUncheckedCreateWithoutNomenclaturesInput = {
+    id?: string
+    code?: string | null
+    name?: string | null
+    exportFormat?: string | null
+    barcodeType?: string | null
+    fileNameFormat?: string | null
+    lineNumber?: string | null
+    contractorEgaisId?: string | null
+    shipperEgaisId?: string | null
+    shipperName?: string | null
+    recipientEgaisId?: string | null
+    recipientName?: string | null
+    ssccExtension?: string | null
+    gs1Code?: string | null
+    additionalInfo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ContractorCreateOrConnectWithoutNomenclaturesInput = {
+    where: ContractorWhereUniqueInput
+    create: XOR<ContractorCreateWithoutNomenclaturesInput, ContractorUncheckedCreateWithoutNomenclaturesInput>
+  }
+
+  export type ContractorUpsertWithoutNomenclaturesInput = {
+    update: XOR<ContractorUpdateWithoutNomenclaturesInput, ContractorUncheckedUpdateWithoutNomenclaturesInput>
+    create: XOR<ContractorCreateWithoutNomenclaturesInput, ContractorUncheckedCreateWithoutNomenclaturesInput>
+    where?: ContractorWhereInput
+  }
+
+  export type ContractorUpdateToOneWithWhereWithoutNomenclaturesInput = {
+    where?: ContractorWhereInput
+    data: XOR<ContractorUpdateWithoutNomenclaturesInput, ContractorUncheckedUpdateWithoutNomenclaturesInput>
+  }
+
+  export type ContractorUpdateWithoutNomenclaturesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    exportFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    barcodeType?: NullableStringFieldUpdateOperationsInput | string | null
+    fileNameFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    lineNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    ssccExtension?: NullableStringFieldUpdateOperationsInput | string | null
+    gs1Code?: NullableStringFieldUpdateOperationsInput | string | null
+    additionalInfo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ContractorUncheckedUpdateWithoutNomenclaturesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    exportFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    barcodeType?: NullableStringFieldUpdateOperationsInput | string | null
+    fileNameFormat?: NullableStringFieldUpdateOperationsInput | string | null
+    lineNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    contractorEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    shipperName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientEgaisId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    ssccExtension?: NullableStringFieldUpdateOperationsInput | string | null
+    gs1Code?: NullableStringFieldUpdateOperationsInput | string | null
+    additionalInfo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CodesCreateManyReportInput = {
+    id?: string
+    code: string
+    akciz: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.CodeStatus
+    boxId?: string | null
+  }
+
+  export type PalletCreateManyReportInput = {
+    id?: string
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.PalletStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BoxCreateManyReportInput = {
+    id?: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    palletId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type CodesUpdateWithoutReportInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
     palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
+    box?: BoxUpdateOneWithoutCodesNestedInput
   }
 
   export type CodesUncheckedUpdateWithoutReportInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
     palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
+    boxId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type CodesUncheckedUpdateManyWithoutReportInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
     palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
+    boxId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type ShipmentProductCreateManyShipmentInput = {
+  export type PalletUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    boxes?: BoxUpdateManyWithoutPalletNestedInput
+  }
+
+  export type PalletUncheckedUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    boxes?: BoxUncheckedUpdateManyWithoutPalletNestedInput
+  }
+
+  export type PalletUncheckedUpdateManyWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPalletStatusFieldUpdateOperationsInput | $Enums.PalletStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BoxUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pallet?: PalletUpdateOneWithoutBoxesNestedInput
+    codes?: CodesUpdateManyWithoutBoxNestedInput
+  }
+
+  export type BoxUncheckedUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    palletId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: CodesUncheckedUpdateManyWithoutBoxNestedInput
+  }
+
+  export type BoxUncheckedUpdateManyWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    palletId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BoxCreateManyPalletInput = {
     id?: string
-    gtin: string
-    cost: number
-    tax: number
-    currency: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    status?: $Enums.BoxStatus
+    reportId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type ShipmentLabelCreateManyShipmentInput = {
+  export type BoxUpdateWithoutPalletInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: ReportsUpdateOneRequiredWithoutBoxesNestedInput
+    codes?: CodesUpdateManyWithoutBoxNestedInput
+  }
+
+  export type BoxUncheckedUpdateWithoutPalletInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    reportId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: CodesUncheckedUpdateManyWithoutBoxNestedInput
+  }
+
+  export type BoxUncheckedUpdateManyWithoutPalletInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBoxStatusFieldUpdateOperationsInput | $Enums.BoxStatus
+    reportId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CodesCreateManyBoxInput = {
     id?: string
     code: string
+    akciz: string
+    boxNumber?: number | null
+    boxLabel?: string | null
+    palletNumber?: number | null
+    palletLabel?: string | null
+    status?: $Enums.CodeStatus
+    reportId: string
   }
 
-  export type ShipmentProductUpdateWithoutShipmentInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    certificates?: CertificateUpdateManyWithoutProductNestedInput
-  }
-
-  export type ShipmentProductUncheckedUpdateWithoutShipmentInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    certificates?: CertificateUncheckedUpdateManyWithoutProductNestedInput
-  }
-
-  export type ShipmentProductUncheckedUpdateManyWithoutShipmentInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gtin?: StringFieldUpdateOperationsInput | string
-    cost?: FloatFieldUpdateOperationsInput | number
-    tax?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type ShipmentLabelUpdateWithoutShipmentInput = {
+  export type CodesUpdateWithoutBoxInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
+    report?: ReportsUpdateOneRequiredWithoutCodesNestedInput
   }
 
-  export type ShipmentLabelUncheckedUpdateWithoutShipmentInput = {
+  export type CodesUncheckedUpdateWithoutBoxInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
+    reportId?: StringFieldUpdateOperationsInput | string
   }
 
-  export type ShipmentLabelUncheckedUpdateManyWithoutShipmentInput = {
+  export type CodesUncheckedUpdateManyWithoutBoxInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
+    akciz?: StringFieldUpdateOperationsInput | string
+    boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    palletLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCodeStatusFieldUpdateOperationsInput | $Enums.CodeStatus
+    reportId?: StringFieldUpdateOperationsInput | string
   }
 
-  export type CertificateCreateManyProductInput = {
+  export type NomenclatureCreateManyContractorInput = {
     id?: string
-    type: string
-    number: string
-    certificateDate: Date | string
+    code?: string | null
+    name?: string | null
+    displayName?: string | null
+    productBarcode?: string | null
+    volume?: string | null
+    egaisCode?: string | null
+    expirationDate?: string | null
+    alcoholPercent?: string | null
+    labelBox?: string | null
+    labelPallet?: string | null
+    externalCode?: string | null
+    adInfo1?: string | null
+    adInfo2?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type CertificateUpdateWithoutProductInput = {
+  export type NomenclatureUpdateWithoutContractorInput = {
     id?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    number?: StringFieldUpdateOperationsInput | string
-    certificateDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    egaisCode?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    externalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CertificateUncheckedUpdateWithoutProductInput = {
+  export type NomenclatureUncheckedUpdateWithoutContractorInput = {
     id?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    number?: StringFieldUpdateOperationsInput | string
-    certificateDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    egaisCode?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    externalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CertificateUncheckedUpdateManyWithoutProductInput = {
+  export type NomenclatureUncheckedUpdateManyWithoutContractorInput = {
     id?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    number?: StringFieldUpdateOperationsInput | string
-    certificateDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    productBarcode?: NullableStringFieldUpdateOperationsInput | string | null
+    volume?: NullableStringFieldUpdateOperationsInput | string | null
+    egaisCode?: NullableStringFieldUpdateOperationsInput | string | null
+    expirationDate?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholPercent?: NullableStringFieldUpdateOperationsInput | string | null
+    labelBox?: NullableStringFieldUpdateOperationsInput | string | null
+    labelPallet?: NullableStringFieldUpdateOperationsInput | string | null
+    externalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo1?: NullableStringFieldUpdateOperationsInput | string | null
+    adInfo2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

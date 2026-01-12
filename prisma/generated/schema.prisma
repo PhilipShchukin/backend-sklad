@@ -9,97 +9,162 @@ datasource db {
 }
 
 model Reports {
-  id              String       @id @default(cuid())
-  startDate       DateTime     @map("start_date")
-  endDate         DateTime     @map("end_date")
-  gtin            String
-  manufactureDate String       @map("manufacture_date")
-  bbd             String
-  batch           String
-  name            String
-  description     String
-  status          ReportStatus @default(IN_STOCK)
+  id    String  @id @default(cuid())
+  // startDate       DateTime @map("start_date")
+  // endDate         DateTime @map("end_date")
+  agent String?
+
+  batch       String?
+  name        String?
+  description String?
+
+  fullName           String? @map("full_name")
+  productBarcode     String? @map("product_barcode")
+  volume             String?
+  contractorEgaisId  String? @map("contractor_egais_id")
+  // externalCode       String?  @map("external_code")
+  expirationDate     String? @map("expiration_date")
+  alcoholPercent     String? @map("alcohol_percent")
+  labelBox           String? @map("label_box")
+  labelPallet        String? @map("label_pallet")
+  dateManufacture    String? @map("date_manufacture")
+  productionPlan     String? @map("production_plan")
+  orderNumber        String? @map("order_number")
+  qualityCertificate String? @map("quality_certificate")
+  piecesPerPackage   String? @map("pieces_per_package")
+  packagingPerPallet String? @map("packaging_per_pallet")
+  labelsPerBox       String? @map("labels_per_box")
+  labelsPerPallet    String? @map("labels_per_pallet")
+  nl                 String? @map("nl")
+  adInfo1            String? @map("ad_info1")
+  adInfo2            String? @map("ad_info2")
+  operatingHours     String? @map("operating_hours")
+  db                 String? @map("db")
+  docId              String? @map("doc_id")
+
+  status ReportStatus @default(IN_STOCK)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  codes Codes[]
+  codes   Codes[]
+  pallets Pallet[]
+  boxes   Box[]
 
   @@map("reports")
 }
 
 model Codes {
-  id           String     @id @default(cuid())
-  code         String     @unique
-  gtin         String
-  boxNumber    Int?       @map("box_number")
-  boxLabel     String?    @map("box_label")
-  palletNumber Int?       @map("pallet_number")
-  palletLabel  String?    @map("pallet_label")
-  status       CodeStatus @default(IN_STOCK)
+  id    String @id @default(cuid())
+  code  String
+  akciz String
+
+  boxNumber    Int?    @map("box_number")
+  boxLabel     String? @map("box_label")
+  palletNumber Int?    @map("pallet_number")
+  palletLabel  String? @map("pallet_label")
+
+  status CodeStatus @default(IN_STOCK)
 
   reportId String  @map("report_id")
   report   Reports @relation(fields: [reportId], references: [id])
 
+  boxId String? @map("box_id") // ✅ теперь код знает, в какой коробке он лежит
+  box   Box?    @relation(fields: [boxId], references: [id])
+
   @@map("codes")
 }
 
-model ShipmentTask {
-  id            String   @id @default(cuid())
-  group         String
-  shippingDoc   String   @map("shipping_doc")
-  nomerTn       String?  @map("nomer_tn")
-  country       String
-  agent         Int
-  contract      String?
-  count         Int
-  operationDate DateTime @map("operation_date")
+model Pallet {
+  id String @id @default(cuid())
 
-  // связи
-  products ShipmentProduct[]
-  labels   ShipmentLabel[]
+  palletNumber Int?         @map("pallet_number")
+  palletLabel  String?      @map("pallet_label")
+  status       PalletStatus @default(ACTIVE)
+
+  reportId String  @map("report_id")
+  report   Reports @relation(fields: [reportId], references: [id])
+
+  boxes Box[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@map("shipment_tasks")
+  @@map("pallets")
 }
 
-model ShipmentProduct {
-  id       String @id @default(cuid())
-  gtin     String
-  cost     Float  @map("product_cost")
-  tax      Float  @map("product_tax")
-  currency String @map("product_currency")
+model Box {
+  id String @id @default(cuid())
 
-  // сертификаты (могут отсутствовать)
-  certificates Certificate[]
+  boxNumber Int?      @map("box_number")
+  boxLabel  String?   @map("box_label")
+  status    BoxStatus @default(ACTIVE)
 
-  shipmentId String
-  shipment   ShipmentTask @relation(fields: [shipmentId], references: [id])
+  reportId String  @map("report_id")
+  report   Reports @relation(fields: [reportId], references: [id])
 
-  @@map("shipment_products")
+  palletId String? @map("pallet_id") // ✅ коробка может принадлежать паллете
+  pallet   Pallet? @relation(fields: [palletId], references: [id])
+
+  codes Codes[] // ✅ одна коробка — много кодов
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("boxes")
 }
 
-model Certificate {
-  id              String   @id @default(cuid())
-  type            String   @map("certificate_type")
-  number          String   @map("certificate_number")
-  certificateDate DateTime @map("certificate_date")
+model Contractor {
+  id                String  @id @default(cuid())
+  code              String?
+  name              String?
+  exportFormat      String?
+  barcodeType       String?
+  fileNameFormat    String?
+  lineNumber        String?
+  contractorEgaisId String?
 
-  productId String
-  product   ShipmentProduct @relation(fields: [productId], references: [id])
+  shipperEgaisId   String?
+  shipperName      String?
+  recipientEgaisId String?
+  recipientName    String?
+  ssccExtension    String?
+  gs1Code          String?
+  additionalInfo   String?
 
-  @@map("certificates")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  nomenclatures Nomenclature[]
+
+  @@map("contractors")
 }
 
-model ShipmentLabel {
-  id         String       @id @default(cuid())
-  code       String // сам “label” (код маркировки)
-  shipmentId String
-  shipment   ShipmentTask @relation(fields: [shipmentId], references: [id])
+// Номенклатура
+model Nomenclature {
+  id             String      @id @default(cuid())
+  code           String?
+  name           String?
+  displayName    String?
+  productBarcode String?
+  volume         String?
+  egaisCode      String?
+  expirationDate String?
+  alcoholPercent String?
+  contractorId   String?
+  contractor     Contractor? @relation(fields: [contractorId], references: [id], onDelete: SetNull)
+  labelBox       String?
+  labelPallet    String?
 
-  @@map("shipment_labels")
+  externalCode String?
+
+  adInfo1 String?
+  adInfo2 String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("nomenclatures")
 }
 
 enum CodeStatus {
@@ -113,4 +178,18 @@ enum ReportStatus {
   IN_STOCK
   RESERVE
   SHIPPED
+}
+
+enum PalletStatus {
+  ACTIVE
+  SHIPPED
+  EMPTY
+  ARCHIVED
+}
+
+enum BoxStatus {
+  ACTIVE
+  SHIPPED
+  EMPTY
+  ARCHIVED
 }

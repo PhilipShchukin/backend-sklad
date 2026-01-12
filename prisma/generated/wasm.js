@@ -94,14 +94,32 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 
 exports.Prisma.ReportsScalarFieldEnum = {
   id: 'id',
-  startDate: 'startDate',
-  endDate: 'endDate',
-  gtin: 'gtin',
-  manufactureDate: 'manufactureDate',
-  bbd: 'bbd',
+  agent: 'agent',
   batch: 'batch',
   name: 'name',
   description: 'description',
+  fullName: 'fullName',
+  productBarcode: 'productBarcode',
+  volume: 'volume',
+  contractorEgaisId: 'contractorEgaisId',
+  expirationDate: 'expirationDate',
+  alcoholPercent: 'alcoholPercent',
+  labelBox: 'labelBox',
+  labelPallet: 'labelPallet',
+  dateManufacture: 'dateManufacture',
+  productionPlan: 'productionPlan',
+  orderNumber: 'orderNumber',
+  qualityCertificate: 'qualityCertificate',
+  piecesPerPackage: 'piecesPerPackage',
+  packagingPerPallet: 'packagingPerPallet',
+  labelsPerBox: 'labelsPerBox',
+  labelsPerPallet: 'labelsPerPallet',
+  nl: 'nl',
+  adInfo1: 'adInfo1',
+  adInfo2: 'adInfo2',
+  operatingHours: 'operatingHours',
+  db: 'db',
+  docId: 'docId',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -110,50 +128,75 @@ exports.Prisma.ReportsScalarFieldEnum = {
 exports.Prisma.CodesScalarFieldEnum = {
   id: 'id',
   code: 'code',
-  gtin: 'gtin',
+  akciz: 'akciz',
   boxNumber: 'boxNumber',
   boxLabel: 'boxLabel',
   palletNumber: 'palletNumber',
   palletLabel: 'palletLabel',
   status: 'status',
-  reportId: 'reportId'
+  reportId: 'reportId',
+  boxId: 'boxId'
 };
 
-exports.Prisma.ShipmentTaskScalarFieldEnum = {
+exports.Prisma.PalletScalarFieldEnum = {
   id: 'id',
-  group: 'group',
-  shippingDoc: 'shippingDoc',
-  nomerTn: 'nomerTn',
-  country: 'country',
-  agent: 'agent',
-  contract: 'contract',
-  count: 'count',
-  operationDate: 'operationDate',
+  palletNumber: 'palletNumber',
+  palletLabel: 'palletLabel',
+  status: 'status',
+  reportId: 'reportId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.ShipmentProductScalarFieldEnum = {
+exports.Prisma.BoxScalarFieldEnum = {
   id: 'id',
-  gtin: 'gtin',
-  cost: 'cost',
-  tax: 'tax',
-  currency: 'currency',
-  shipmentId: 'shipmentId'
+  boxNumber: 'boxNumber',
+  boxLabel: 'boxLabel',
+  status: 'status',
+  reportId: 'reportId',
+  palletId: 'palletId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
-exports.Prisma.CertificateScalarFieldEnum = {
-  id: 'id',
-  type: 'type',
-  number: 'number',
-  certificateDate: 'certificateDate',
-  productId: 'productId'
-};
-
-exports.Prisma.ShipmentLabelScalarFieldEnum = {
+exports.Prisma.ContractorScalarFieldEnum = {
   id: 'id',
   code: 'code',
-  shipmentId: 'shipmentId'
+  name: 'name',
+  exportFormat: 'exportFormat',
+  barcodeType: 'barcodeType',
+  fileNameFormat: 'fileNameFormat',
+  lineNumber: 'lineNumber',
+  contractorEgaisId: 'contractorEgaisId',
+  shipperEgaisId: 'shipperEgaisId',
+  shipperName: 'shipperName',
+  recipientEgaisId: 'recipientEgaisId',
+  recipientName: 'recipientName',
+  ssccExtension: 'ssccExtension',
+  gs1Code: 'gs1Code',
+  additionalInfo: 'additionalInfo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.NomenclatureScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  displayName: 'displayName',
+  productBarcode: 'productBarcode',
+  volume: 'volume',
+  egaisCode: 'egaisCode',
+  expirationDate: 'expirationDate',
+  alcoholPercent: 'alcoholPercent',
+  contractorId: 'contractorId',
+  labelBox: 'labelBox',
+  labelPallet: 'labelPallet',
+  externalCode: 'externalCode',
+  adInfo1: 'adInfo1',
+  adInfo2: 'adInfo2',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -183,13 +226,27 @@ exports.ReportStatus = exports.$Enums.ReportStatus = {
   SHIPPED: 'SHIPPED'
 };
 
+exports.PalletStatus = exports.$Enums.PalletStatus = {
+  ACTIVE: 'ACTIVE',
+  SHIPPED: 'SHIPPED',
+  EMPTY: 'EMPTY',
+  ARCHIVED: 'ARCHIVED'
+};
+
+exports.BoxStatus = exports.$Enums.BoxStatus = {
+  ACTIVE: 'ACTIVE',
+  SHIPPED: 'SHIPPED',
+  EMPTY: 'EMPTY',
+  ARCHIVED: 'ARCHIVED'
+};
+
 exports.Prisma.ModelName = {
   Reports: 'Reports',
   Codes: 'Codes',
-  ShipmentTask: 'ShipmentTask',
-  ShipmentProduct: 'ShipmentProduct',
-  Certificate: 'Certificate',
-  ShipmentLabel: 'ShipmentLabel'
+  Pallet: 'Pallet',
+  Box: 'Box',
+  Contractor: 'Contractor',
+  Nomenclature: 'Nomenclature'
 };
 /**
  * Create the Client
@@ -238,13 +295,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"./generated\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Reports {\n  id              String       @id @default(cuid())\n  startDate       DateTime     @map(\"start_date\")\n  endDate         DateTime     @map(\"end_date\")\n  gtin            String\n  manufactureDate String       @map(\"manufacture_date\")\n  bbd             String\n  batch           String\n  name            String\n  description     String\n  status          ReportStatus @default(IN_STOCK)\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  codes Codes[]\n\n  @@map(\"reports\")\n}\n\nmodel Codes {\n  id           String     @id @default(cuid())\n  code         String     @unique\n  gtin         String\n  boxNumber    Int?       @map(\"box_number\")\n  boxLabel     String?    @map(\"box_label\")\n  palletNumber Int?       @map(\"pallet_number\")\n  palletLabel  String?    @map(\"pallet_label\")\n  status       CodeStatus @default(IN_STOCK)\n\n  reportId String  @map(\"report_id\")\n  report   Reports @relation(fields: [reportId], references: [id])\n\n  @@map(\"codes\")\n}\n\nmodel ShipmentTask {\n  id            String   @id @default(cuid())\n  group         String\n  shippingDoc   String   @map(\"shipping_doc\")\n  nomerTn       String?  @map(\"nomer_tn\")\n  country       String\n  agent         Int\n  contract      String?\n  count         Int\n  operationDate DateTime @map(\"operation_date\")\n\n  // связи\n  products ShipmentProduct[]\n  labels   ShipmentLabel[]\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@map(\"shipment_tasks\")\n}\n\nmodel ShipmentProduct {\n  id       String @id @default(cuid())\n  gtin     String\n  cost     Float  @map(\"product_cost\")\n  tax      Float  @map(\"product_tax\")\n  currency String @map(\"product_currency\")\n\n  // сертификаты (могут отсутствовать)\n  certificates Certificate[]\n\n  shipmentId String\n  shipment   ShipmentTask @relation(fields: [shipmentId], references: [id])\n\n  @@map(\"shipment_products\")\n}\n\nmodel Certificate {\n  id              String   @id @default(cuid())\n  type            String   @map(\"certificate_type\")\n  number          String   @map(\"certificate_number\")\n  certificateDate DateTime @map(\"certificate_date\")\n\n  productId String\n  product   ShipmentProduct @relation(fields: [productId], references: [id])\n\n  @@map(\"certificates\")\n}\n\nmodel ShipmentLabel {\n  id         String       @id @default(cuid())\n  code       String // сам “label” (код маркировки)\n  shipmentId String\n  shipment   ShipmentTask @relation(fields: [shipmentId], references: [id])\n\n  @@map(\"shipment_labels\")\n}\n\nenum CodeStatus {\n  IN_STOCK\n  DAMAGED\n  RESERVE\n  SHIPPED\n}\n\nenum ReportStatus {\n  IN_STOCK\n  RESERVE\n  SHIPPED\n}\n",
-  "inlineSchemaHash": "139244369e9fc61ca4b891860f59bb58ab7b9eb3fd1e47f338eb0e8ee3a2aecb",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"./generated\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Reports {\n  id    String  @id @default(cuid())\n  // startDate       DateTime @map(\"start_date\")\n  // endDate         DateTime @map(\"end_date\")\n  agent String?\n\n  batch       String?\n  name        String?\n  description String?\n\n  fullName           String? @map(\"full_name\")\n  productBarcode     String? @map(\"product_barcode\")\n  volume             String?\n  contractorEgaisId  String? @map(\"contractor_egais_id\")\n  // externalCode       String?  @map(\"external_code\")\n  expirationDate     String? @map(\"expiration_date\")\n  alcoholPercent     String? @map(\"alcohol_percent\")\n  labelBox           String? @map(\"label_box\")\n  labelPallet        String? @map(\"label_pallet\")\n  dateManufacture    String? @map(\"date_manufacture\")\n  productionPlan     String? @map(\"production_plan\")\n  orderNumber        String? @map(\"order_number\")\n  qualityCertificate String? @map(\"quality_certificate\")\n  piecesPerPackage   String? @map(\"pieces_per_package\")\n  packagingPerPallet String? @map(\"packaging_per_pallet\")\n  labelsPerBox       String? @map(\"labels_per_box\")\n  labelsPerPallet    String? @map(\"labels_per_pallet\")\n  nl                 String? @map(\"nl\")\n  adInfo1            String? @map(\"ad_info1\")\n  adInfo2            String? @map(\"ad_info2\")\n  operatingHours     String? @map(\"operating_hours\")\n  db                 String? @map(\"db\")\n  docId              String? @map(\"doc_id\")\n\n  status ReportStatus @default(IN_STOCK)\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  codes   Codes[]\n  pallets Pallet[]\n  boxes   Box[]\n\n  @@map(\"reports\")\n}\n\nmodel Codes {\n  id    String @id @default(cuid())\n  code  String\n  akciz String\n\n  boxNumber    Int?    @map(\"box_number\")\n  boxLabel     String? @map(\"box_label\")\n  palletNumber Int?    @map(\"pallet_number\")\n  palletLabel  String? @map(\"pallet_label\")\n\n  status CodeStatus @default(IN_STOCK)\n\n  reportId String  @map(\"report_id\")\n  report   Reports @relation(fields: [reportId], references: [id])\n\n  boxId String? @map(\"box_id\") // ✅ теперь код знает, в какой коробке он лежит\n  box   Box?    @relation(fields: [boxId], references: [id])\n\n  @@map(\"codes\")\n}\n\nmodel Pallet {\n  id String @id @default(cuid())\n\n  palletNumber Int?         @map(\"pallet_number\")\n  palletLabel  String?      @map(\"pallet_label\")\n  status       PalletStatus @default(ACTIVE)\n\n  reportId String  @map(\"report_id\")\n  report   Reports @relation(fields: [reportId], references: [id])\n\n  boxes Box[]\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@map(\"pallets\")\n}\n\nmodel Box {\n  id String @id @default(cuid())\n\n  boxNumber Int?      @map(\"box_number\")\n  boxLabel  String?   @map(\"box_label\")\n  status    BoxStatus @default(ACTIVE)\n\n  reportId String  @map(\"report_id\")\n  report   Reports @relation(fields: [reportId], references: [id])\n\n  palletId String? @map(\"pallet_id\") // ✅ коробка может принадлежать паллете\n  pallet   Pallet? @relation(fields: [palletId], references: [id])\n\n  codes Codes[] // ✅ одна коробка — много кодов\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@map(\"boxes\")\n}\n\nmodel Contractor {\n  id                String  @id @default(cuid())\n  code              String?\n  name              String?\n  exportFormat      String?\n  barcodeType       String?\n  fileNameFormat    String?\n  lineNumber        String?\n  contractorEgaisId String?\n\n  shipperEgaisId   String?\n  shipperName      String?\n  recipientEgaisId String?\n  recipientName    String?\n  ssccExtension    String?\n  gs1Code          String?\n  additionalInfo   String?\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  nomenclatures Nomenclature[]\n\n  @@map(\"contractors\")\n}\n\n// Номенклатура\nmodel Nomenclature {\n  id             String      @id @default(cuid())\n  code           String?\n  name           String?\n  displayName    String?\n  productBarcode String?\n  volume         String?\n  egaisCode      String?\n  expirationDate String?\n  alcoholPercent String?\n  contractorId   String?\n  contractor     Contractor? @relation(fields: [contractorId], references: [id], onDelete: SetNull)\n  labelBox       String?\n  labelPallet    String?\n\n  externalCode String?\n\n  adInfo1 String?\n  adInfo2 String?\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@map(\"nomenclatures\")\n}\n\nenum CodeStatus {\n  IN_STOCK\n  DAMAGED\n  RESERVE\n  SHIPPED\n}\n\nenum ReportStatus {\n  IN_STOCK\n  RESERVE\n  SHIPPED\n}\n\nenum PalletStatus {\n  ACTIVE\n  SHIPPED\n  EMPTY\n  ARCHIVED\n}\n\nenum BoxStatus {\n  ACTIVE\n  SHIPPED\n  EMPTY\n  ARCHIVED\n}\n",
+  "inlineSchemaHash": "160d779cf3889df8bf888c6f2463975db67fc2bcc007d326eefbbe97682210c3",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Reports\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"startDate\",\"kind\":\"scalar\",\"type\":\"DateTime\",\"dbName\":\"start_date\"},{\"name\":\"endDate\",\"kind\":\"scalar\",\"type\":\"DateTime\",\"dbName\":\"end_date\"},{\"name\":\"gtin\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"manufactureDate\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"manufacture_date\"},{\"name\":\"bbd\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"batch\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"ReportStatus\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"codes\",\"kind\":\"object\",\"type\":\"Codes\",\"relationName\":\"CodesToReports\"}],\"dbName\":\"reports\"},\"Codes\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"gtin\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"boxNumber\",\"kind\":\"scalar\",\"type\":\"Int\",\"dbName\":\"box_number\"},{\"name\":\"boxLabel\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"box_label\"},{\"name\":\"palletNumber\",\"kind\":\"scalar\",\"type\":\"Int\",\"dbName\":\"pallet_number\"},{\"name\":\"palletLabel\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"pallet_label\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"CodeStatus\"},{\"name\":\"reportId\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"report_id\"},{\"name\":\"report\",\"kind\":\"object\",\"type\":\"Reports\",\"relationName\":\"CodesToReports\"}],\"dbName\":\"codes\"},\"ShipmentTask\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"group\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"shippingDoc\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"shipping_doc\"},{\"name\":\"nomerTn\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"nomer_tn\"},{\"name\":\"country\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"agent\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"contract\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"count\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"operationDate\",\"kind\":\"scalar\",\"type\":\"DateTime\",\"dbName\":\"operation_date\"},{\"name\":\"products\",\"kind\":\"object\",\"type\":\"ShipmentProduct\",\"relationName\":\"ShipmentProductToShipmentTask\"},{\"name\":\"labels\",\"kind\":\"object\",\"type\":\"ShipmentLabel\",\"relationName\":\"ShipmentLabelToShipmentTask\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"shipment_tasks\"},\"ShipmentProduct\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"gtin\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"cost\",\"kind\":\"scalar\",\"type\":\"Float\",\"dbName\":\"product_cost\"},{\"name\":\"tax\",\"kind\":\"scalar\",\"type\":\"Float\",\"dbName\":\"product_tax\"},{\"name\":\"currency\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"product_currency\"},{\"name\":\"certificates\",\"kind\":\"object\",\"type\":\"Certificate\",\"relationName\":\"CertificateToShipmentProduct\"},{\"name\":\"shipmentId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"shipment\",\"kind\":\"object\",\"type\":\"ShipmentTask\",\"relationName\":\"ShipmentProductToShipmentTask\"}],\"dbName\":\"shipment_products\"},\"Certificate\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"certificate_type\"},{\"name\":\"number\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"certificate_number\"},{\"name\":\"certificateDate\",\"kind\":\"scalar\",\"type\":\"DateTime\",\"dbName\":\"certificate_date\"},{\"name\":\"productId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"product\",\"kind\":\"object\",\"type\":\"ShipmentProduct\",\"relationName\":\"CertificateToShipmentProduct\"}],\"dbName\":\"certificates\"},\"ShipmentLabel\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"shipmentId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"shipment\",\"kind\":\"object\",\"type\":\"ShipmentTask\",\"relationName\":\"ShipmentLabelToShipmentTask\"}],\"dbName\":\"shipment_labels\"}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Reports\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"agent\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"batch\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"fullName\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"full_name\"},{\"name\":\"productBarcode\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"product_barcode\"},{\"name\":\"volume\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"contractorEgaisId\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"contractor_egais_id\"},{\"name\":\"expirationDate\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"expiration_date\"},{\"name\":\"alcoholPercent\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"alcohol_percent\"},{\"name\":\"labelBox\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"label_box\"},{\"name\":\"labelPallet\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"label_pallet\"},{\"name\":\"dateManufacture\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"date_manufacture\"},{\"name\":\"productionPlan\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"production_plan\"},{\"name\":\"orderNumber\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"order_number\"},{\"name\":\"qualityCertificate\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"quality_certificate\"},{\"name\":\"piecesPerPackage\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"pieces_per_package\"},{\"name\":\"packagingPerPallet\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"packaging_per_pallet\"},{\"name\":\"labelsPerBox\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"labels_per_box\"},{\"name\":\"labelsPerPallet\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"labels_per_pallet\"},{\"name\":\"nl\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"nl\"},{\"name\":\"adInfo1\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"ad_info1\"},{\"name\":\"adInfo2\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"ad_info2\"},{\"name\":\"operatingHours\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"operating_hours\"},{\"name\":\"db\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"db\"},{\"name\":\"docId\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"doc_id\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"ReportStatus\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"codes\",\"kind\":\"object\",\"type\":\"Codes\",\"relationName\":\"CodesToReports\"},{\"name\":\"pallets\",\"kind\":\"object\",\"type\":\"Pallet\",\"relationName\":\"PalletToReports\"},{\"name\":\"boxes\",\"kind\":\"object\",\"type\":\"Box\",\"relationName\":\"BoxToReports\"}],\"dbName\":\"reports\"},\"Codes\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"akciz\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"boxNumber\",\"kind\":\"scalar\",\"type\":\"Int\",\"dbName\":\"box_number\"},{\"name\":\"boxLabel\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"box_label\"},{\"name\":\"palletNumber\",\"kind\":\"scalar\",\"type\":\"Int\",\"dbName\":\"pallet_number\"},{\"name\":\"palletLabel\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"pallet_label\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"CodeStatus\"},{\"name\":\"reportId\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"report_id\"},{\"name\":\"report\",\"kind\":\"object\",\"type\":\"Reports\",\"relationName\":\"CodesToReports\"},{\"name\":\"boxId\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"box_id\"},{\"name\":\"box\",\"kind\":\"object\",\"type\":\"Box\",\"relationName\":\"BoxToCodes\"}],\"dbName\":\"codes\"},\"Pallet\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"palletNumber\",\"kind\":\"scalar\",\"type\":\"Int\",\"dbName\":\"pallet_number\"},{\"name\":\"palletLabel\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"pallet_label\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"PalletStatus\"},{\"name\":\"reportId\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"report_id\"},{\"name\":\"report\",\"kind\":\"object\",\"type\":\"Reports\",\"relationName\":\"PalletToReports\"},{\"name\":\"boxes\",\"kind\":\"object\",\"type\":\"Box\",\"relationName\":\"BoxToPallet\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"pallets\"},\"Box\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"boxNumber\",\"kind\":\"scalar\",\"type\":\"Int\",\"dbName\":\"box_number\"},{\"name\":\"boxLabel\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"box_label\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"BoxStatus\"},{\"name\":\"reportId\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"report_id\"},{\"name\":\"report\",\"kind\":\"object\",\"type\":\"Reports\",\"relationName\":\"BoxToReports\"},{\"name\":\"palletId\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"pallet_id\"},{\"name\":\"pallet\",\"kind\":\"object\",\"type\":\"Pallet\",\"relationName\":\"BoxToPallet\"},{\"name\":\"codes\",\"kind\":\"object\",\"type\":\"Codes\",\"relationName\":\"BoxToCodes\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"boxes\"},\"Contractor\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"exportFormat\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"barcodeType\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"fileNameFormat\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lineNumber\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"contractorEgaisId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"shipperEgaisId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"shipperName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"recipientEgaisId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"recipientName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"ssccExtension\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"gs1Code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"additionalInfo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"nomenclatures\",\"kind\":\"object\",\"type\":\"Nomenclature\",\"relationName\":\"ContractorToNomenclature\"}],\"dbName\":\"contractors\"},\"Nomenclature\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"displayName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"productBarcode\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"volume\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"egaisCode\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expirationDate\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"alcoholPercent\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"contractorId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"contractor\",\"kind\":\"object\",\"type\":\"Contractor\",\"relationName\":\"ContractorToNomenclature\"},{\"name\":\"labelBox\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"labelPallet\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"externalCode\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"adInfo1\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"adInfo2\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"nomenclatures\"}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),

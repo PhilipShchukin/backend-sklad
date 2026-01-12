@@ -1,6 +1,9 @@
 import { CodeStatus, Prisma } from '@/prisma/generated';
 import { Body, Controller, Delete, Get, Patch, Post } from '@nestjs/common';
-import { CreatePackagingDto } from './dto/create-packaging.dto';
+import {
+  ChangePalletStatusDto,
+  CreatePackagingDto,
+} from './dto/create-packaging.dto';
 import { MoveBoxDto } from './dto/move-code.dto';
 import { PackagingService } from './packaging.service';
 
@@ -18,6 +21,7 @@ export class PackagingController {
 
   @Post('create')
   async uploadReport(@Body() dto: CreatePackagingDto) {
+    console.log('create');
     return this.packagingService.createReport(dto);
   }
 
@@ -69,5 +73,30 @@ export class PackagingController {
       body.reportId,
       body.boxNumber,
     );
+  }
+
+  @Patch('pallet/status')
+  async changePalletStatus(@Body() dto: ChangePalletStatusDto) {
+    return this.packagingService.changePalletStatus(dto);
+  }
+
+  @Patch('pallet/unpack')
+  unpackPallet(@Body() body: { reportId: string; palletNumber: number }) {
+    return this.packagingService.unpackPallet(body.palletNumber, body.reportId);
+  }
+
+  @Delete('pallet/delete')
+  deletePallet(@Body() body: { reportId: string; palletNumber: number }) {
+    return this.packagingService.deletePallet(body.palletNumber, body.reportId);
+  }
+
+  @Patch('box/unpack')
+  unpackBox(@Body() body: { reportId: string; boxNumber: number }) {
+    return this.packagingService.unpackBox(body.boxNumber, body.reportId);
+  }
+
+  @Delete('box/delete')
+  deleteBox(@Body() body: { reportId: string; boxNumber: number }) {
+    return this.packagingService.deleteBox(body.boxNumber, body.reportId);
   }
 }

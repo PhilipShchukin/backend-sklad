@@ -1,7 +1,13 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
 import { AuthService } from '../auth/auth.service';
+
+import * as fs from 'fs';
+import * as path from 'path';
+
+// const REPORTS_DIR = 'C:/ПО/reports/records_json_files';
+const REPORTS_DIR = 'D:/records-dev';
 
 @Injectable()
 export class DataService {
@@ -13,7 +19,7 @@ export class DataService {
   ) {}
 
   async getAgentsList(): Promise<any> {
-    console.log('111')
+    console.log('111');
     try {
       // Используйте метод с проверкой валидности
       const token = await this.authService.getValidToken();
@@ -64,5 +70,47 @@ export class DataService {
       });
       throw error;
     }
+  }
+
+  getAllReports() {
+    const files = fs
+      .readdirSync(REPORTS_DIR)
+      .filter((f) => f.endsWith('.json'));
+
+    return files.map((filename) => {
+      const fullPath = path.join(REPORTS_DIR, filename);
+      const json = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+
+      return {
+        filename,
+        Batch: json.Batch,
+      };
+    });
+  }
+
+  getReportByFilename(filename: string) {
+    const fullPath = path.join(REPORTS_DIR, filename);
+
+    if (!fs.existsSync(fullPath)) {
+      throw new NotFoundException('Файл не найден');
+    }
+
+    const data = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+
+    return {
+      ...data,
+      filename,
+    };
+  }
+
+  deleteReport(filename: string) {
+    const fullPath = path.join(REPORTS_DIR, filename);
+
+    if (!fs.existsSync(fullPath)) {
+      throw new NotFoundException('Файл не найден');
+    }
+
+    fs.unlinkSync(fullPath);
+    return true;
   }
 }
