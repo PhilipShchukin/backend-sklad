@@ -1,5 +1,6 @@
 import { PrismaService } from '@/src/core/prisma/prisma.service';
 import { Injectable, Logger } from '@nestjs/common';
+import * as ExcelJS from 'exceljs';
 import * as fs from 'fs';
 import * as path from 'path';
 import { create } from 'xmlbuilder2';
@@ -279,7 +280,7 @@ export class ExportService {
 
     // 3. Формируем CSV
     for (const rep of shipment.selectedReports || []) {
-      const partyNumber = rep.orderNumber ?? rep.batch ?? '';
+      const partyNumber = rep.batch ?? '';
 
       for (const pallet of rep.codes?.pallets || []) {
         if (!scannedPallets.has(pallet.name)) continue;
@@ -313,6 +314,197 @@ export class ExportService {
     this.logger.log(`Export CSV saved: ${filePath}`);
 
     return { csv, filePath, fileName };
+  }
+
+  async generateTxtFromShipment(
+    shipment: any,
+  ): Promise<{ txt: string; filePath: string; fileName: string }> {
+    const rows: string[] = [];
+
+    // header
+    rows.push(
+      'ЕАН;Код;Наименование;Марка;Короб;Паллета;ШтукВКоробе;НомерПартии',
+    );
+
+    // ===== 1. Собираем сканированные коробки и паллеты =====
+    const scannedBoxes = new Set<string>();
+    const scannedPallets = new Set<string>();
+
+    for (const rep of shipment.selectedReports || []) {
+      for (const p of rep.codes?.pallets || []) {
+        const scanned = (p.boxes || []).filter((b: any) => b.isScanned);
+
+        if (scanned.length && p.name) {
+          scannedPallets.add(p.name);
+        }
+
+        for (const b of scanned) {
+          if (b.boxLabel) scannedBoxes.add(b.boxLabel);
+        }
+      }
+    }
+
+    // ===== 2. Загружаем коробки из БД =====
+    const dbBoxes = scannedBoxes.size
+      ? await this.prisma.box.findMany({
+          where: { boxLabel: { in: [...scannedBoxes] } },
+          include: { codes: true },
+        })
+      : [];
+
+    const boxMap = new Map<string, any>();
+    for (const box of dbBoxes) {
+      boxMap.set(box.boxLabel, box);
+    }
+
+    // ===== 3. Формируем TXT (ТОЧНО как CSV, но другой формат) =====
+    for (const rep of shipment.selectedReports || []) {
+      const ean = rep.contractorEgaisId ?? '';
+      const name = rep.name ?? '';
+      const party = rep.batch ?? '';
+
+      for (const pallet of rep.codes?.pallets || []) {
+        if (!scannedPallets.has(pallet.name)) continue;
+
+        const scannedBoxesInPallet = (pallet.boxes || []).filter(
+          (b: any) => b.isScanned,
+        );
+
+        for (const boxPayload of scannedBoxesInPallet) {
+          const boxLabel = boxPayload.boxLabel;
+          const boxFromDb = boxMap.get(boxLabel);
+          const codes = boxFromDb?.codes ?? [];
+
+          // 👉 источник количества
+          const piecesInBox = boxPayload.count ?? rep.quantity ?? '';
+
+          for (const code of codes) {
+            rows.push(
+              [
+                ean, // ЕАН
+                '', // Код
+                name, // Наименование
+                code.akciz, // Марка
+                boxLabel, // Короб
+                pallet.name, // Паллета
+                piecesInBox, // ШтукВКоробе
+                party, // НомерПартии
+              ].join(';'),
+            );
+          }
+        }
+      }
+    }
+
+    const txt = rows.join('\n');
+
+    // ===== 4. Сохраняем файл =====
+    const fileName = `report_${shipment.docId}.txt`;
+    const filePath = path.join(this.EXPORT_DIR, fileName);
+
+    fs.writeFileSync(filePath, txt, 'utf8');
+
+    this.logger.log(`Export TXT saved: ${filePath}`);
+
+    return { txt, filePath, fileName };
+  }
+
+  async generateXlsxFromShipment(
+    shipment: any,
+  ): Promise<{ xlsx: Buffer; filePath: string; fileName: string }> {
+    /** ===============================
+     * 1. ТОЧНО ТА ЖЕ ЛОГИКА, ЧТО В TXT
+     * =============================== */
+    const rows: string[] = [];
+
+    rows.push(
+      'ЕАН;Код;Наименование;Марка;Короб;Паллета;ШтукВКоробе;НомерПартии',
+    );
+
+    const scannedBoxes = new Set<string>();
+    const scannedPallets = new Set<string>();
+
+    for (const rep of shipment.selectedReports || []) {
+      for (const p of rep.codes?.pallets || []) {
+        const scanned = (p.boxes || []).filter((b: any) => b.isScanned);
+
+        if (scanned.length && p.name) scannedPallets.add(p.name);
+
+        for (const b of scanned) {
+          if (b.boxLabel) scannedBoxes.add(b.boxLabel);
+        }
+      }
+    }
+
+    const dbBoxes = scannedBoxes.size
+      ? await this.prisma.box.findMany({
+          where: { boxLabel: { in: [...scannedBoxes] } },
+          include: { codes: true },
+        })
+      : [];
+
+    const boxMap = new Map<string, any>();
+    for (const box of dbBoxes) {
+      boxMap.set(box.boxLabel, box);
+    }
+
+    for (const rep of shipment.selectedReports || []) {
+      const ean = rep.contractorEgaisId ?? '';
+      const name = rep.name ?? '';
+      const party = rep.batch ?? '';
+
+      for (const pallet of rep.codes?.pallets || []) {
+        if (!scannedPallets.has(pallet.name)) continue;
+
+        const scannedBoxesInPallet = (pallet.boxes || []).filter(
+          (b: any) => b.isScanned,
+        );
+
+        for (const boxPayload of scannedBoxesInPallet) {
+          const boxLabel = boxPayload.boxLabel;
+          const boxFromDb = boxMap.get(boxLabel);
+          const codes = boxFromDb?.codes ?? [];
+
+          const piecesInBox = boxPayload.count ?? rep.quantity ?? '';
+
+          for (const code of codes) {
+            rows.push(
+              [
+                ean,
+                '',
+                name,
+                code.akciz,
+                boxLabel,
+                pallet.name,
+                piecesInBox,
+                party,
+              ].join(';'),
+            );
+          }
+        }
+      }
+    }
+
+    /** ===============================
+     * 2. ПРЕВРАЩАЕМ rows → XLSX
+     * =============================== */
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet('Report');
+
+    for (const row of rows) {
+      sheet.addRow(row.split(';'));
+    }
+
+    const fileName = `report_${shipment.docId}.xlsx`;
+    const filePath = path.join(this.EXPORT_DIR, fileName);
+
+    // ⛔ НИКАКИХ utf8
+    await workbook.xlsx.writeFile(filePath);
+
+    const buffer = await workbook.xlsx.writeBuffer();
+    const xlsx = Buffer.from(buffer);
+
+    return { xlsx, filePath, fileName };
   }
 
   async exportCsvFromDeviceFile(filename: string) {
@@ -351,6 +543,44 @@ export class ExportService {
       xml,
       fileName,
       localPath: savedPath,
+    };
+  }
+
+  async exportTxtFromDeviceFile(filename: string) {
+    // 1) берём JSON с телефона
+    const shipment = await this.deviceSync.readShipmentFile(filename);
+
+    console.log('shipment', shipment);
+
+    // 2) используем твою существующую функцию (НЕ ТРОГАЕМ ЕЁ)
+    const { txt, fileName } = await this.generateTxtFromShipment(shipment);
+
+    // 3) дополнительно сохраняем в C:/ПО/reports
+    const savedPath = this.saveToLocalReportsDir(fileName, txt);
+
+    return {
+      txt,
+      fileName,
+      localPath: savedPath,
+    };
+  }
+
+  async exportXlsxFromDeviceFile(filename: string) {
+    // 1) берём JSON с телефона
+    const shipment = await this.deviceSync.readShipmentFile(filename);
+
+    console.log('shipment', shipment);
+
+    // 2) используем твою существующую функцию (НЕ ТРОГАЕМ ЕЁ)
+    const { xlsx, fileName } = await this.generateXlsxFromShipment(shipment);
+
+    // 3) дополнительно сохраняем в C:/ПО/reports
+    // const savedPath = this.saveToLocalReportsDir(fileName, xlsx);
+
+    return {
+      xlsx,
+      fileName,
+      // localPath: savedPath,
     };
   }
 

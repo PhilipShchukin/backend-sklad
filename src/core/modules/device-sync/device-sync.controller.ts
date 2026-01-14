@@ -291,4 +291,26 @@ export class DeviceSyncController {
       'Нужно передать либо shipment, либо filename',
     );
   }
+
+  @Post('txt')
+  async generateTxt(@Body() body: any) {
+    if (body.filename) {
+      return await this.exportService.exportTxtFromDeviceFile(body.filename);
+    }
+
+    throw new BadRequestException(
+      'Нужно передать либо shipment, либо filename',
+    );
+  }
+
+  @Post('xlsx')
+  async generateXlsx(@Body() body: any) {
+    if (body.filename) {
+      return await this.exportService.exportXlsxFromDeviceFile(body.filename);
+    }
+
+    throw new BadRequestException(
+      'Нужно передать либо shipment, либо filename',
+    );
+  }
 }
