@@ -1,8 +1,8 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import axios from 'axios';
 import { AuthService } from '../auth/auth.service';
 
+import axios from 'axios';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -19,13 +19,10 @@ export class DataService {
   ) {}
 
   async getAgentsList(): Promise<any> {
-    console.log('111');
     try {
-      // Используйте метод с проверкой валидности
-      const token = await this.authService.getValidToken();
-      console.log('Token:', token);
+      const config = await this.authService.getAuthConfigAsync();
 
-      const dataUrl = this.configService.get<string>('DATA_URL');
+      // const dataUrl = this.configService.get<string>('DATA_URL');
       const requestData = {
         // Ваши параметры согласно документации API
         // Например:
@@ -37,31 +34,10 @@ export class DataService {
       const response = await axios.post(
         'https://sandbox-api.datamark.by/contracts/agentsList',
         requestData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-            Token: token, // иногда API ожидает заголовок 'Token'
-            'User-Agent': 'axios/1.12.2',
-            Accept: 'application/json, text/plain, */*',
-          },
-          timeout: 5000,
-        },
+        config,
       );
 
-      console.log('Agents list:', response.data);
       return response.data;
-
-      // const response = await axios.post(dataUrl, {
-      //   headers: {
-      //     // ДОБАВЬТЕ "Bearer "
-      //     Authorization: `Bearer ${token}`,
-      //     'Content-Type': 'application/json',
-      //     Accept: 'application/json',
-      //   },
-      // });
-
-      // return response.data;
     } catch (error) {
       this.logger.error('Data fetch error:', {
         status: error.response?.status,

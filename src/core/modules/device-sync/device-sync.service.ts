@@ -1,11 +1,16 @@
 import { PrismaService } from '@/src/core/prisma/prisma.service';
-import { Injectable, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  Logger,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { exec } from 'child_process';
 import * as fs from 'fs';
+import * as fsPromises from 'fs/promises';
 import * as path from 'path';
 import { AdbService } from './adb.service';
 
-import axios from 'axios';
 import {
   BoxData,
   PalletData,
@@ -19,40 +24,43 @@ export class DeviceSyncService {
   private readonly logger = new Logger();
   private readonly BACKUP_DIR = path.join(process.cwd(), 'sync_backups');
   private readonly LOGS_DIR = path.join(process.cwd(), 'sync_logs');
-  private appPackage = 'com.sklad.app'; // !!! ОБНОВИ ПОД СВОЁ
+  private readonly storagePath: string;
 
   constructor(
     private readonly adbService: AdbService,
     private prisma: PrismaService,
-  ) {}
-
-  // private basePath = `/storage/emulated/0/Android/data/${this.appPackage}/files`;
-  // private basePath = `/storage/emulated/0/Android/data/${this.appPackage}/files`;
+    private readonly config: ConfigService,
+  ) {
+    this.storagePath = this.config.get<string>('TASKS_STORAGE_PATH');
+    if (!this.storagePath) {
+      throw new Error('TASKS_STORAGE_PATH is not defined');
+    }
+  }
 
   private basePath = `/storage/emulated/0/Documents`;
 
-  // adb push file.json /storage/emulated/0/Documents/warehouse/
   private warehousePath = `${this.basePath}/warehouse`;
 
-  // async pushTask(task: any) {
-  //   await this.ensureFolder();
-
-  //   const fileName = `task-${Date.now()}.json`;
-  //   const localFile = path.resolve(`./temp-${fileName}`);
-
-  //   writeFileSync(localFile, JSON.stringify(task, null, 2));
-
-  //   return this.execCommand(
-  //     `adb push "${localFile}" "${this.warehousePath}/${fileName}"`,
-  //   );
-  // }
-
   async pushTask(task: any) {
-    await axios.post('http://127.0.0.1:8765/adb/push-task', { task });
-    console.log('pushTaskpushTask', { task });
+    // console.log('tasktasktask', task);
+    try {
+      if (!fs.existsSync(this.storagePath)) {
+        await fsPromises.mkdir(this.storagePath, { recursive: true });
+      }
 
-    // await axios.post('http://0.0.0.0:8765/adb/push-task', { task });
-    // await axios.post('http://172.16.16.138:8765/adb/push-task', { task });
+      const filename = `task-${Date.now()}.json`;
+      const filePath = path.join(this.storagePath, filename);
+
+      await fsPromises.writeFile(
+        filePath,
+        JSON.stringify(task, null, 2),
+        'utf-8',
+      );
+
+      return { filename };
+    } catch (e) {
+      throw new InternalServerErrorException('Failed to save task file');
+    }
   }
 
   async pullResult() {
@@ -66,31 +74,12 @@ export class DeviceSyncService {
     return require(localFile);
   }
 
-  // private async ensureFolder() {
-  //   // создаём корневую папку приложения (если нет)
-  //   await this.execCommand(`adb shell mkdir -p "${this.basePath}"`);
-
-  //   // создаём warehouse (вложенную)
-  //   await this.execCommand(`adb shell mkdir -p "${this.warehousePath}"`);
-  // }
-
   private execCommand(cmd: string) {
     return new Promise((resolve, reject) => {
       exec(cmd, (err, stdout, stderr) => {
         if (err) reject(stderr || err.message);
         else resolve(stdout);
       });
-    });
-  }
-
-  ///// comeback json
-
-  private ensureDirectories() {
-    [this.BACKUP_DIR, this.LOGS_DIR].forEach((dir) => {
-      if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true });
-        this.logger.log(`📁 Создана директория: ${dir}`);
-      }
     });
   }
 

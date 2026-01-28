@@ -5,7 +5,9 @@ import {
   Pallet,
   PalletStatus,
   Prisma,
+  Reports,
   ReportStatus,
+  ReportStatusMarking,
 } from '@/prisma/generated';
 import {
   ConflictException,
@@ -14,22 +16,51 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from 'src/core/prisma/prisma.service';
 import {
+  AddManufactureDto,
+  ManufactureReportResponseDto,
+} from './dto/add-manufacture.dto';
+import {
   ChangePalletStatusDto,
   CreatePackagingDto,
 } from './dto/create-packaging.dto';
 import { MoveBoxDto } from './dto/move-code.dto';
 
+import { HttpService } from '@nestjs/axios';
+import { firstValueFrom } from 'rxjs';
+
+import { formatDateToYYYYMMDD } from '@/src/utils/formatDate';
+import { AuthService } from '../auth/auth.service';
+import { MarkingApiConfig } from '../auth/config/marking-api.config';
+import { markingApiConfig } from '../auth/config/marking.config';
+import { IApiResponse } from '../auth/interfaces/api-response.interface';
+export enum ProductType {
+  Cosmetics = 'cosmetics',
+}
+
 @Injectable()
 export class PackagingService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly httpService: HttpService,
+    private readonly authService: AuthService,
+  ) {}
+
+  private async ensureAuthenticated() {
+    const { username, password } = markingApiConfig;
+    if (!this.authService.getToken()) {
+      await this.authService.login({
+        username,
+        password,
+        is_rules_agree: true,
+      });
+    }
+    return this.authService.getAuthConfig();
+  }
 
   async createReport(dto: CreatePackagingDto) {
-    // console.log(dto, '02002020');
-    return this.prisma.$transaction(async (tx) => {
-      // 1️⃣ Проверяем существующие коды (теперь вытягиваем product.code)
-      const allCodes = dto.units.boxes.flatMap((b) =>
-        b.products.map((p) => p.code),
-      );
+    // 1️⃣ Сначала ТОЛЬКО работа с БД
+    const { report, codesData } = await this.prisma.$transaction(async (tx) => {
+      const allCodes = dto.units.boxes.flatMap((b) => b.products);
 
       const existing = await tx.codes.findMany({
         where: { code: { in: allCodes } },
@@ -38,45 +69,24 @@ export class PackagingService {
 
       if (existing.length > 0) {
         throw new ConflictException(
-          `Найдены существующие коды в БД: ${existing.map((x) => x.code).join(', ')}`,
+          `Найдены существующие коды в БД: ${existing
+            .map((x) => x.code)
+            .join(', ')}`,
         );
       }
 
-      // 2️⃣ Создаём Report
       const report = await tx.reports.create({
         data: {
-          // startDate: new Date(dto.StartDate),
-          // endDate: new Date(dto.EndDate),
-          agent: dto.agent,
-          name: dto.name,
-          fullName: dto.fullName,
-          productBarcode: dto.productBarcode,
-          volume: dto.volume,
-          contractorEgaisId: dto.contractorEgaisId,
-          // externalCode: dto.externalCode,
-          expirationDate: dto.expirationDate,
-          labelBox: dto.labelBox,
-          labelPallet: dto.labelPallet,
-          productionPlan: dto.production_plan,
-          orderNumber: dto.order_number,
-          qualityCertificate: dto.quality_certificate,
-          piecesPerPackage: dto.pieces_per_package,
-          packagingPerPallet: dto.packaging_per_pallet,
-          labelsPerBox: dto.labels_per_box,
-          labelsPerPallet: dto.labels_per_pallet,
-          nl: dto.NL,
-          adInfo1: dto.adInfo1,
-          adInfo2: dto.adInfo2,
-          operatingHours: dto.operatingHours,
-          db: dto.db,
-          docId: dto.docId,
-          dateManufacture: dto.date_manufacture,
-          batch: dto.batch,
+          gtin: dto.gtin,
+          // name: dto.name,
+          dateManufacture: dto.ManufactureDate,
+          bbd: dto.BBD,
+          batch: dto.Batch,
           status: ReportStatus.IN_STOCK,
+          marking: ReportStatusMarking.PENDING,
         },
       });
 
-      // 3️⃣ Создаем паллеты пакетно
       const palletsData = dto.units.pallets.map((p, i) => ({
         palletNumber: i + 1,
         palletLabel: p.name,
@@ -86,7 +96,6 @@ export class PackagingService {
 
       await tx.pallet.createMany({ data: palletsData });
 
-      // Получаем id паллет
       const palletsFromDb = await tx.pallet.findMany({
         where: { reportId: report.id },
       });
@@ -94,7 +103,6 @@ export class PackagingService {
       const palletMap = new Map<string, Pallet>();
       palletsFromDb.forEach((p) => palletMap.set(p.palletLabel!, p));
 
-      // 4️⃣ Создаём коробки
       const boxesData: Prisma.BoxCreateManyInput[] = dto.units.boxes.map(
         (box, i) => {
           const linkedPallet = dto.units.pallets.find((p) =>
@@ -114,7 +122,6 @@ export class PackagingService {
 
       await tx.box.createMany({ data: boxesData });
 
-      // Получаем id коробок
       const boxesFromDb = await tx.box.findMany({
         where: { reportId: report.id },
       });
@@ -122,7 +129,6 @@ export class PackagingService {
       const boxMap = new Map<string, Box>();
       boxesFromDb.forEach((b) => boxMap.set(b.boxLabel!, b));
 
-      // 5️⃣ Создаём коды
       const codesData: Prisma.CodesCreateManyInput[] = [];
 
       dto.units.boxes.forEach((box) => {
@@ -136,8 +142,7 @@ export class PackagingService {
 
         box.products.forEach((product) => {
           codesData.push({
-            code: product.code, // ⬅️ теперь из объекта
-            akciz: product.akciz, // ⬅️ теперь тоже из объекта
+            code: product,
             boxId: boxRec?.id,
             boxNumber: boxRec?.boxNumber,
             boxLabel: box.name,
@@ -152,22 +157,56 @@ export class PackagingService {
       if (codesData.length > 0) {
         await tx.codes.createMany({ data: codesData });
       }
-      console.log('reportEnd', report);
-      return report;
+
+      return { report, codesData };
     });
+
+    // 2️⃣ ВНЕ транзакции — внешний запрос + обновление статуса
+    this.markingReportItem(codesData, report).catch(() => null);
+
+    return report;
   }
 
-  // async getAllReport() {
-  //   const allReport = this.prisma.reports.findMany({
-  //     include: { codes: true },
-  //   });
+  async markingReportItem(
+    codesData: Prisma.CodesCreateManyInput[],
+    report: Reports,
+  ): Promise<void> {
+    try {
+      const codes = codesData.map((item) => item.code);
 
-  //   if (!allReport) {
-  //     throw new NotFoundException('Не удалось получить файлы фасовок');
-  //   }
+      const markingCodesForThePortal: AddManufactureDto = {
+        group: ProductType.Cosmetics,
+        labels: codes,
+        params: {
+          manufacture_date: formatDateToYYYYMMDD(report.dateManufacture),
+          expiration_date: report.bbd,
+          alcohol_percentage: 0,
+        },
+      };
 
-  //   return allReport;
-  // }
+      await this.addManufacture(markingCodesForThePortal);
+
+      await this.prisma.reports.update({
+        where: { id: report.id },
+        data: {
+          marking: ReportStatusMarking.COMPLETED,
+        },
+      });
+    } catch (error) {
+      await this.prisma.reports.update({
+        where: { id: report.id },
+        data: {
+          marking: ReportStatusMarking.FAILED,
+        },
+      });
+
+      console.error(
+        `Ошибка при маркировке отчета ${report.id}:`,
+        error?.message || error,
+      );
+    }
+  }
+
   async getAllReport() {
     const allReport = await this.prisma.reports.findMany({
       include: {
@@ -182,110 +221,6 @@ export class PackagingService {
 
     return allReport;
   }
-
-  // async moveBox(dto: MoveBoxDto) {
-  //   const { boxNumber, reportId, newPalletNumber } = dto;
-
-  //   // 1️⃣ Находим коробку
-  //   const box = await this.prisma.box.findFirst({
-  //     where: { boxNumber, reportId },
-  //   });
-
-  //   if (!box) {
-  //     throw new NotFoundException('Box not found in this report');
-  //   }
-
-  //   // 2️⃣ Находим паллету, куда хотим переместить коробку
-  //   const pallet = await this.prisma.pallet.findFirst({
-  //     where: { reportId, palletNumber: newPalletNumber },
-  //   });
-
-  //   if (!pallet) {
-  //     throw new NotFoundException(
-  //       `Pallet ${newPalletNumber} not found in this report`,
-  //     );
-  //   }
-
-  //   if (pallet.status === 'ARCHIVED') {
-  //     throw new ConflictException('Cannot move box to archived pallet');
-  //   }
-
-  //   // 3️⃣ Обновляем коробку — указываем новую паллету
-  //   await this.prisma.box.update({
-  //     where: { id: box.id },
-  //     data: { palletId: pallet.id },
-  //   });
-
-  //   // 4️⃣ Обновляем все коды, связанные с этой коробкой
-  //   await this.prisma.codes.updateMany({
-  //     where: { boxId: box.id },
-  //     data: {
-  //       palletNumber: pallet.palletNumber,
-  //       palletLabel: pallet.palletLabel,
-  //     },
-  //   });
-
-  //   return {
-  //     success: true,
-  //     message: `Box ${box.boxLabel} moved to pallet ${pallet.palletLabel}`,
-  //   };
-  // }
-
-  // async moveBox(dto: MoveBoxDto) {
-  //   const { boxNumber, reportId, newPalletNumber } = dto;
-
-  //   // Находим коробку
-  //   const box = await this.prisma.box.findFirst({
-  //     where: { boxNumber, reportId },
-  //   });
-
-  //   if (!box) {
-  //     throw new NotFoundException('Box not found in this report');
-  //   }
-
-  //   // Находим паллету
-  //   const pallet = await this.prisma.pallet.findFirst({
-  //     where: { reportId, palletNumber: newPalletNumber },
-  //   });
-
-  //   if (!pallet) {
-  //     throw new NotFoundException(
-  //       `Pallet ${newPalletNumber} not found in this report`,
-  //     );
-  //   }
-
-  //   if (pallet.status === 'ARCHIVED') {
-  //     throw new ConflictException('Cannot move box to archived pallet');
-  //   }
-
-  //   // Обновляем коробку — указываем новую паллету
-  //   await this.prisma.box.update({
-  //     where: { id: box.id },
-  //     data: { palletId: pallet.id },
-  //   });
-
-  //   // Обновляем все коды, связанные с этой коробкой
-  //   await this.prisma.codes.updateMany({
-  //     where: { boxId: box.id },
-  //     data: {
-  //       palletNumber: pallet.palletNumber,
-  //       palletLabel: pallet.palletLabel,
-  //     },
-  //   });
-
-  //   // Если паллета была пустая, делаем её активной
-  //   if (pallet.status === 'EMPTY') {
-  //     await this.prisma.pallet.update({
-  //       where: { id: pallet.id },
-  //       data: { status: 'ACTIVE' },
-  //     });
-  //   }
-
-  //   return {
-  //     success: true,
-  //     message: `Box ${box.boxLabel} moved to pallet ${pallet.palletLabel}`,
-  //   };
-  // }
 
   async moveBox(dto: MoveBoxDto) {
     const { boxNumber, reportId, newPalletNumber } = dto;
@@ -374,37 +309,6 @@ export class PackagingService {
     return true;
   }
 
-  // async getAvailablePalletsForBox(reportId: string, boxNumber: number) {
-  //   // Доступность паллет, для конкретной коробки, не включая собственную
-  //   // сначала узнаём, на какой паллете сейчас эта коробка
-  //   const currentBox = await this.prisma.codes.findFirst({
-  //     where: { reportId, boxNumber },
-  //     select: { palletNumber: true },
-  //   });
-
-  //   if (!currentBox) {
-  //     throw new NotFoundException('Коробка не найдена');
-  //   }
-
-  //   // теперь достаём все уникальные паллеты для этой фасовки, кроме текущей
-  //   const pallets = await this.prisma.codes.findMany({
-  //     distinct: ['palletNumber'],
-  //     where: {
-  //       reportId,
-  //       palletNumber: {
-  //         not: currentBox.palletNumber,
-  //         // not: null,
-  //       },
-  //     },
-  //     select: {
-  //       palletNumber: true,
-  //       palletLabel: true,
-  //     },
-  //   });
-
-  //   return pallets.map((p) => [p.palletNumber, p.palletLabel]);
-  // }
-
   async getAvailablePalletsForBox(reportId: string, boxNumber: number) {
     const currentBox = await this.prisma.codes.findFirst({
       where: { reportId, boxNumber },
@@ -488,23 +392,6 @@ export class PackagingService {
     };
   }
 
-  // Расформировать паллету — снять все коробки, но паллету оставить
-  // async unpackPallet(palletNumber: number, reportId: string) {
-  //   await this.prisma.$transaction(async (tx) => {
-  //     // Обнуляем паллету у всех кодов
-  //     await tx.codes.updateMany({
-  //       where: { palletNumber, reportId },
-  //       data: { palletNumber: null, palletLabel: null },
-  //     });
-
-  //     // Обновляем статус паллеты
-  //     await tx.pallet.updateMany({
-  //       where: { palletNumber, reportId },
-  //       data: { status: 'EMPTY' },
-  //     });
-  //   });
-  //   return { message: `Паллета ${palletNumber} расформирована` };
-  // }
   async unpackPallet(palletNumber: number, reportId: string) {
     // Находим паллету с коробками
     const pallet = await this.prisma.pallet.findFirst({
@@ -581,5 +468,32 @@ export class PackagingService {
       });
     });
     return { message: `Коробка ${boxNumber} полностью удалена` };
+  }
+
+  async addManufacture(
+    dto: AddManufactureDto,
+  ): Promise<IApiResponse<ManufactureReportResponseDto>> {
+    try {
+      const config = await this.ensureAuthenticated();
+      // console.log('addManufacture', config);
+
+      const response = await firstValueFrom(
+        this.httpService.post<IApiResponse<ManufactureReportResponseDto>>(
+          `${MarkingApiConfig.BASE_URL}/v3/reports/addManufacture`,
+          dto,
+          config,
+        ),
+      );
+
+      return response.data;
+    } catch (error) {
+      console.error(
+        'Add manufacture error:',
+        error.response?.data || error.message,
+      );
+      throw new Error(
+        error.response?.data?.detail || 'Failed to add manufacture',
+      );
+    }
   }
 }

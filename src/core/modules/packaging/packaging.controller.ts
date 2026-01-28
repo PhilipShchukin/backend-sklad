@@ -21,8 +21,14 @@ export class PackagingController {
 
   @Post('create')
   async uploadReport(@Body() dto: CreatePackagingDto) {
-    console.log('create');
+    // console.log('create');
     return this.packagingService.createReport(dto);
+  }
+
+  @Post('portal')
+  async pushPortal(@Body() dto: ReportWithCodes) {
+    // console.log('portal');
+    return this.packagingService.markingReportItem(dto.codes, dto);
   }
 
   @Get()

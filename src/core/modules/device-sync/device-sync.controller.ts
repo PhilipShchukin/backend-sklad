@@ -28,9 +28,8 @@ export class DeviceSyncController {
   }
 
   @Post('send')
-  async sendToDevice(@Body() task: any) {
-    await this.deviceSyncService.pushTask(task);
-    return { status: 'sent' };
+  async pushTask(@Body() body: any) {
+    return this.deviceSyncService.pushTask(body);
   }
 
   @Get('receive')
@@ -39,7 +38,6 @@ export class DeviceSyncController {
     return { status: 'received', data };
   }
 
-  ////// new
   @Get('status')
   @ApiOperation({ summary: 'Проверить статус подключения устройства' })
   @ApiResponse({

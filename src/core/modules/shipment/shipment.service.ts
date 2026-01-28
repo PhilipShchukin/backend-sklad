@@ -5,65 +5,65 @@ import { Injectable } from '@nestjs/common';
 export class ShipmentService {
   constructor(private prisma: PrismaService) {}
 
-  async getAgents(): Promise<string[]> {
+  async getGtin(): Promise<string[]> {
     const reports = await this.prisma.reports.findMany({
-      select: { agent: true },
+      select: { gtin: true },
     });
-    console.log(reports, 'report');
-    return [...new Set(reports.map((item) => item.agent))];
+    return [...new Set(reports.map((item) => item.gtin))];
   }
 
-  async getReportsForAgent(agent: string) {
-    // Получаем все отчеты для агента
-    const reports = await this.prisma.reports.findMany({
-      where: { agent },
+  async getReportsForGtin(gtins: string[]) {
+    const grouped = await this.prisma.codes.groupBy({
+      by: ['reportId'],
+      where: {
+        status: 'IN_STOCK',
+        report: {
+          gtin: {
+            in: gtins,
+          },
+        },
+      },
+      _count: {
+        _all: true,
+      },
     });
 
-    // Считаем количество кодов для каждого отчета
-    const reportsWithCounts = await Promise.all(
-      reports.map(async (report) => {
-        const codesCount = await this.prisma.codes.count({
-          where: { reportId: report.id, status: 'IN_STOCK' },
-        });
+    const reports = await this.prisma.reports.findMany({
+      where: {
+        id: { in: grouped.map((g) => g.reportId) },
+      },
+      select: {
+        id: true,
+        gtin: true,
+      },
+    });
 
-        return {
-          id: report.id,
-          // startDate: report.startDate,
-          // endDate: report.endDate,
-          orderNumber: report.orderNumber,
-          contractorEgaisId: report.contractorEgaisId,
-          agent: report.agent,
-          dateManufacture: report.dateManufacture,
-          batch: report.batch,
-          name: report.name,
-          description: report.description,
-          status: report.status,
-          createdAt: report.createdAt,
-          updatedAt: report.updatedAt,
-          codesCount,
-        };
-      }),
-    );
-    console.log('reportsWithCounts', reportsWithCounts);
-    return reportsWithCounts;
+    const map = new Map(reports.map((r) => [r.id, r.gtin]));
+
+    const result: Record<string, number> = {};
+
+    for (const item of grouped) {
+      const gtin = map.get(item.reportId);
+      if (!gtin) continue;
+      result[gtin] = (result[gtin] ?? 0) + item._count._all;
+    }
+
+    const a = Object.entries(result).map(([gtin, count]) => ({
+      gtin,
+      count,
+    }));
+
+    return a;
   }
 
-  async getCodesForReport(reportId: string) {
-    // выбираем только нужные поля; фильтр по статус (IN_STOCK) — при необходимости
-
-    // return this.prisma.box.findMany({
-    //   where: {
-    //     reportId
-    //   },
-    //   select: {
-    //     codes:true
-    //   }
-    // })
-
+  async getCodesForReport(gtin: string) {
     return this.prisma.codes.findMany({
       where: {
-        reportId,
-        // status: 'IN_STOCK'  // если нужно фильтровать
+        report: {
+          gtin: gtin, // 🔥 фильтрация через relation
+        },
+
+        // status: 'IN_STOCK', // если нужно
       },
       select: {
         code: true,
@@ -72,26 +72,4 @@ export class ShipmentService {
       },
     });
   }
-
-  // // 1. Список уникальных продуктов
-  // async getUniqueProducts() {
-  //   const products = await this.prisma.reports.groupBy({
-  //     by: ['gtin', 'name'],
-  //   });
-
-  //   // на фронт отправляем только имя и gtin
-  //   return products.map((p) => ({
-  //     gtin: p.gtin,
-  //     name: p.name,
-  //   }));
-  // }
-
-  // // 2. Количество доступных кодов IN_STOCK
-  // async getStockByGtin(gtin: string) {
-  //   const count = await this.prisma.codes.count({
-  //     where: { gtin, status: 'IN_STOCK' },
-  //   });
-
-  //   return { gtin, count };
-  // }
 }

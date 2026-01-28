@@ -1,8 +1,11 @@
+import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
-import { PackagingService } from './packaging.service';
+import { AuthModule } from '../auth/auth.module';
 import { PackagingController } from './packaging.controller';
+import { PackagingService } from './packaging.service';
 
 @Module({
+  imports: [AuthModule, HttpModule],
   controllers: [PackagingController],
   providers: [PackagingService],
 })

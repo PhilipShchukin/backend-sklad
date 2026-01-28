@@ -123,6 +123,8 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 exports.Prisma.ReportsScalarFieldEnum = {
   id: 'id',
   agent: 'agent',
+  gtin: 'gtin',
+  bbd: 'bbd',
   batch: 'batch',
   name: 'name',
   description: 'description',
@@ -149,6 +151,7 @@ exports.Prisma.ReportsScalarFieldEnum = {
   db: 'db',
   docId: 'docId',
   status: 'status',
+  marking: 'marking',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -156,7 +159,6 @@ exports.Prisma.ReportsScalarFieldEnum = {
 exports.Prisma.CodesScalarFieldEnum = {
   id: 'id',
   code: 'code',
-  akciz: 'akciz',
   boxNumber: 'boxNumber',
   boxLabel: 'boxLabel',
   palletNumber: 'palletNumber',
@@ -247,6 +249,12 @@ exports.ReportStatus = exports.$Enums.ReportStatus = {
   SHIPPED: 'SHIPPED'
 };
 
+exports.ReportStatusMarking = exports.$Enums.ReportStatusMarking = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+};
+
 exports.CodeStatus = exports.$Enums.CodeStatus = {
   IN_STOCK: 'IN_STOCK',
   DAMAGED: 'DAMAGED',
@@ -257,6 +265,7 @@ exports.CodeStatus = exports.$Enums.CodeStatus = {
 exports.PalletStatus = exports.$Enums.PalletStatus = {
   ACTIVE: 'ACTIVE',
   SHIPPED: 'SHIPPED',
+  RESERVE: 'RESERVE',
   EMPTY: 'EMPTY',
   ARCHIVED: 'ARCHIVED'
 };
@@ -264,6 +273,7 @@ exports.PalletStatus = exports.$Enums.PalletStatus = {
 exports.BoxStatus = exports.$Enums.BoxStatus = {
   ACTIVE: 'ACTIVE',
   SHIPPED: 'SHIPPED',
+  RESERVE: 'RESERVE',
   EMPTY: 'EMPTY',
   ARCHIVED: 'ARCHIVED'
 };

@@ -5,15 +5,13 @@ import {
   IsEnum,
   IsInt,
   IsString,
+  Length,
   ValidateNested,
 } from 'class-validator';
 
 export class ProductDto {
   @IsString()
   code: string;
-
-  @IsString()
-  akciz: string;
 }
 
 export class BoxUnitDto {
@@ -21,9 +19,8 @@ export class BoxUnitDto {
   name: string;
 
   @IsArray()
-  @ValidateNested({ each: true })
-  @Type(() => ProductDto)
-  products: ProductDto[];
+  @IsString({ each: true })
+  products: string[];
 }
 // export class BoxUnitDto {
 //   @IsString()
@@ -88,92 +85,97 @@ export class UnitsDto {
 // }
 
 export class CreatePackagingDto {
-  //   @IsDate({ message: 'Неверный формат даты начала фасовки' })
-  // StartDate: string;
+  // @IsString()
+  // fullName: string;
 
-  //   @IsDate({ message: 'Неверный формат даты окончания фасовки' })
-  // EndDate: string;
+  // @IsString()
+  // productBarcode: string;
 
-  @IsString()
-  fullName: string;
+  // @IsString()
+  // volume: string;
 
-  @IsString()
-  productBarcode: string;
-
-  @IsString()
-  volume: string;
-
-  @IsString()
-  contractorEgaisId: string;
+  // @IsString()
+  // contractorEgaisId: string;
 
   // @IsString()
   // externalCode: string;
 
-  @IsString()
-  expirationDate: string;
+  @IsString({ message: 'GTIN должен быть строчкой' })
+  @Length(14, 14, { message: 'GTIN должен быть 14 символов' })
+  gtin: string;
+
+  // @IsString()
+  // expirationDate: string;
+
+  // @IsString()
+  // alcoholPercent: string;
+
+  // @IsString()
+  // labelBox: string;
+
+  // @IsString()
+  // labelPallet: string;
+
+  // @IsString()
+  // agent: string;
 
   @IsString()
-  alcoholPercent: string;
+  Batch: string;
 
   @IsString()
-  labelBox: string;
+  BBD: string;
 
   @IsString()
-  labelPallet: string;
+  description: string;
 
   @IsString()
-  agent: string;
+  ManufactureDate: string;
 
-  @IsString()
-  batch: string;
+  // @IsString()
+  // production_plan: string;
 
-  @IsString()
-  date_manufacture: string;
+  // @IsString()
+  // order_number: string;
 
-  @IsString()
-  production_plan: string;
+  // @IsString()
+  // quality_certificate: string;
 
-  @IsString()
-  order_number: string;
+  // @IsString()
+  // pieces_per_package: string;
 
-  @IsString()
-  quality_certificate: string;
+  // @IsString()
+  // packaging_per_pallet: string;
 
-  @IsString()
-  pieces_per_package: string;
+  // @IsString()
+  // labels_per_box: string;
 
-  @IsString()
-  packaging_per_pallet: string;
+  // @IsString()
+  // @Optional()
+  // labels_per_pallet: string;
 
-  @IsString()
-  labels_per_box: string;
-
-  @IsString()
-  labels_per_pallet: string;
-
-  @IsString({ message: 'Имя должно быть строчкой' })
-  name: string;
+  // @IsString({ message: 'Имя должно быть строчкой' })
+  // name: string;
 
   // @IsString()
   // description: string;
 
-  @IsString()
-  NL: string;
+  // @IsString()
+  // NL: string;
 
-  @IsString()
-  adInfo1: string;
+  // @IsString()
+  // adInfo1: string;
 
-  @IsString()
-  adInfo2: string;
+  // @IsString()
+  // adInfo2: string;
 
-  @IsString()
-  operatingHours: string;
+  // @IsString()
+  // operatingHours: string;
 
-  @IsString()
-  db: string;
+  // @IsString()
+  // db: string;
 
-  @IsString()
-  docId: string;
+  // @IsString()
+  // docId: string;
 
   // @IsEnum(ReportStatus)
   // status: ReportStatus;

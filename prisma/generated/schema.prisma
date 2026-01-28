@@ -9,11 +9,12 @@ datasource db {
 }
 
 model Reports {
-  id    String  @id @default(cuid())
+  id          String  @id @default(cuid())
   // startDate       DateTime @map("start_date")
   // endDate         DateTime @map("end_date")
-  agent String?
-
+  agent       String?
+  gtin        String
+  bbd         String
   batch       String?
   name        String?
   description String?
@@ -42,7 +43,8 @@ model Reports {
   db                 String? @map("db")
   docId              String? @map("doc_id")
 
-  status ReportStatus @default(IN_STOCK)
+  status  ReportStatus        @default(IN_STOCK)
+  marking ReportStatusMarking @default(FAILED)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -55,9 +57,9 @@ model Reports {
 }
 
 model Codes {
-  id    String @id @default(cuid())
-  code  String
-  akciz String
+  id   String @id @default(cuid())
+  code String
+  // akciz        String   
 
   boxNumber    Int?    @map("box_number")
   boxLabel     String? @map("box_label")
@@ -178,6 +180,12 @@ enum ReportStatus {
   IN_STOCK
   RESERVE
   SHIPPED
+}
+
+enum ReportStatusMarking {
+  PENDING   @map("pending")
+  COMPLETED @map("completed")
+  FAILED    @map("failed")
 }
 
 enum PalletStatus {

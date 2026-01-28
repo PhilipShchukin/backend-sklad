@@ -298,21 +298,4 @@ export class AdbService {
       return { total: '0', used: '0', free: '0' };
     }
   }
-
-  /**
-   * Альтернативный метод получения списка файлов
-   * (оставляем для совместимости, но теперь использует Rust бэкенд)
-   */
-  private async getFileListAlternative(): Promise<string[]> {
-    return this.getFileList(); // Просто используем основной метод
-  }
-
-  // Вспомогательный метод для форматирования байтов
-  private formatBytes(bytes: number): string {
-    if (bytes === 0) return '0 Bytes';
-    const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-  }
 }

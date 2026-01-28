@@ -67,9 +67,19 @@ export const ReportStatus: {
 export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
 
 
+export const ReportStatusMarking: {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+};
+
+export type ReportStatusMarking = (typeof ReportStatusMarking)[keyof typeof ReportStatusMarking]
+
+
 export const PalletStatus: {
   ACTIVE: 'ACTIVE',
   SHIPPED: 'SHIPPED',
+  RESERVE: 'RESERVE',
   EMPTY: 'EMPTY',
   ARCHIVED: 'ARCHIVED'
 };
@@ -80,6 +90,7 @@ export type PalletStatus = (typeof PalletStatus)[keyof typeof PalletStatus]
 export const BoxStatus: {
   ACTIVE: 'ACTIVE',
   SHIPPED: 'SHIPPED',
+  RESERVE: 'RESERVE',
   EMPTY: 'EMPTY',
   ARCHIVED: 'ARCHIVED'
 };
@@ -95,6 +106,10 @@ export const CodeStatus: typeof $Enums.CodeStatus
 export type ReportStatus = $Enums.ReportStatus
 
 export const ReportStatus: typeof $Enums.ReportStatus
+
+export type ReportStatusMarking = $Enums.ReportStatusMarking
+
+export const ReportStatusMarking: typeof $Enums.ReportStatusMarking
 
 export type PalletStatus = $Enums.PalletStatus
 
@@ -1529,6 +1544,8 @@ export namespace Prisma {
   export type ReportsMinAggregateOutputType = {
     id: string | null
     agent: string | null
+    gtin: string | null
+    bbd: string | null
     batch: string | null
     name: string | null
     description: string | null
@@ -1555,6 +1572,7 @@ export namespace Prisma {
     db: string | null
     docId: string | null
     status: $Enums.ReportStatus | null
+    marking: $Enums.ReportStatusMarking | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -1562,6 +1580,8 @@ export namespace Prisma {
   export type ReportsMaxAggregateOutputType = {
     id: string | null
     agent: string | null
+    gtin: string | null
+    bbd: string | null
     batch: string | null
     name: string | null
     description: string | null
@@ -1588,6 +1608,7 @@ export namespace Prisma {
     db: string | null
     docId: string | null
     status: $Enums.ReportStatus | null
+    marking: $Enums.ReportStatusMarking | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -1595,6 +1616,8 @@ export namespace Prisma {
   export type ReportsCountAggregateOutputType = {
     id: number
     agent: number
+    gtin: number
+    bbd: number
     batch: number
     name: number
     description: number
@@ -1621,6 +1644,7 @@ export namespace Prisma {
     db: number
     docId: number
     status: number
+    marking: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -1630,6 +1654,8 @@ export namespace Prisma {
   export type ReportsMinAggregateInputType = {
     id?: true
     agent?: true
+    gtin?: true
+    bbd?: true
     batch?: true
     name?: true
     description?: true
@@ -1656,6 +1682,7 @@ export namespace Prisma {
     db?: true
     docId?: true
     status?: true
+    marking?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -1663,6 +1690,8 @@ export namespace Prisma {
   export type ReportsMaxAggregateInputType = {
     id?: true
     agent?: true
+    gtin?: true
+    bbd?: true
     batch?: true
     name?: true
     description?: true
@@ -1689,6 +1718,7 @@ export namespace Prisma {
     db?: true
     docId?: true
     status?: true
+    marking?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -1696,6 +1726,8 @@ export namespace Prisma {
   export type ReportsCountAggregateInputType = {
     id?: true
     agent?: true
+    gtin?: true
+    bbd?: true
     batch?: true
     name?: true
     description?: true
@@ -1722,6 +1754,7 @@ export namespace Prisma {
     db?: true
     docId?: true
     status?: true
+    marking?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -1802,6 +1835,8 @@ export namespace Prisma {
   export type ReportsGroupByOutputType = {
     id: string
     agent: string | null
+    gtin: string
+    bbd: string
     batch: string | null
     name: string | null
     description: string | null
@@ -1828,6 +1863,7 @@ export namespace Prisma {
     db: string | null
     docId: string | null
     status: $Enums.ReportStatus
+    marking: $Enums.ReportStatusMarking
     createdAt: Date
     updatedAt: Date
     _count: ReportsCountAggregateOutputType | null
@@ -1852,6 +1888,8 @@ export namespace Prisma {
   export type ReportsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     agent?: boolean
+    gtin?: boolean
+    bbd?: boolean
     batch?: boolean
     name?: boolean
     description?: boolean
@@ -1878,6 +1916,7 @@ export namespace Prisma {
     db?: boolean
     docId?: boolean
     status?: boolean
+    marking?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     codes?: boolean | Reports$codesArgs<ExtArgs>
@@ -1889,6 +1928,8 @@ export namespace Prisma {
   export type ReportsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     agent?: boolean
+    gtin?: boolean
+    bbd?: boolean
     batch?: boolean
     name?: boolean
     description?: boolean
@@ -1915,6 +1956,7 @@ export namespace Prisma {
     db?: boolean
     docId?: boolean
     status?: boolean
+    marking?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["reports"]>
@@ -1922,6 +1964,8 @@ export namespace Prisma {
   export type ReportsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     agent?: boolean
+    gtin?: boolean
+    bbd?: boolean
     batch?: boolean
     name?: boolean
     description?: boolean
@@ -1948,6 +1992,7 @@ export namespace Prisma {
     db?: boolean
     docId?: boolean
     status?: boolean
+    marking?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["reports"]>
@@ -1955,6 +2000,8 @@ export namespace Prisma {
   export type ReportsSelectScalar = {
     id?: boolean
     agent?: boolean
+    gtin?: boolean
+    bbd?: boolean
     batch?: boolean
     name?: boolean
     description?: boolean
@@ -1981,11 +2028,12 @@ export namespace Prisma {
     db?: boolean
     docId?: boolean
     status?: boolean
+    marking?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ReportsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "agent" | "batch" | "name" | "description" | "fullName" | "productBarcode" | "volume" | "contractorEgaisId" | "expirationDate" | "alcoholPercent" | "labelBox" | "labelPallet" | "dateManufacture" | "productionPlan" | "orderNumber" | "qualityCertificate" | "piecesPerPackage" | "packagingPerPallet" | "labelsPerBox" | "labelsPerPallet" | "nl" | "adInfo1" | "adInfo2" | "operatingHours" | "db" | "docId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["reports"]>
+  export type ReportsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "agent" | "gtin" | "bbd" | "batch" | "name" | "description" | "fullName" | "productBarcode" | "volume" | "contractorEgaisId" | "expirationDate" | "alcoholPercent" | "labelBox" | "labelPallet" | "dateManufacture" | "productionPlan" | "orderNumber" | "qualityCertificate" | "piecesPerPackage" | "packagingPerPallet" | "labelsPerBox" | "labelsPerPallet" | "nl" | "adInfo1" | "adInfo2" | "operatingHours" | "db" | "docId" | "status" | "marking" | "createdAt" | "updatedAt", ExtArgs["result"]["reports"]>
   export type ReportsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     codes?: boolean | Reports$codesArgs<ExtArgs>
     pallets?: boolean | Reports$palletsArgs<ExtArgs>
@@ -2005,6 +2053,8 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       agent: string | null
+      gtin: string
+      bbd: string
       batch: string | null
       name: string | null
       description: string | null
@@ -2031,6 +2081,7 @@ export namespace Prisma {
       db: string | null
       docId: string | null
       status: $Enums.ReportStatus
+      marking: $Enums.ReportStatusMarking
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["reports"]>
@@ -2461,6 +2512,8 @@ export namespace Prisma {
   interface ReportsFieldRefs {
     readonly id: FieldRef<"Reports", 'String'>
     readonly agent: FieldRef<"Reports", 'String'>
+    readonly gtin: FieldRef<"Reports", 'String'>
+    readonly bbd: FieldRef<"Reports", 'String'>
     readonly batch: FieldRef<"Reports", 'String'>
     readonly name: FieldRef<"Reports", 'String'>
     readonly description: FieldRef<"Reports", 'String'>
@@ -2487,6 +2540,7 @@ export namespace Prisma {
     readonly db: FieldRef<"Reports", 'String'>
     readonly docId: FieldRef<"Reports", 'String'>
     readonly status: FieldRef<"Reports", 'ReportStatus'>
+    readonly marking: FieldRef<"Reports", 'ReportStatusMarking'>
     readonly createdAt: FieldRef<"Reports", 'DateTime'>
     readonly updatedAt: FieldRef<"Reports", 'DateTime'>
   }
@@ -2992,7 +3046,6 @@ export namespace Prisma {
   export type CodesMinAggregateOutputType = {
     id: string | null
     code: string | null
-    akciz: string | null
     boxNumber: number | null
     boxLabel: string | null
     palletNumber: number | null
@@ -3005,7 +3058,6 @@ export namespace Prisma {
   export type CodesMaxAggregateOutputType = {
     id: string | null
     code: string | null
-    akciz: string | null
     boxNumber: number | null
     boxLabel: string | null
     palletNumber: number | null
@@ -3018,7 +3070,6 @@ export namespace Prisma {
   export type CodesCountAggregateOutputType = {
     id: number
     code: number
-    akciz: number
     boxNumber: number
     boxLabel: number
     palletNumber: number
@@ -3043,7 +3094,6 @@ export namespace Prisma {
   export type CodesMinAggregateInputType = {
     id?: true
     code?: true
-    akciz?: true
     boxNumber?: true
     boxLabel?: true
     palletNumber?: true
@@ -3056,7 +3106,6 @@ export namespace Prisma {
   export type CodesMaxAggregateInputType = {
     id?: true
     code?: true
-    akciz?: true
     boxNumber?: true
     boxLabel?: true
     palletNumber?: true
@@ -3069,7 +3118,6 @@ export namespace Prisma {
   export type CodesCountAggregateInputType = {
     id?: true
     code?: true
-    akciz?: true
     boxNumber?: true
     boxLabel?: true
     palletNumber?: true
@@ -3169,7 +3217,6 @@ export namespace Prisma {
   export type CodesGroupByOutputType = {
     id: string
     code: string
-    akciz: string
     boxNumber: number | null
     boxLabel: string | null
     palletNumber: number | null
@@ -3201,7 +3248,6 @@ export namespace Prisma {
   export type CodesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    akciz?: boolean
     boxNumber?: boolean
     boxLabel?: boolean
     palletNumber?: boolean
@@ -3216,7 +3262,6 @@ export namespace Prisma {
   export type CodesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    akciz?: boolean
     boxNumber?: boolean
     boxLabel?: boolean
     palletNumber?: boolean
@@ -3231,7 +3276,6 @@ export namespace Prisma {
   export type CodesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
-    akciz?: boolean
     boxNumber?: boolean
     boxLabel?: boolean
     palletNumber?: boolean
@@ -3246,7 +3290,6 @@ export namespace Prisma {
   export type CodesSelectScalar = {
     id?: boolean
     code?: boolean
-    akciz?: boolean
     boxNumber?: boolean
     boxLabel?: boolean
     palletNumber?: boolean
@@ -3256,7 +3299,7 @@ export namespace Prisma {
     boxId?: boolean
   }
 
-  export type CodesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "akciz" | "boxNumber" | "boxLabel" | "palletNumber" | "palletLabel" | "status" | "reportId" | "boxId", ExtArgs["result"]["codes"]>
+  export type CodesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "boxNumber" | "boxLabel" | "palletNumber" | "palletLabel" | "status" | "reportId" | "boxId", ExtArgs["result"]["codes"]>
   export type CodesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     report?: boolean | ReportsDefaultArgs<ExtArgs>
     box?: boolean | Codes$boxArgs<ExtArgs>
@@ -3279,7 +3322,6 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       code: string
-      akciz: string
       boxNumber: number | null
       boxLabel: string | null
       palletNumber: number | null
@@ -3714,7 +3756,6 @@ export namespace Prisma {
   interface CodesFieldRefs {
     readonly id: FieldRef<"Codes", 'String'>
     readonly code: FieldRef<"Codes", 'String'>
-    readonly akciz: FieldRef<"Codes", 'String'>
     readonly boxNumber: FieldRef<"Codes", 'Int'>
     readonly boxLabel: FieldRef<"Codes", 'String'>
     readonly palletNumber: FieldRef<"Codes", 'Int'>
@@ -8967,6 +9008,8 @@ export namespace Prisma {
   export const ReportsScalarFieldEnum: {
     id: 'id',
     agent: 'agent',
+    gtin: 'gtin',
+    bbd: 'bbd',
     batch: 'batch',
     name: 'name',
     description: 'description',
@@ -8993,6 +9036,7 @@ export namespace Prisma {
     db: 'db',
     docId: 'docId',
     status: 'status',
+    marking: 'marking',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -9003,7 +9047,6 @@ export namespace Prisma {
   export const CodesScalarFieldEnum: {
     id: 'id',
     code: 'code',
-    akciz: 'akciz',
     boxNumber: 'boxNumber',
     boxLabel: 'boxLabel',
     palletNumber: 'palletNumber',
@@ -9147,6 +9190,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'ReportStatusMarking'
+   */
+  export type EnumReportStatusMarkingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatusMarking'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportStatusMarking[]'
+   */
+  export type ListEnumReportStatusMarkingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatusMarking[]'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -9239,6 +9296,8 @@ export namespace Prisma {
     NOT?: ReportsWhereInput | ReportsWhereInput[]
     id?: StringFilter<"Reports"> | string
     agent?: StringNullableFilter<"Reports"> | string | null
+    gtin?: StringFilter<"Reports"> | string
+    bbd?: StringFilter<"Reports"> | string
     batch?: StringNullableFilter<"Reports"> | string | null
     name?: StringNullableFilter<"Reports"> | string | null
     description?: StringNullableFilter<"Reports"> | string | null
@@ -9265,6 +9324,7 @@ export namespace Prisma {
     db?: StringNullableFilter<"Reports"> | string | null
     docId?: StringNullableFilter<"Reports"> | string | null
     status?: EnumReportStatusFilter<"Reports"> | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFilter<"Reports"> | $Enums.ReportStatusMarking
     createdAt?: DateTimeFilter<"Reports"> | Date | string
     updatedAt?: DateTimeFilter<"Reports"> | Date | string
     codes?: CodesListRelationFilter
@@ -9275,6 +9335,8 @@ export namespace Prisma {
   export type ReportsOrderByWithRelationInput = {
     id?: SortOrder
     agent?: SortOrderInput | SortOrder
+    gtin?: SortOrder
+    bbd?: SortOrder
     batch?: SortOrderInput | SortOrder
     name?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
@@ -9301,6 +9363,7 @@ export namespace Prisma {
     db?: SortOrderInput | SortOrder
     docId?: SortOrderInput | SortOrder
     status?: SortOrder
+    marking?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     codes?: CodesOrderByRelationAggregateInput
@@ -9314,6 +9377,8 @@ export namespace Prisma {
     OR?: ReportsWhereInput[]
     NOT?: ReportsWhereInput | ReportsWhereInput[]
     agent?: StringNullableFilter<"Reports"> | string | null
+    gtin?: StringFilter<"Reports"> | string
+    bbd?: StringFilter<"Reports"> | string
     batch?: StringNullableFilter<"Reports"> | string | null
     name?: StringNullableFilter<"Reports"> | string | null
     description?: StringNullableFilter<"Reports"> | string | null
@@ -9340,6 +9405,7 @@ export namespace Prisma {
     db?: StringNullableFilter<"Reports"> | string | null
     docId?: StringNullableFilter<"Reports"> | string | null
     status?: EnumReportStatusFilter<"Reports"> | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFilter<"Reports"> | $Enums.ReportStatusMarking
     createdAt?: DateTimeFilter<"Reports"> | Date | string
     updatedAt?: DateTimeFilter<"Reports"> | Date | string
     codes?: CodesListRelationFilter
@@ -9350,6 +9416,8 @@ export namespace Prisma {
   export type ReportsOrderByWithAggregationInput = {
     id?: SortOrder
     agent?: SortOrderInput | SortOrder
+    gtin?: SortOrder
+    bbd?: SortOrder
     batch?: SortOrderInput | SortOrder
     name?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
@@ -9376,6 +9444,7 @@ export namespace Prisma {
     db?: SortOrderInput | SortOrder
     docId?: SortOrderInput | SortOrder
     status?: SortOrder
+    marking?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ReportsCountOrderByAggregateInput
@@ -9389,6 +9458,8 @@ export namespace Prisma {
     NOT?: ReportsScalarWhereWithAggregatesInput | ReportsScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Reports"> | string
     agent?: StringNullableWithAggregatesFilter<"Reports"> | string | null
+    gtin?: StringWithAggregatesFilter<"Reports"> | string
+    bbd?: StringWithAggregatesFilter<"Reports"> | string
     batch?: StringNullableWithAggregatesFilter<"Reports"> | string | null
     name?: StringNullableWithAggregatesFilter<"Reports"> | string | null
     description?: StringNullableWithAggregatesFilter<"Reports"> | string | null
@@ -9415,6 +9486,7 @@ export namespace Prisma {
     db?: StringNullableWithAggregatesFilter<"Reports"> | string | null
     docId?: StringNullableWithAggregatesFilter<"Reports"> | string | null
     status?: EnumReportStatusWithAggregatesFilter<"Reports"> | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingWithAggregatesFilter<"Reports"> | $Enums.ReportStatusMarking
     createdAt?: DateTimeWithAggregatesFilter<"Reports"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Reports"> | Date | string
   }
@@ -9425,7 +9497,6 @@ export namespace Prisma {
     NOT?: CodesWhereInput | CodesWhereInput[]
     id?: StringFilter<"Codes"> | string
     code?: StringFilter<"Codes"> | string
-    akciz?: StringFilter<"Codes"> | string
     boxNumber?: IntNullableFilter<"Codes"> | number | null
     boxLabel?: StringNullableFilter<"Codes"> | string | null
     palletNumber?: IntNullableFilter<"Codes"> | number | null
@@ -9440,7 +9511,6 @@ export namespace Prisma {
   export type CodesOrderByWithRelationInput = {
     id?: SortOrder
     code?: SortOrder
-    akciz?: SortOrder
     boxNumber?: SortOrderInput | SortOrder
     boxLabel?: SortOrderInput | SortOrder
     palletNumber?: SortOrderInput | SortOrder
@@ -9458,7 +9528,6 @@ export namespace Prisma {
     OR?: CodesWhereInput[]
     NOT?: CodesWhereInput | CodesWhereInput[]
     code?: StringFilter<"Codes"> | string
-    akciz?: StringFilter<"Codes"> | string
     boxNumber?: IntNullableFilter<"Codes"> | number | null
     boxLabel?: StringNullableFilter<"Codes"> | string | null
     palletNumber?: IntNullableFilter<"Codes"> | number | null
@@ -9473,7 +9542,6 @@ export namespace Prisma {
   export type CodesOrderByWithAggregationInput = {
     id?: SortOrder
     code?: SortOrder
-    akciz?: SortOrder
     boxNumber?: SortOrderInput | SortOrder
     boxLabel?: SortOrderInput | SortOrder
     palletNumber?: SortOrderInput | SortOrder
@@ -9494,7 +9562,6 @@ export namespace Prisma {
     NOT?: CodesScalarWhereWithAggregatesInput | CodesScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Codes"> | string
     code?: StringWithAggregatesFilter<"Codes"> | string
-    akciz?: StringWithAggregatesFilter<"Codes"> | string
     boxNumber?: IntNullableWithAggregatesFilter<"Codes"> | number | null
     boxLabel?: StringNullableWithAggregatesFilter<"Codes"> | string | null
     palletNumber?: IntNullableWithAggregatesFilter<"Codes"> | number | null
@@ -9885,6 +9952,8 @@ export namespace Prisma {
   export type ReportsCreateInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -9911,6 +9980,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
     codes?: CodesCreateNestedManyWithoutReportInput
@@ -9921,6 +9991,8 @@ export namespace Prisma {
   export type ReportsUncheckedCreateInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -9947,6 +10019,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
     codes?: CodesUncheckedCreateNestedManyWithoutReportInput
@@ -9957,6 +10030,8 @@ export namespace Prisma {
   export type ReportsUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9983,6 +10058,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     codes?: CodesUpdateManyWithoutReportNestedInput
@@ -9993,6 +10069,8 @@ export namespace Prisma {
   export type ReportsUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -10019,6 +10097,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     codes?: CodesUncheckedUpdateManyWithoutReportNestedInput
@@ -10029,6 +10108,8 @@ export namespace Prisma {
   export type ReportsCreateManyInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -10055,6 +10136,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -10062,6 +10144,8 @@ export namespace Prisma {
   export type ReportsUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -10088,6 +10172,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -10095,6 +10180,8 @@ export namespace Prisma {
   export type ReportsUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -10121,6 +10208,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -10128,7 +10216,6 @@ export namespace Prisma {
   export type CodesCreateInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -10141,7 +10228,6 @@ export namespace Prisma {
   export type CodesUncheckedCreateInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -10154,7 +10240,6 @@ export namespace Prisma {
   export type CodesUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -10167,7 +10252,6 @@ export namespace Prisma {
   export type CodesUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -10180,7 +10264,6 @@ export namespace Prisma {
   export type CodesCreateManyInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -10193,7 +10276,6 @@ export namespace Prisma {
   export type CodesUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -10204,7 +10286,6 @@ export namespace Prisma {
   export type CodesUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -10686,6 +10767,13 @@ export namespace Prisma {
     not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
   }
 
+  export type EnumReportStatusMarkingFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatusMarking | EnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatusMarking[] | ListEnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatusMarking[] | ListEnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusMarkingFilter<$PrismaModel> | $Enums.ReportStatusMarking
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -10735,6 +10823,8 @@ export namespace Prisma {
   export type ReportsCountOrderByAggregateInput = {
     id?: SortOrder
     agent?: SortOrder
+    gtin?: SortOrder
+    bbd?: SortOrder
     batch?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -10761,6 +10851,7 @@ export namespace Prisma {
     db?: SortOrder
     docId?: SortOrder
     status?: SortOrder
+    marking?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -10768,6 +10859,8 @@ export namespace Prisma {
   export type ReportsMaxOrderByAggregateInput = {
     id?: SortOrder
     agent?: SortOrder
+    gtin?: SortOrder
+    bbd?: SortOrder
     batch?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -10794,6 +10887,7 @@ export namespace Prisma {
     db?: SortOrder
     docId?: SortOrder
     status?: SortOrder
+    marking?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -10801,6 +10895,8 @@ export namespace Prisma {
   export type ReportsMinOrderByAggregateInput = {
     id?: SortOrder
     agent?: SortOrder
+    gtin?: SortOrder
+    bbd?: SortOrder
     batch?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -10827,6 +10923,7 @@ export namespace Prisma {
     db?: SortOrder
     docId?: SortOrder
     status?: SortOrder
+    marking?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -10877,6 +10974,16 @@ export namespace Prisma {
     _max?: NestedEnumReportStatusFilter<$PrismaModel>
   }
 
+  export type EnumReportStatusMarkingWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatusMarking | EnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatusMarking[] | ListEnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatusMarking[] | ListEnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusMarkingWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatusMarking
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusMarkingFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusMarkingFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -10922,7 +11029,6 @@ export namespace Prisma {
   export type CodesCountOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    akciz?: SortOrder
     boxNumber?: SortOrder
     boxLabel?: SortOrder
     palletNumber?: SortOrder
@@ -10940,7 +11046,6 @@ export namespace Prisma {
   export type CodesMaxOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    akciz?: SortOrder
     boxNumber?: SortOrder
     boxLabel?: SortOrder
     palletNumber?: SortOrder
@@ -10953,7 +11058,6 @@ export namespace Prisma {
   export type CodesMinOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
-    akciz?: SortOrder
     boxNumber?: SortOrder
     boxLabel?: SortOrder
     palletNumber?: SortOrder
@@ -11299,6 +11403,10 @@ export namespace Prisma {
 
   export type EnumReportStatusFieldUpdateOperationsInput = {
     set?: $Enums.ReportStatus
+  }
+
+  export type EnumReportStatusMarkingFieldUpdateOperationsInput = {
+    set?: $Enums.ReportStatusMarking
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -11660,6 +11768,13 @@ export namespace Prisma {
     not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
   }
 
+  export type NestedEnumReportStatusMarkingFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatusMarking | EnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatusMarking[] | ListEnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatusMarking[] | ListEnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusMarkingFilter<$PrismaModel> | $Enums.ReportStatusMarking
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -11735,6 +11850,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumReportStatusFilter<$PrismaModel>
     _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumReportStatusMarkingWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatusMarking | EnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatusMarking[] | ListEnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatusMarking[] | ListEnumReportStatusMarkingFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusMarkingWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatusMarking
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusMarkingFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusMarkingFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -11832,7 +11957,6 @@ export namespace Prisma {
   export type CodesCreateWithoutReportInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -11844,7 +11968,6 @@ export namespace Prisma {
   export type CodesUncheckedCreateWithoutReportInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -11947,7 +12070,6 @@ export namespace Prisma {
     NOT?: CodesScalarWhereInput | CodesScalarWhereInput[]
     id?: StringFilter<"Codes"> | string
     code?: StringFilter<"Codes"> | string
-    akciz?: StringFilter<"Codes"> | string
     boxNumber?: IntNullableFilter<"Codes"> | number | null
     boxLabel?: StringNullableFilter<"Codes"> | string | null
     palletNumber?: IntNullableFilter<"Codes"> | number | null
@@ -12019,6 +12141,8 @@ export namespace Prisma {
   export type ReportsCreateWithoutCodesInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -12045,6 +12169,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
     pallets?: PalletCreateNestedManyWithoutReportInput
@@ -12054,6 +12179,8 @@ export namespace Prisma {
   export type ReportsUncheckedCreateWithoutCodesInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -12080,6 +12207,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
     pallets?: PalletUncheckedCreateNestedManyWithoutReportInput
@@ -12132,6 +12260,8 @@ export namespace Prisma {
   export type ReportsUpdateWithoutCodesInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -12158,6 +12288,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pallets?: PalletUpdateManyWithoutReportNestedInput
@@ -12167,6 +12298,8 @@ export namespace Prisma {
   export type ReportsUncheckedUpdateWithoutCodesInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -12193,6 +12326,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pallets?: PalletUncheckedUpdateManyWithoutReportNestedInput
@@ -12235,6 +12369,8 @@ export namespace Prisma {
   export type ReportsCreateWithoutPalletsInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -12261,6 +12397,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
     codes?: CodesCreateNestedManyWithoutReportInput
@@ -12270,6 +12407,8 @@ export namespace Prisma {
   export type ReportsUncheckedCreateWithoutPalletsInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -12296,6 +12435,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
     codes?: CodesUncheckedCreateNestedManyWithoutReportInput
@@ -12353,6 +12493,8 @@ export namespace Prisma {
   export type ReportsUpdateWithoutPalletsInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -12379,6 +12521,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     codes?: CodesUpdateManyWithoutReportNestedInput
@@ -12388,6 +12531,8 @@ export namespace Prisma {
   export type ReportsUncheckedUpdateWithoutPalletsInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -12414,6 +12559,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     codes?: CodesUncheckedUpdateManyWithoutReportNestedInput
@@ -12439,6 +12585,8 @@ export namespace Prisma {
   export type ReportsCreateWithoutBoxesInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -12465,6 +12613,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
     codes?: CodesCreateNestedManyWithoutReportInput
@@ -12474,6 +12623,8 @@ export namespace Prisma {
   export type ReportsUncheckedCreateWithoutBoxesInput = {
     id?: string
     agent?: string | null
+    gtin: string
+    bbd: string
     batch?: string | null
     name?: string | null
     description?: string | null
@@ -12500,6 +12651,7 @@ export namespace Prisma {
     db?: string | null
     docId?: string | null
     status?: $Enums.ReportStatus
+    marking?: $Enums.ReportStatusMarking
     createdAt?: Date | string
     updatedAt?: Date | string
     codes?: CodesUncheckedCreateNestedManyWithoutReportInput
@@ -12539,7 +12691,6 @@ export namespace Prisma {
   export type CodesCreateWithoutBoxInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -12551,7 +12702,6 @@ export namespace Prisma {
   export type CodesUncheckedCreateWithoutBoxInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -12584,6 +12734,8 @@ export namespace Prisma {
   export type ReportsUpdateWithoutBoxesInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -12610,6 +12762,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     codes?: CodesUpdateManyWithoutReportNestedInput
@@ -12619,6 +12772,8 @@ export namespace Prisma {
   export type ReportsUncheckedUpdateWithoutBoxesInput = {
     id?: StringFieldUpdateOperationsInput | string
     agent?: NullableStringFieldUpdateOperationsInput | string | null
+    gtin?: StringFieldUpdateOperationsInput | string
+    bbd?: StringFieldUpdateOperationsInput | string
     batch?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -12645,6 +12800,7 @@ export namespace Prisma {
     db?: NullableStringFieldUpdateOperationsInput | string | null
     docId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    marking?: EnumReportStatusMarkingFieldUpdateOperationsInput | $Enums.ReportStatusMarking
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     codes?: CodesUncheckedUpdateManyWithoutReportNestedInput
@@ -12884,7 +13040,6 @@ export namespace Prisma {
   export type CodesCreateManyReportInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -12915,7 +13070,6 @@ export namespace Prisma {
   export type CodesUpdateWithoutReportInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -12927,7 +13081,6 @@ export namespace Prisma {
   export type CodesUncheckedUpdateWithoutReportInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -12939,7 +13092,6 @@ export namespace Prisma {
   export type CodesUncheckedUpdateManyWithoutReportInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -13054,7 +13206,6 @@ export namespace Prisma {
   export type CodesCreateManyBoxInput = {
     id?: string
     code: string
-    akciz: string
     boxNumber?: number | null
     boxLabel?: string | null
     palletNumber?: number | null
@@ -13066,7 +13217,6 @@ export namespace Prisma {
   export type CodesUpdateWithoutBoxInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -13078,7 +13228,6 @@ export namespace Prisma {
   export type CodesUncheckedUpdateWithoutBoxInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null
@@ -13090,7 +13239,6 @@ export namespace Prisma {
   export type CodesUncheckedUpdateManyWithoutBoxInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
-    akciz?: StringFieldUpdateOperationsInput | string
     boxNumber?: NullableIntFieldUpdateOperationsInput | number | null
     boxLabel?: NullableStringFieldUpdateOperationsInput | string | null
     palletNumber?: NullableIntFieldUpdateOperationsInput | number | null

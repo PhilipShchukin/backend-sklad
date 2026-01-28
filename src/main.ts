@@ -14,21 +14,20 @@ async function bootstrap() {
       'http://localhost:5174',
       'http://localhost:5173',
       'http://localhost:3000',
+
       'http://127.0.0.1:4545',
       'http://0.0.0.0:8080',
       'http://0.0.0.0:8765',
-      // 'http://172.16.16.138:8080',
       'http://172.16.16.138:8765',
       'http://172.16.16.222',
       'http://172.0.0.1:8765',
+      'http://172.16.16.1:3000',
       '*',
     ],
     credentials: true,
   });
 
-  // await app.listen(process.env.PORT ?? 3000);
-  await app.listen(4000);
-  // await app.listen(4000, '172.16.16.1');
+  await app.listen(4000, '0.0.0.0');
   // await app.listen(4000, '172.16.16.1');
 }
 bootstrap();

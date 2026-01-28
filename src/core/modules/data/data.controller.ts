@@ -7,7 +7,8 @@ export class DataController {
 
   @Post('agents')
   async getAgents() {
-    return this.dataService.getAgentsList();
+    const a = this.dataService.getAgentsList();
+    return a;
   }
 
   @Get('report-nest-all')
